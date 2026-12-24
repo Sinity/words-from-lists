@@ -163,7 +163,7 @@
 \end{tikzpicture}}
 \makeatother
 \hypersetup{pdftitle={Square-free words from adaptive lists},pdfsubject={An exact comparison for three-letter lists, version 6},pdfkeywords={combinatorics on words, online nonrepetitive colouring, Thue, formal languages}}
-\field{COMBINATORICS ON WORDS}\version{Version 6}\paperdate{23 December 2026}
+\field{COMBINATORICS ON WORDS}\version{Version 7}\paperdate{24 December 2026}
 \shorttitle{Square-free words from adaptive lists}
 \footlinks{\href{\question}{The original conjecture}\slashsep\hyperref[sec:replay]{Reproducing the computation}}
 \newcommand{\question}{https://arxiv.org/pdf/2611.26768\#page=13}
@@ -187,7 +187,7 @@ The bound is sharp for every $n$. Giving the same three letters at every vertex
 attains equality.}
 
 This has a consequence for graphs: \hyperref[sec:cycles]{every cycle can be coloured without repetitions from any
-lists of four colours}, in at least $4\,T_{n-1}$ ways if it has $n$ vertices. That such colourings exist was an open question in two surveys. It also follows at once from Rosenfeld's theorem of November 2026; the count is ours.
+lists of four colours}, in at least $4\,T_{n-1}$ ways if it has $n$ vertices. Four colours also suffice for a cycle with one chord. That such colourings of cycles exist was an open question in two surveys. It also follows at once from Rosenfeld's theorem of November 2026; the count is ours.
 
 \par\addvspace{9pt}\noindent\begin{minipage}{\linewidth}{\centering
 \begin{tikzpicture}[x=6.6mm,y=10mm,line cap=round,font=\sffamily\footnotesize]
@@ -260,13 +260,15 @@ and a minimum of $360$.
 For $n=5,7,9,10,14,17$ lists of three colours do not suffice, because these cycles have no nonrepetitive colouring with three
 colours. For all other $n\ge3$ three colours are enough if all lists are equal, as Currie proved \cite{7}. Which cycles are nonrepetitively $3$-choosable remains open.
 
-The same argument works for some other graphs. If deleting $k$ vertices leaves disjoint paths, then the graph is
-nonrepetitively $(k+3)$-choosable: give the $k$ vertices different colours and delete these from all other lists. So four
-colours suffice for a path with one more vertex joined to any of its vertices, and for a cycle with one chord.
+The same argument works for some other graphs. \emph{If deleting $k$ vertices leaves disjoint paths, then the graph is
+nonrepetitively $(k+3)$-choosable.} Give the $k$ vertices different colours and delete these from all other lists. The remaining paths have
+nonrepetitive colourings from what is left, by the theorem, and a path through one of the $k$ vertices has the colour of that vertex only once. So four
+colours suffice for a path with one more vertex joined to any of its vertices, and for a cycle with one chord. Lean has checked
+these three statements (\lean{CheckPathsDeleted.exists_nonrepetitive}, \lean{path_and_vertex}, \lean{cycle_and_chord}).
 
 \lead{Verification.}Lean 4 checks the fixed and adaptive theorems and the
 rigidity theorem of Section 12; Section 10 states exactly what ran.
-The \href{https://github.com/Sinity/square-free-lists}{source repository} includes the formal proofs and two exact computational checks.
+The \href{https://github.com/Sinity/words-from-lists}{source repository} includes the formal proofs and two exact computational checks.
 
 \parttitle{1}{Comparing continuations}
 
@@ -835,7 +837,7 @@ quotient remember square-freeness for arbitrary future lengths.
 \parttitle{10}{Verification and reproducibility}
 \label{sec:replay}
 The companion source contains a single entry point. Run
-\lean{python3 verify.py} from its root, with Python 3.10 or later and a
+\lean{python3 verify.py} in its folder \lean{computations/three-letters}, with Python 3.10 or later and a
 C++20 compiler supporting unsigned 128-bit integers. The script works in a
 temporary directory, rebuilds both tables, compares them byte for byte with
 the supplied data, and checks the finite and stationary inequalities.
@@ -865,16 +867,16 @@ is immaterial: only the inequalities on the final vector and its initial upper
 bound are used. This completes the proof. \sq
 
 \subsection*{What Lean checks}
-The repository's \lean{lean} directory proves the fixed-list statement as
+The directory \lean{lean-three-letters} of the repository proves the fixed-list statement as
 \lean{OMA.solution} and the adaptive statement as \lean{SquareFreeLists.adaptive},
 against the catalogue definitions of the Left to Solve problem~\cite{3}, with Lean~4.37.1\
 and a pinned Mathlib. After \lean{lake exe cache get}, the command \lean{python3 build.py -j 2} builds the project and prints the axioms of
 these theorems and of those on cycles and in Section~12: only \lean{propext}, \lean{Classical.choice} and
 \lean{Quot.sound}. No \lean{sorry}, \lean{native_decide} or custom axiom occurs.
-Every module of the project was compiled from nothing in a fresh clone; only Mathlib came precompiled. This took a little more than three hours on one desktop machine, with at most $5.5$~GB of memory. The six main theorems are restated in \lean{lean/Challenge.lean} using Mathlib only. The README of the repository lists further checks.
+Every module of the project was compiled from nothing in a fresh clone; only Mathlib came precompiled. This took a little more than three hours on one desktop machine, with at most $5.5$~GB of memory. The six main theorems are restated in \lean{Challenge.lean} using Mathlib only. That the same three letters at every vertex give exactly $T_n$ is \lean{Check.constant}, for lists of any size, in the project of~\cite{9} in the same repository. The page of this paper there lists further checks.
 
 The corollary on cycles is proved in the namespace \lean{SquareFreeCycles}: \lean{count} and \lean{exists_colouring} for lists fixed in advance, and
-\lean{adaptive_count} for lists revealed one at a time. These theorems depend on the same three axioms. The remark on graphs that become disjoint paths after $k$ vertices are deleted is not in Lean.
+\lean{adaptive_count} for lists revealed one at a time. The statements on graphs that become disjoint paths after $k$ vertices are deleted are in \lean{CheckPathsDeleted.lean}, which \lean{lake build CheckPathsDeleted} compiles. All these theorems depend on the same three axioms.
 
 \subsection*{Arithmetic range}
 On the ternary side, every continuation allowed at a state is itself allowed
@@ -1014,23 +1016,9 @@ worse than \word{010}) and a first fourth letter (\lean{H2}). Both are proved th
 from the verified tables as \lean{SquareFreeLists.Rooted.h1} and \lean{.h2}.
 
 \subsection*{What was checked}
-\begin{center}\small
-\begin{tabular}{@{}>{\raggedright}p{.44\linewidth}>{\raggedright\arraybackslash}p{.50\linewidth}@{}}
-\toprule
-\textsf{\textbf{File and theorem}}&\textsf{\textbf{Check and result}}\\
-\midrule
-\lean{Rigidity.lean}, 784 lines, imports only Mathlib. In the namespace
-\lean{SquareFreeRigidity}: \lean{rigidity}, \lean{ternaryCount_pos}&
-Left to Solve's pinned Lean and Mathlib. Proves Thue's theorem, and the rigidity theorem with
-\lean{H1} and \lean{H2} as hypotheses. Axioms: \lean{propext}, \lean{Classical.choice},
-\lean{Quot.sound}.\\
-\addlinespace
-\lean{lean/CheckChain.lean}, 1\,194\ lines: \lean{SquareFreeRigidity.unconditional}&
-Part of the ordinary build of the main proof (Section~10).\
-Discharges \lean{H1} and \lean{H2}. Same three axioms.\\
-\bottomrule
-\end{tabular}
-\end{center}
+The file \lean{CheckChain.lean}, with $1\,194$ lines, is part of the ordinary build of the main proof (Section~10). In the namespace
+\lean{SquareFreeRigidity} it has Thue's theorem as \lean{ternaryCount_pos}, the rigidity theorem with \lean{H1} and \lean{H2} as hypotheses as
+\lean{rigidity}, and Theorem~12.1 as \lean{unconditional}. All use only the axioms \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}.
 
 A brute-force search agrees for short words: among all fixed list
 sequences over six letters for $n\le5$ and over five letters for $n=6$, no
@@ -1088,6 +1076,10 @@ main theorem still gives the count inequality for this sequence; only the
 tree strategy fails.
 
 \subsection*{Changes}
+\lead{Version 7.}
+The statements in the introduction on graphs that become disjoint paths after some vertices are deleted are now proved in Lean. The source has moved to a
+repository shared with~\cite{9} and~\cite{10}. The theorems and proofs are as in version 6.
+
 \lead{Version 6.}
 Section 11 now credits BeiningWu's criterion and matching argument, which the repository named but the paper did not, and other work on the
 Left to Solve desk. The theorems and proofs are as in version 5.
@@ -1130,10 +1122,8 @@ Electron.\ J.\ Combin., Dynamic Survey DS24 (2021). Numbering as in arXiv:2009.0
 Electron.\ J.\ Combin.\ \textbf{9} (2002), N10. The six exceptions are stated in the introduction.}
 \bibentry{8}{Vida Dujmovi\'c, Gwena\"el Joret, Jakub Kozik and David R. Wood,
 \href{https://arxiv.org/abs/1112.5524}{\emph{Nonrepetitive colouring via entropy compression}}, arXiv:1112.5524. The question is among the open problems at the end.}
-\bibentry{9}{Sinity, \href{https://github.com/Sinity/square-free-large-lists}{\emph{Square-free words from large lists}}, version 4,
-\href{https://hexagonmath.org/2612.06026}{Hexagon 2612.06026} (2026), with Lean proof.}
-\bibentry{10}{Sinity, \href{https://github.com/Sinity/power-free-lists}{\emph{Power-free words from lists}}, version 6,
-\href{https://hexagonmath.org/2612.06314}{Hexagon 2612.06314} (2026), with Lean proof.}
+\bibentry{9}{Sinity, \href{https://hexagonmath.org/2612.06026}{\emph{Square-free words from large lists}}, Hexagon 2612.06026 (2026), with Lean proof.}
+\bibentry{10}{Sinity, \href{https://hexagonmath.org/2612.06314}{\emph{Power-free words from lists}}, Hexagon 2612.06314 (2026), with Lean proof.}
 
 \provenance{Sinity selected and directed this research project.
 OpenAI Codex and Claude Fable agents developed and reviewed the mathematical

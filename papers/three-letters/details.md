@@ -42,7 +42,7 @@ The theorem is `SquareFreeRigidity.unconditional`. It has no unproved hypothesis
 
 Give the vertices of a cycle lists of at least four colours. Choose a colour *a* for one vertex and delete *a* from the other lists. They keep at least three colours, so the theorem on adaptive lists of three letters colours the remaining path of *n* − 1 vertices without squares in at least *T*(*n* − 1) ways. An arc through the first vertex contains *a* only once, so it is no square. The four choices of *a* give different colourings.
 
-In Lean the vertices are the elements of `ZMod n` in cyclic order. For *n* ≥ 3 this is the usual notion on the cycle graph; the theorems also cover *n* = 1 and 2. Deleting one colour is the step by which [Dujmović, Joret, Kozik and Wood](https://arxiv.org/abs/1112.5524) proved that lists of five colours suffice. The paper's remark on other graphs, such as a cycle with one chord, is a written argument and is not in Lean.
+In Lean the vertices are the elements of `ZMod n` in cyclic order. For *n* ≥ 3 this is the usual notion on the cycle graph; the theorems also cover *n* = 1 and 2. Deleting one colour is the step by which [Dujmović, Joret, Kozik and Wood](https://arxiv.org/abs/1112.5524) proved that lists of five colours suffice. The same step for other graphs, such as a cycle with one chord, is in [CheckPathsDeleted](../../lean-three-letters/CheckPathsDeleted.lean).
 
 ## Lists of four to six letters: computations
 

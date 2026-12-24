@@ -1,7 +1,7 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage{sinity-paper}
 \hypersetup{pdftitle={Power-free words from lists}}
-\field{COMBINATORICS ON WORDS}\version{Version 6}\paperdate{23 December 2026}
+\field{COMBINATORICS ON WORDS}\version{Version 7}\paperdate{24 December 2026}
 \shorttitle{Power-free words from lists}\footlinks{}
 \newcommand{\lam}{\lambda}\newcommand{\ee}{\varepsilon}
 \newcommand{\ceil}[1]{\lceil#1\rceil}\newcommand{\floor}[1]{\lfloor#1\rfloor}
@@ -35,12 +35,10 @@ Every case of the theorem is proved here by hand, except that two parts have a c
 \toprule
 \textsf{\textbf{Statement}} & \textsf{\textbf{Status}}\\
 \midrule
-Theorems 1 to 4 & Lean\\
+Theorems 1 to 5, and Lemma 19 & Lean\\
 Growth from (8), and the limit in the Corollary of Section~11 & Lean\\
-Theorem 5, upper bound and infinite words & Lean\\
-Theorem 5, lower bound & from Dejean's theorem\\
 Theorem 6 & Lean, squares with \cite{1}\\
-Lemma 19 & written proof\\
+Table 7, upper bounds & Lean\\
 Table 8, all rows with $n\le11$ & Lean\\
 Table 8, $n=13$ and $14$ & two programs\\
 \bottomrule
@@ -558,7 +556,7 @@ Let $q=2$ and $D=\{y,z\}$. Take the tree that offers $D$ everywhere, except that
 \emph{Case $1\le s<\kappa$.} Let $u=y^s$. Then $N(ux)\ge F_k(y^sz)$ for a letter $z\ne y$, by the remark at the end of Section~6, which holds in Sections~7 to~9 too. We have $k\ge\kappa-s\ge1$ and show $F_k(y^sz)>F_k(y^{s+1})$. If $k<\kappa$, every word that begins with $y^sz$ and has $k$ more letters is good: the last $\kappa$ letters of a power are matched. As $s<\kappa$ and $k<\kappa$, $z$ would be one of them, but $z$ does not occur before. But $y^{s+1}y^k$ is not good. If $k\ge\kappa$, Lemma~4 with $S=y^s$ and $r=0$ gives a positive difference; its factor is positive by row~2 and by the last row of Table~3. For $q=2$ and exponents below 4 we use Lemma~17(c) and the last two columns of Table~5. For $q=3$ and exponents between 2 and 3 we use Lemma~11 instead: here $\kappa=2$ and $s=1$, and $F_k(yy)<\frac13W_{k+1}$ as $a_{k+1}\le0.295$, so $F_k(yz)>\frac13W_{k+1}$. \sq
 
 \parttitle{11}{Four consequences}
-The proofs in this section are short. Theorems~4 and~6, the upper bound and the infinite words in Theorem~5, the count from (8) and the existence of the growth rates are in Lean. Not in Lean are the results we cite (Shur's formulas and numbers, and Dejean's theorem for the lower bound in Theorem~5), the entries $q=6$ and $q=20$ of Table~7, and the example at the end of the section.
+The proofs in this section are short. Theorems~4 to~6, the count from (8), the existence of the growth rates and the upper bounds in Table~7 are in Lean. Not in Lean are Shur's formulas and numbers, which we cite, and the example at the end of the section.
 
 \subsection*{Growth rates}
 Let $\alpha(q,\beta)=\lim_n T_q(n)^{1/n}$ be the growth rate of the $\beta$-free words over $q$ letters, where $\beta$ may carry a plus. Shur \cite{7} determined it numerically and asymptotically. By the main theorem his results hold for lists as well.
@@ -597,16 +595,16 @@ Lemma~1 uses only that the last $c(p)$ letters of a power are determined by the 
 \emph{Then, for all lists of $q$ letters, even adaptive ones, the number $N_k$ of good words of length $k$ satisfies $N_{k+1}\ge b\,N_k$. The same holds for the number of good continuations by $k$ letters of a word whose last letter occurs in it only once.} Indeed, a good word followed by an offered letter that completes a power of period $p$ is determined by all but its last $c(p)$ letters. By induction $N_{k+1-c(p)}\le b^{1-c(p)}N_k$, so $N_{k+1}\ge qN_k-\sum_pN_{k+1-c(p)}\ge bN_k$. After a given word with a new last letter $x$, this $x$ is not matched in a power, so all $c(p)$ matched letters come after it, and the proof is the same. This is not new in substance: for one alphabet and the exponents $\frac{t+1}t$ and $\frac{t+1}t^+$ with an integer $t$ these are Lemmas~1 and~3 of Rosenfeld \cite{8}, and his proofs do not change for lists.
 
 \subsection*{Repetition thresholds for lists}
-Let $RT_\ell(q)$ be the infimum of the $\beta$ such that from any lists of $q$ letters, one for each position, one can write an infinite $\beta$-free word. This is the list repetition threshold of Zhao and Zhu \cite{6}. They write that it is not known for any $q$. Bosek, Grytczuk, Nayar and Zaleski \cite{15} conjecture Dejean's bound for lists of size $q\ge5$ and state, without a proof, that it holds asymptotically, for lists of size $(1+o(1))q$. Their Theorem~3 has the list size $t+2\sqrt t$ of the last statement below, for a weaker property: no two among any $t$ consecutive intervals of equal length are coloured alike. The next theorem is a remark on Rosenfeld's Lemma~3; what we add are adaptive lists and the choice of $b$ for large $q$, which gives the error term.
+Let $RT_\ell(q)$ be the infimum of the $\beta$ such that from any lists of $q$ letters, one for each position, one can write an infinite $\beta$-free word. This is the list repetition threshold of Zhao and Zhu \cite{6}. They write that it is not known for any $q$. Bosek, Grytczuk, Nayar and Zaleski \cite{15} conjecture Dejean's bound for lists of size $q\ge5$ and state, without a proof, that it holds asymptotically, for lists of size $(1+o(1))q$. Their Theorem~3 has the list size $t+2\sqrt t$ of the last statement below, for a weaker property: no two among any $t$ consecutive intervals of equal length are coloured alike. The next theorem is a remark on Rosenfeld's Lemma~3; what we add are adaptive lists and the choice of $b$ for large $q$, which gives the error bound.
 
-\stmt{THEOREM 5} For $q\ge5$
-\[ 1+\frac1{q-1}\ \le\ RT_\ell(q)\ \le\ 1+\frac1{(\sqrt q-1)^2},\qquad\text{so}\quad RT_\ell(q)=1+\frac1q+O\bigl(q^{-3/2}\bigr) . \]
+\stmt{THEOREM 5} For $q\ge2$
+\[ 1+\frac1{q-1}\ \le\ RT_\ell(q)\ \le\ 1+\frac1{(\sqrt q-1)^2},\qquad\text{and for }q\ge4\quad \Bigl|RT_\ell(q)-1-\frac1q\Bigr|\le\frac8{q\sqrt q} . \]
 Moreover, if $t\ge2$ is an integer with $t+2\sqrt t\le q$, then for any lists of size $q$, even adaptive ones, there is an infinite word without exponents above $1+\frac1t$.
-\pf For equal lists the threshold is $\frac q{q-1}$ by Dejean's conjecture, now a theorem; see \cite[\S1]{8} for the history. This gives the lower bound.
+\pf \emph{Lower bound.} Let all lists be the same set of $q$ letters, and let an infinite word over it avoid all exponents $\ge\beta$, where $\beta<\frac q{q-1}$. Two equal letters at distance $d\le q-1$ would give a factor with period $d$ and exponent $\frac{d+1}d\ge\frac q{q-1}$. So any $q$ consecutive letters are different, and each letter equals the one $q$ places before it. The word has period $q$, so its beginnings have unbounded exponents, a contradiction.
 
-For the upper bound let $\alpha=(\sqrt q-1)^{-2}$ and $c(p)=\ceil{\alpha p}$. At most $m/\alpha$ periods have $c(p)\le m$. By partial summation, for $b>1$,
+\emph{Upper bound.} Let $\alpha=(\sqrt q-1)^{-2}$ and $c(p)=\ceil{\alpha p}$. At most $m/\alpha$ periods have $c(p)\le m$. By partial summation, for $b>1$,
 \[ \sum_{p\ge1}b^{1-c(p)}=\sum_{m\ge1}\#\{p:c(p)\le m\}\,(b^{1-m}-b^{-m})\ \le\ \frac1\alpha\cdot\frac b{b-1} . \]
-For $b=\sqrt q$ the right side is $(\sqrt q-1)\sqrt q=q-b$, and (8) holds. So there are good words of every length, and an infinite one by compactness.
+For $b=\sqrt q$ the right side is $(\sqrt q-1)\sqrt q=q-b$, and (8) holds. So there are good words of every length, and an infinite one by compactness. For $q\ge4$ put $s=\sqrt q\ge2$. Then $\frac1q\le\frac1{q-1}$, and $\frac1{(s-1)^2}\le\frac{s+8}{s^3}$, since $(s+8)(s-1)^2-s^3=6s^2-15s+8>0$. This is the last bound.
 
 For exponents above $1+\frac1t$ we use Rosenfeld's lemma: take $c(p)=\floor{p/t}+1$. The value $1$ occurs $t-1$ times and every larger value $t$ times. So (8) reads $b+(t-1)+\frac t{b-1}\le q$, and for $b=1+\sqrt t$ the left side is $t+2\sqrt t$. \sq
 
@@ -616,7 +614,7 @@ $q$ & 5 & 6 & 7 & 8 & 10 & 20 & 100\\ \hline
 $RT_\ell(q)$ at most & $3/2$ & $10/7$ & $4/3$ & $5/4$ & $6/5$ & $27/25$ & $82/81$\\
 threshold for equal lists & $5/4$ & $6/5$ & $7/6$ & $8/7$ & $10/9$ & $20/19$ & $100/99$\\
 \end{tabular}\end{center}
-\tabcap{7}{Upper bounds for the list threshold. For $q=6$ and $q=20$ use (8) with $c(p)=\floor{3p/7}+1$, $b=\frac52$ and with $c(p)=\floor{2p/25}+1$, $b=\frac92$. The other entries come from the integer version, with $t=2,3,4,5,81$.}
+\tabcap{7}{Upper bounds for the list threshold. For $q=6$ and $q=20$ use (8) with $c(p)=\floor{3p/7}+1$, $b=\frac52$ and with $c(p)=\floor{2p/25}+1$, $b=\frac92$. The other entries come from the integer version, with $t=2,3,4,5,81$. The second row is Dejean's conjecture, now a theorem; see \cite[\S1]{8} for its history.}
 
 The theorem does not decide whether $RT_\ell(q)$ is ever larger than the threshold for equal lists.
 
@@ -629,7 +627,7 @@ squares & $q\ge5$ & $\theta=0.32$\\
 $2^+$, and all $\beta,\beta^+$ with $\beta>2$ & $q\ge4$ & $\theta=0.70$\\
 all $\beta,\beta^+$ with $\beta\ge3$ & $q\ge3$ & $\theta=0.52$
 \end{tabular}\end{center}
-Equal lists give at most $T_q(n)$. So up to the factor $\theta$ they are the worst case. The cases of Sections~7 to~9 are not covered.
+Equal lists give at most $T_q(n)$, since a good circular word is good on the line. So up to the factor $\theta$ they are the worst case. The cases of Sections~7 to~9 are not covered.
 \pf In the three cases $c(p)\ge p$, $c(p)\ge p+1$ and $c(p)\ge2p$. Condition (8) holds with $b=\frac{5+\sqrt5}2$ in the first two cases and with $b=2.53$ in the third; it is enough to check equality in these bounds and the least $q$. For an interval $I$ of places let $N(I)$ be the number of good (linear) words that follow its lists. If $I$ is extended by one place at the right end, $N(I)$ grows at least by the factor $b$. The same holds at the left end, because the first $c(p)$ letters of a power of period $p$ are determined by the $p$ letters after them.
 
 Cut the circle between two places and let $N$ be the number of good linear words of length $n$ that we then read. By Theorems~1 and~2, and by \cite{1} for squares, $N\ge T_q(n)$. Consider such a word that is not good on the circle. It contains a power of some period $p$, of length $p+c(p)\le n$, that goes across the cut. Let $s$ of its letters lie before the cut, so $1\le s\le p+c(p)-1$. As $c(p)\ge p$, we have $s\le c(p)$ or $s\ge p$.
@@ -726,26 +724,27 @@ We found no earlier comparison of arbitrary lists with constant lists for powers
 \item \lean{stretch.py}: 1100 sections of the Thue--Morse word with a stretched $yy$, and 187 cases of the strict inequality for $q=2$.
 \item \lean{short_lists.py}, for Section~7: the growth conditions and Table~3 with exact fractions; and for 1074 pairs of an exponent and a word $S$ that the gap word is good, that the word it replaces is not, and that the visible periods cost at most the stated bound.
 \item \lean{three_letters.cc}, for Section~8: Lemma~11 for $k\le13$, the condition $e\ge0$ after Lemma~14, and all comparisons summarized in Table~4.
-\item In the folder \lean{two_letters}, for Section~9: \lean{table.py} makes the 35 comparisons of Table~5. \lean{test_table.py} compares the bounds of Lemmas~15 and~16 with exact counts for $k\le20$ and 28 exponents: 6\,592 comparisons, no violation. \lean{payers.py} follows all 175 moved words at five exponents and finds the payers and exponents of Lemma~18.
+\item In the folder \lean{two-letters}, for Section~9: \lean{table.py} makes the 35 comparisons of Table~5. \lean{test_table.py} compares the bounds of Lemmas~15 and~16 with exact counts for $k\le20$ and 28 exponents: 6\,592 comparisons, no violation. \lean{payers.py} follows all 175 moved words at five exponents and finds the payers and exponents of Lemma~18.
 \item For Theorem~3 with $q=2$ and exponents below 4: \lean{ties.cc} for $3^+$, $\frac{13}4^+$, $\frac72$, $\frac72^+$, $\frac{15}4^+$, $4\le n\le8$ and at most 4 letters, with no tie, and \lean{stretch.py} with the option \lean{below4}, at exponents between $3^+$ and 4: 1100 stretched words and 147 strict inequalities, no exception.
 \end{itemize}
 Other AI agents read the written proofs, recomputed the constants with their own programs, and compared exact minima over adaptive lists with $T_q(n)$ for small~$n$. These are tests and readings, not a formal proof.
 
-\textbf{Lean.} The Lean project and the programs above are at \href{https://github.com/Sinity/power-free-lists}{github.com/Sinity/power-free-lists}. The proofs use only the standard axioms. \lean{Challenge.lean} has all $45$ statements without proofs. The proofs of these statements are in four files:
+\textbf{Lean.} The Lean project and the programs above are at \href{https://github.com/Sinity/words-from-lists}{github.com/Sinity/words-from-lists}, in the folders \lean{lean} and \lean{computations/power-free}. The proofs use only the standard axioms. The folder \lean{lean/Challenge} has all $51$ statements without proofs. The theorems are in five files of \lean{lean/Check}:
 \begin{itemize}\setlength{\itemsep}{1pt}
-\item \lean{Check.lean}: Theorems~1 and~2; also Theorem~1 and the case of $k$-th powers below a given word, and Theorem~1 for lists fixed in advance.
-\item \lean{CheckMore.lean}: Theorem~3 with ``if and only if'', in \lean{fixed_lists_eq}, \lean{power_free_eq}, \lean{exponent_free_eq} and \lean{exponent_plus_free_eq}; the count from (8), in \lean{growth} and \lean{growth_nil}; words of every length without exponents above $1+\frac1t$ for $q\ge t+2\sqrt t$, in \lean{long_words}; and eleven classes of Table~8, from \lean{five_thirds} to \lean{four_thirds_five}.
-\item \lean{CheckRandom.lean}: Theorem~4. The step from trees to random letters is \lean{random_letters}, for any property of words. The bounds and the cases of equality are stated for sequences $c$, for $k$-th powers, and for $\beta$ and~$\beta^+$.
-\item \lean{CheckLimits.lean}: \lean{infinite_word} and \lean{threshold} for Theorem~5, the second for all $q\ge2$; \lean{growth_rate} and \lean{growth_rate_plus} for the existence of the growth rate and its agreement for lists; and Theorem~6, in \lean{circular_square_free}, \lean{circular_exponent_free} and \lean{circular_exponent_plus_free}. For squares the bound in Lean is $0.32$ times the number of words from the same lists that are square-free on the line. By \cite{1} this is at least $0.32\,T_q(n)$.
+\item \lean{PowerFree.lean}: Theorems~1 and~2; also Theorem~1 and the case of $k$-th powers below a given word, and Theorem~1 for lists fixed in advance.
+\item \lean{PowerFreeMore.lean}: Theorem~3 with ``if and only if'', in \lean{fixed_lists_eq}, \lean{power_free_eq}, \lean{exponent_free_eq} and \lean{exponent_plus_free_eq}; the count from (8), in \lean{growth} and \lean{growth_nil}; words of every length without exponents above $1+\frac1t$ for $q\ge t+2\sqrt t$, in \lean{long_words}; and eleven classes of Table~8, from \lean{five_thirds} to \lean{four_thirds_five}.
+\item \lean{PowerFreeRandom.lean}: Theorem~4. The step from trees to random letters is \lean{random_letters}, for any property of words. The bounds and the cases of equality are stated for sequences $c$, for $k$-th powers, and for $\beta$ and~$\beta^+$.
+\item \lean{PowerFreeLimits.lean}: \lean{infinite_word} and \lean{threshold}, the infinite words in Theorem~5; \lean{growth_rate} and \lean{growth_rate_plus} for the existence of the growth rate and its agreement for lists; and Theorem~6, in \lean{circular_square_free}, \lean{circular_exponent_free} and \lean{circular_exponent_plus_free}. For squares the bound in Lean is $0.32$ times the number of words from the same lists that are square-free on the line. By \cite{1} this is at least $0.32\,T_q(n)$.
+\item \lean{PowerFreeThreshold.lean}: \lean{listThreshold_bounds} and \lean{listThreshold_near} for the bounds of Theorem~5; \lean{threshold_six} and \lean{threshold_twenty} for $q=6$ and $q=20$ in Table~7, also for adaptive lists; \lean{single_cause} for Lemma~19; and \lean{circular_le} for the remark that equal lists give at most $T_q(n)$ circular words.
 \end{itemize}
-The corresponding theorem for squares is in the Lean projects of \cite{1,2}.
+The corresponding theorem for squares, \cite{1,2}, is in Lean in the same repository.
 
-The README of the project says which independent checkers have accepted which statements.
+The page of this paper in the repository says which independent checkers have accepted which statements.
 
 \textbf{Provenance.} Sinity selected and directed this research project. Claude agents found the argument for the main range, reviewed it and wrote this paper. The idea for two letters, with its first constants, came from a run of Gemini 4 Neon (Google). Claude agents worked out the proof from its scripts and checked it. No human mathematical review is claimed.
 
 \references
-\bibentry{1}{Sinity, \href{https://github.com/Sinity/square-free-large-lists}{\emph{Square-free words from large lists}}, version 4, on GitHub (2026); \href{https://hexagonmath.org/2612.06026}{Hexagon 2612.06026}.}
+\bibentry{1}{Sinity, \href{https://hexagonmath.org/2612.06026}{\emph{Square-free words from large lists}}, Hexagon 2612.06026 (2026).}
 \bibentry{2}{Sinity, \href{https://hexagonmath.org/2612.05606}{\emph{Square-free words from adaptive lists}}, Hexagon 2612.05606 (2026).}
 \bibentry{3}{V. Bui, M. Rosenfeld, \href{https://arxiv.org/abs/2512.03670}{\emph{There exist infinite cube-free words over any sequence of binary alphabets}}, arXiv:2512.03670.}
 \bibentry{4}{M. Rosenfeld, \href{https://arxiv.org/abs/2611.26768}{\emph{Avoiding squares over words with lists of size three}}, arXiv:2611.26768.}

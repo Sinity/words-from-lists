@@ -163,7 +163,7 @@
 \end{tikzpicture}}
 \makeatother
 \hypersetup{pdftitle={Square-free words from large lists},pdfsubject={Constant lists minimize the number of square-free words},pdfkeywords={combinatorics on words, online nonrepetitive colouring, Thue, formal languages}}
-\field{COMBINATORICS ON WORDS}\version{Version 4}\paperdate{23 December 2026}
+\field{COMBINATORICS ON WORDS}\version{Version 5}\paperdate{24 December 2026}
 \shorttitle{Square-free words from large lists}
 \footlinks{\href{\question}{The conjecture for three letters}\slashsep\hyperref[sec:6]{What is verified}}
 \newcommand{\question}{https://arxiv.org/pdf/2611.26768\#page=13}
@@ -194,7 +194,7 @@ A vertex stands for the word written so far, and its children are the letters of
 In particular, for any sets $L_1,\dots,L_n$ of $q$ letters each, at least $T_q(n)$
 square-free words $w$ have $w_i\in L_i$ for all $i$. For such lists, fixed in advance, equality holds only if they are all equal (Theorem~2).
 Together with the case $q=3$~\cite{3} and the easy cases $q\le2$ (Section~7), the inequality of Theorem~1 holds for every $q$.
-There is also a version for random letters: if no letter ever has conditional probability above $1/q$, then a random word is square-free with probability at least $T_q(n)/q^n$ (Theorem~3).
+There is also a version for random letters: if no letter ever has conditional probability above $1/q$, then a random word is square-free with probability at least $T_q(n)/q^n$ (Theorem~3). For cubes, higher powers and all exponents above 2 see~\cite{9}.
 
 The proof compares each vertex with the constant tree. We remember only the last $q$ different letters. This has a cost: we miss some squares that began earlier. It is covered by a gain: a letter that is new to the remembered part leaves more continuations than an old one. Each missed square is paid for by one of two new letters inside it. For $q\ge5$ the proof uses no computer search; for $q=4$ it needs a finite table of constants. Lean~4 has checked Theorems~1, 2 and~3.
 
@@ -589,16 +589,16 @@ Independent uniform letters from one alphabet of $q$ letters give equality. If t
 \emph{Equality for independent letters.} Here one random set $S_i$ for each position is enough, and the sets are independent. If there is equality, then almost surely exactly $T_q(n)$ square-free words follow $S_1,\dots,S_n$, so $S_1=\dots=S_n$ by Theorem~2. Independent sets that are almost surely equal are constant. \sq
 
 \vspace{5pt}
-So among all random sources in which no letter ever has probability above $1/q$, the uniform source on $q$ letters gives the fewest square-free words on average. The theorem also holds for $q=3$, by~\cite{3}. If the bound on the probabilities is not of the form $1/q$ with an integer $q$, the vertices have one smaller coordinate and we prove nothing.
+So among all random sources in which no letter ever has probability above $1/q$, the uniform source on $q$ letters gives the fewest square-free words on average. The theorem also holds for $q=3$, with the same proof: \cite{3} has the inequality of Theorem~1 and, in its Theorem~12.1, equality only for equal lists. If the bound on the probabilities is not of the form $1/q$ with an integer $q$, the vertices have one smaller coordinate and we prove nothing.
 
 \parttitle{6}{What is verified}
 Lean~4 with Mathlib has checked Theorems~1, 2 and~3 in full, together with the form of Theorem~1 for fixed lists and the equality for constant lists. There is no \texttt{sorry} and no \texttt{native\_decide}, and all theorems named here depend only on the standard
-axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. In each project one file, \texttt{Check.lean}, \texttt{CheckUnique.lean} or \texttt{CheckSquareFree.lean}, restates the definitions from scratch and has the statements; it can be read without the rest. Everything is at
-\href{https://github.com/Sinity/square-free-large-lists}{github.com/Sinity/square-free-large-lists}.
+axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. Everything is one project for Lean~4.37.1, in the folder \texttt{lean} of
+\href{https://github.com/Sinity/words-from-lists}{github.com/Sinity/words-from-lists}. Four files in \texttt{lean/Check}, named below, restate the definitions from scratch and have the statements; they can be read without the rest.
 
-\textbf{Five and more letters.} The main project uses Lean~4.37.1. The proof of Theorem~1 has about $3\,800$ lines and follows Sections~2 to~5, with the same constants. The statements are \lean{trees}, \lean{fixed_lists} and \lean{constant}, the last one for every~$q$.
+\textbf{Five and more letters.} The statements are \lean{trees}, \lean{fixed_lists} and \lean{constant} in \texttt{LargeLists.lean}, the last one for every~$q$. The proof of Theorem~1 has about $3\,800$ lines and follows Sections~2 to~5, with the same constants.
 
-\textbf{Four letters.} The project \texttt{lean-4.33/square-free-lists-four} uses Lean~4.33.1 and a copy of the proof for $q\ge5$ for that version. It has the same two statements for all $q\ge4$:
+\textbf{Four letters.} \texttt{FourLists.lean} has \lean{fixed_lists} and \lean{trees} for all $q\ge4$:
 
 {\small
 \begin{verbatim}
@@ -610,9 +610,9 @@ theorem trees (q : ℕ) (hq : 4 ≤ q) (n : ℕ) (α : Type)
 \vspace{-3pt}
 Here \lean{choices u} is the list offered after the word \lean{u}, \lean{paths} are the words that follow the lists, and \lean{Good} means square-free. This proof has $90$ files with about $18\,000$ lines; a quarter of them are tables. It follows Section~7 with the same constants $\mathrm{hi}$, $\mathrm{lo}$ and $\theta$. All finite calculations are made by the kernel of Lean. The program described at the end of that proof is not used, except that scripts took the tables from its certificate.
 
-\textbf{Theorem 2.} The project \texttt{lean-4.33/square-free-lists-unique} proves that Theorem~2 follows from Theorem~1, for every $q\ge4$. Together with the project for four letters this gives Theorem~2 for all $q\ge4$: \lean{fixed_lists_unique} in \texttt{lean-4.33/square-free-lists-unique-four}.
+\textbf{Theorem 2.} \texttt{UniqueFour.lean} has \lean{fixed_lists_unique}, for all $q\ge4$. It joins Theorem~1 with a proof that Theorem~2 follows from it.
 
-\textbf{Theorem 3.} The project \texttt{lean-4.33/square-free-random} derives it from Theorems~1 and~2 for all $q\ge4$: \lean{square_free} is the inequality, and \lean{square_free_eq} says that for independent letters and $n\ge2$ there is equality if and only if all letters are uniform on one set of $q$ letters. For $n\le1$ every word is square-free, so there is always equality. Probabilities are measures in the sense of Mathlib. The Lean proof does not draw random sets. It chooses at one vertex after the other, or for independent letters at one position after the other, a set of $q$ letters that gives at most the average.
+\textbf{Theorem 3.} \texttt{RandomLetters.lean} derives it from Theorems~1 and~2 for all $q\ge4$: \lean{square_free} is the inequality, and \lean{square_free_eq} says that for independent letters and $n\ge2$ there is equality if and only if all letters are uniform on one set of $q$ letters. For $n\le1$ every word is square-free, so there is always equality. Probabilities are measures in the sense of Mathlib. The Lean proof does not draw random sets. It chooses at one vertex after the other, or for independent letters at one position after the other, a set of $q$ letters that gives at most the average.
 
 The parts correspond as follows, first for $q\ge5$ and then for $q=4$.
 
@@ -637,9 +637,9 @@ gaps for $y$ in $S$ & \lean{exchange_all}, \lean{exchange_many}\\
 (1) & \lean{fee_ineq}\\
 \end{tabular}\end{center}}
 
-\textbf{Other checkers.} The README of the repository says which checkers other than Lean's own kernel have accepted which theorems.
+\textbf{Other checkers.} The page of this paper in the repository says which checkers other than Lean's own kernel have accepted which theorems.
 
-\Needspace{12\baselineskip}\textbf{Further claims in Lean.} The main project also checks the following.
+\Needspace{12\baselineskip}\textbf{Further claims in Lean.} Lean has also checked the following.
 
 {\small\renewcommand{\arraystretch}{1.12}
 \begin{center}\begin{tabular}{@{}l@{\hspace{6mm}}l@{}}
@@ -649,12 +649,12 @@ Figure 2: the column \emph{words} & \lean{figure}\\
 Section 4: the example after Lemma~7 & \lean{four_periods}\\
 Section 5: starting from a given word, and equality there & \lean{Check.below}, \lean{Check.below_eq}\\
 Section 5: equality for adaptive lists & \lean{Check.trees_eq}\\
-Section 7:  Theorem~1 for $q\le2$ & \lean{adaptive_few}\\
+Section 7: Theorem~1 for $q\le2$ & \lean{adaptive_few}\\
 \end{tabular}\end{center}}
 
 \textbf{Not in Lean.} The searches in Section~1, for injections up to length $5$, for the numbers $96$ and $115$, and for the minima with four letters, come from short exact programs. The proofs do not use them. The deficits in Figure~2 are differences of the checked numbers, and its column $W_{5-r}$ comes from the same programs. The examples in Section~7 that show that Theorem~2 fails for $q\le2$ have only the hand proof given there.
 
-\textbf{Changes.} Version~4 adds the credit to BeiningWu in the background section; nothing else changed. Version~1 proved Theorems~1 and~2 for $q\ge5$, and only Theorem~1 was in Lean. New in version~2 are the case $q=4$ in Section~7, Lean proofs of Theorem~2 and of the further claims above, Theorem~3, equality for adaptive lists, and the remark on starting from a given word. New in version~3 is the Lean proof of Theorem~3. No statement has been withdrawn.
+\textbf{Changes.} Version~5 names the present Lean files and brings the open questions up to date; no theorem or proof has changed. Version~4 adds the credit to BeiningWu in the background section. Version~1 proved Theorems~1 and~2 for $q\ge5$, and only Theorem~1 was in Lean. New in version~2 are the case $q=4$ in Section~7, Lean proofs of Theorem~2 and of the further claims above, Theorem~3, equality for adaptive lists, and the remark on starting from a given word. New in version~3 is the Lean proof of Theorem~3. No statement has been withdrawn.
 
 \parttitle{7}{Four letters, and smaller lists}
 \begin{center}\small\renewcommand{\arraystretch}{1.25}
@@ -775,7 +775,7 @@ The first part of Lemma~5 is the case without a fee. For $j\le9$ it is an exact 
 Every statement above has the form ``fee at most gap'' for one type and one length. Divide it by $W_k$, with $k=j-|S|$ (and $k=j$ if $y\in S$), and use (8). Then it is an inequality between the constants, powers of $\alpha$ and $\beta$, and finitely many exact values for small $k$. From $k=39$ on, all indices that occur are so large that no exact value is used. The inequality is then the same for all $k$.
 So it suffices to check $k=0,\dots,39$. The indices $k+a$ with $a>0$ that occur in entries 1, 4 and 5 cause no circle, because (8) is proved first and for all $k$.
 
-A program of about $350$ lines, \texttt{scripts/four-letters/q4relaxed.py} in the repository, checks (8) and all these inequalities in integer arithmetic with denominator $10^9$, rounded in the safe direction. The smallest margins for large $k$, in units of $W_k$ (for $y\in S$ in units of $W_j$), are:
+A program of about $350$ lines, \texttt{q4relaxed.py} in the repository (folder \texttt{computations}), checks (8) and all these inequalities in integer arithmetic with denominator $10^9$, rounded in the safe direction. The smallest margins for large $k$, in units of $W_k$ (for $y\in S$ in units of $W_j$), are:
 \begin{center}\small\renewcommand{\arraystretch}{1.2}
 \begin{tabular}{@{}l@{\hspace{8mm}}r@{\hspace{14mm}}l@{\hspace{8mm}}r@{}}
 ratio in (8) & $0.0003$ & $S$ dead, $|S|\ge11$ & $0.0027$\\
@@ -792,8 +792,7 @@ For $j<|S|$ there is no fee, and (1) is the first part of Lemma~5 together with 
 
 Theorem~1 is also true for $q\le2$, for a simple reason. A word of at most three letters is square-free if no two neighbours are equal. With two letters on offer, one of them always differs from the last, so there are at least $2=T_2(n)$ such words for $1\le n\le3$. For $n\ge4$ we have $T_2(n)=0$. For $q=1$, $T_1(n)=0$ once $n\ge2$. Theorem~2 is false here: for $q=2$ the lists $\{0,1\}$, four times, and then $\{0,2\}$ admit no square-free word, and $T_2(5)=0$. For $q=1$ take the lists $\{0\},\{0\},\{1\}$.
 
-Two further questions remain. Among lists fixed in advance, only constant lists attain the minimum, for $q=3$ by~\cite[\S12]{3} and for $q\ge4$ by Theorem~2. We have no description of all adaptive lists that attain it. And we do not know
-whether constant lists are extremal for other avoidance problems on words, for example for cubes with lists of two letters, where infinite words are known to exist~\cite{7}.
+Two further questions remain. Among lists fixed in advance, only constant lists attain the minimum, for $q=3$ by~\cite[\S12]{3} and for $q\ge4$ by Theorem~2. We have no description of all adaptive lists that attain it. For other avoidance problems, constant lists are also extremal if all exponents above a given one are forbidden, from 2 on for $q\ge3$ and from 3 on for $q=2$~\cite{9}. We do not know whether they are for cubes with lists of two letters, where infinite words are known to exist~\cite{7}.
 
 \references
 \bibentry{1}{Matthieu Rosenfeld, \href{https://arxiv.org/abs/2611.26768}{\emph{Avoiding squares over words with lists of size three}}, arXiv:2611.26768 (2026).}
@@ -808,6 +807,8 @@ arXiv:2608.19773 (2026).}
 \bibentry{7}{Vuong Bui and Matthieu Rosenfeld, \href{https://arxiv.org/abs/2512.03670}{\emph{There exist infinite cube-free words over any sequence of binary alphabets}},
 arXiv:2512.03670 (2025).}
 \bibentry{8}{BeiningWu, note 2902493 of 19 December 2026 on the \href{https://lefttosolve.com/api/desk/board?problem=square-free-words-from-three-letter-lists&since=0}{desk} of the Left to Solve problem \href{https://lefttosolve.com/p/square-free-words-from-three-letter-lists}{\emph{Do identical three-letter lists minimize the number of square-free words?}}}
+
+\bibentry{9}{Sinity, \href{https://hexagonmath.org/2612.06314}{\emph{Power-free words from lists}}, Hexagon 2612.06314 (2026).}
 
 \provenance{Sinity selected and directed this research project. Claude agents (Anthropic, Opus 5.6) found the arguments, reviewed them, formalized the theorems in Lean and wrote this
 paper. The idea of fees comes from~\cite{3}, whose provenance names the other models involved. Gemini 4 Neon (Google) audited two earlier written proofs, for $q\ge6$ and for $q=5$, and judged both sound; those audits do not cover the text given here. No human mathematical review is claimed.}

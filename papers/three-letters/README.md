@@ -1,6 +1,6 @@
 # Square-free words from adaptive lists
 
-[Paper, version 6 (PDF)](square-free-lists.pdf) · [LaTeX source](square-free-lists.tex) · [Lean theorems](../../lean-three-letters/SquareFree.lean) · [Statements only](../../lean-three-letters/Challenge.lean) · [Details](details.md)
+[Paper (PDF)](square-free-lists.pdf) · [LaTeX source](square-free-lists.tex) · [Lean theorems](../../lean-three-letters/SquareFree.lean) · [Statements only](../../lean-three-letters/Challenge.lean) · [Details](details.md)
 
 A square is a nonempty block repeated immediately, as in the last four letters of `012020`. A word without squares is *square-free*. Suppose that at each step someone offers three different letters, possibly depending on everything written so far, and the next letter must be one of them.
 
@@ -14,7 +14,7 @@ For lists of four or more letters see [Square-free words from large lists](../la
 
 **A consequence for graphs: every cycle can be coloured without repetitions from any lists of four colours.** Without repetitions means that on no arc of 2*k* ≤ *n* vertices do the two halves have the same colours in the same order. On a cycle with *n* vertices at least 4·*T*(*n* − 1) colourings from the lists have this property, where *T*(*m*) is the number of square-free words of length *m* on three letters. The count is new here and also holds when the lists are revealed one vertex at a time. That one such colouring exists also follows at once from Theorem 1.1 of [Rosenfeld (2026)](https://arxiv.org/abs/2611.26768). All of this is proved in Lean.
 
-**More graphs.** If deleting *k* vertices from a graph leaves disjoint paths, the graph can be coloured without repetitions, on any of its paths, from any lists of *k* + 3 colours. So four colours are enough for a path with one more vertex, joined to any of its vertices, and for a cycle with one chord. This is proved in Lean too, in [CheckPathsDeleted.lean](../../lean-three-letters/CheckPathsDeleted.lean); version 6 of the paper still calls it a written proof.
+**More graphs.** If deleting *k* vertices from a graph leaves disjoint paths, the graph can be coloured without repetitions, on any of its paths, from any lists of *k* + 3 colours. So four colours are enough for a path with one more vertex, joined to any of its vertices, and for a cycle with one chord. This is proved in Lean too, in [CheckPathsDeleted.lean](../../lean-three-letters/CheckPathsDeleted.lean).
 
 This is a computer-assisted proof of the counting comparison suggested in [Rosenfeld (2021), p. 10](https://arxiv.org/pdf/2104.09965v2#page=10) and [Rosenfeld (2026), §8](https://arxiv.org/pdf/2611.26768#page=13). Its fixed-list specialization is the [Left to Solve problem](https://lefttosolve.com/p/square-free-words-from-three-letter-lists).
 

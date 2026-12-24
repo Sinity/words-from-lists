@@ -64,7 +64,7 @@ sources:
     type: paper
     relationship: adapts
     id: "https://hexagonmath.org/2612.06026"
-    note: "Squares, q >= 4 (version 2); source of the method."
+    note: "Squares, q >= 4; source of the method."
   - title: "Note 2902493 on the Left to Solve problem board"
     authors: ["BeiningWu"]
     type: other
@@ -271,8 +271,24 @@ alignment:
       lean: "Check.listThreshold_bounds"
       module: "Check.PowerFreeThreshold"
       status: proved
+    - source: "paper, Theorem 5, distance of the threshold from 1 + 1/q"
+      lean: "Check.listThreshold_near"
+      module: "Check.PowerFreeThreshold"
+      status: proved
+    - source: "paper, Table 7, q = 6"
+      lean: "Check.threshold_six"
+      module: "Check.PowerFreeThreshold"
+      status: proved
+    - source: "paper, Table 7, q = 20"
+      lean: "Check.threshold_twenty"
+      module: "Check.PowerFreeThreshold"
+      status: proved
     - source: "paper, Lemma 19"
       lean: "Check.single_cause"
+      module: "Check.PowerFreeThreshold"
+      status: proved
+    - source: "paper, after Theorem 6: equal lists give at most T_q(n) circular words"
+      lean: "Check.circular_le"
       module: "Check.PowerFreeThreshold"
       status: proved
     - source: "paper, Section 11, growth rates, exponents at least beta"

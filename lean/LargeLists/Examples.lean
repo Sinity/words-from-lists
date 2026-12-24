@@ -134,7 +134,7 @@ theorem merging :
     F ([0,1,2,3,0] : List (Fin 6)) 4 = 547 ∧ F ([0,1,2,1,0] : List (Fin 6)) 4 = 548 := by
   refine ⟨⟨F_eq ?_, F_eq ?_⟩, ⟨F_eq ?_, F_eq ?_⟩, F_eq ?_, F_eq ?_⟩ <;> decide +kernel
 
-/-- Figure 1: six letters, five more to come. -/
+/-- Figure 2: six letters, five more to come. -/
 theorem figure :
     F ([0,1,2,3,4,5,0] : List (Fin 6)) 5 = 2639 ∧ F ([0,1,2,3,4,5,1] : List (Fin 6)) 5 = 2636 ∧
     F ([0,1,2,3,4,5,2] : List (Fin 6)) 5 = 2622 ∧ F ([0,1,2,3,4,5,3] : List (Fin 6)) 5 = 2552 ∧
