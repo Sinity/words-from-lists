@@ -1,6 +1,6 @@
 module
 
-public import CheckRandom
+public import Check.PowerFreeRandom
 public import Mathlib.Analysis.Subadditive
 public import Mathlib.Data.Set.Finite.List
 public import PowerFree.Circular

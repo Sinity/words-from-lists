@@ -1,6 +1,6 @@
 module
 
-public import LargeLists
+public import LargeLists.Main
 
 @[expose] public section
 

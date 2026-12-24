@@ -108,23 +108,23 @@ alignment:
   statements:
     - source: "paper, Theorem 1"
       lean: "Check.trees"
-      module: "Check"
+      module: "Check.LargeLists"
       status: proved
     - source: "paper, Theorem 1, equality"
       lean: "Check.constant"
-      module: "Check"
+      module: "Check.LargeLists"
       status: proved
     - source: "paper, after Theorem 1, fixed lists"
       lean: "Check.fixed_lists"
-      module: "Check"
+      module: "Check.LargeLists"
       status: proved
     - source: "paper, Section 5, starting from a given word"
       lean: "Check.below"
-      module: "Check"
+      module: "Check.LargeLists"
       status: proved
     - source: "paper, Section 5, equality for adaptive lists"
       lean: "Check.trees_eq"
-      module: "Check"
+      module: "Check.LargeLists"
       status: proved
     - source: "paper, Theorem 1 for q >= 4"
       lean: "LargeLists.adaptive_four"
@@ -132,14 +132,14 @@ alignment:
       status: proved
     - source: "paper, Theorem 2"
       lean: "CheckUnique.fixed_lists_unique"
-      module: "CheckUnique"
+      module: "Check.UniqueFour"
       status: proved
     - source: "paper, Theorem 3, inequality"
       lean: "CheckSquareFree.square_free"
-      module: "CheckSquareFree"
+      module: "Check.RandomLetters"
       status: proved
     - source: "paper, Theorem 3, equality for independent letters"
       lean: "CheckSquareFree.square_free_eq"
-      module: "CheckSquareFree"
+      module: "Check.RandomLetters"
       status: proved
 acknowledgements: "Matthieu Rosenfeld, whose questions started this work, and the Lean and Mathlib communities."

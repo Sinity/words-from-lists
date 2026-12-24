@@ -105,182 +105,182 @@ alignment:
   statements:
     - source: "paper, Theorem 1, q >= 4"
       lean: "Check.match_sequences"
-      module: "Check"
+      module: "Check.PowerFree"
       status: proved
     - source: "paper, Theorem 1, q = 3"
       lean: "Check.match_sequences_three"
-      module: "Check"
+      module: "Check.PowerFree"
       status: proved
     - source: "paper, Theorem 1 after a given word (Section 15)"
       lean: "Check.below"
-      module: "Check"
+      module: "Check.PowerFree"
       status: proved
     - source: "paper, Theorem 1 for one list at each position (a special case)"
       lean: "Check.fixed_lists"
-      module: "Check"
+      module: "Check.PowerFree"
       status: proved
     - source: "paper, before Theorem 1: the constant list gives equality"
       lean: "Check.constant"
-      module: "Check"
+      module: "Check.PowerFree"
       status: proved
     - source: "paper, Theorem 2, k-th powers, q >= 3 and k >= 3, or q = 2 and k >= 4"
       lean: "Check.power_free"
-      module: "Check"
+      module: "Check.PowerFree"
       status: proved
     - source: "paper, Theorem 2, cubes, q >= 3"
       lean: "Check.cube_free"
-      module: "Check"
+      module: "Check.PowerFree"
       status: proved
     - source: "paper, Theorem 2, k-th powers after a given word (Section 15)"
       lean: "Check.power_free_below"
-      module: "Check"
+      module: "Check.PowerFree"
       status: proved
     - source: "paper, Theorem 2, overlaps, q >= 3"
       lean: "Check.overlap_free"
-      module: "Check"
+      module: "Check.PowerFree"
       status: proved
     - source: "paper, Theorem 2, exponents at least beta: q >= 3, beta > 2; q = 2, beta > 3"
       lean: "Check.exponent_free"
-      module: "Check"
+      module: "Check.PowerFree"
       status: proved
     - source: "paper, Theorem 2, exponents greater than beta: q >= 3, beta >= 2; q = 2, beta >= 3"
       lean: "Check.exponent_plus_free"
-      module: "Check"
+      module: "Check.PowerFree"
       status: proved
     - source: "paper, Theorem 3 in the cases of Theorem 1"
       lean: "Check.fixed_lists_eq"
-      module: "CheckMore"
+      module: "Check.PowerFreeMore"
       status: proved
     - source: "paper, Theorem 3, k-th powers, q >= 3 and k >= 3, or q = 2 and k >= 4"
       lean: "Check.power_free_eq"
-      module: "CheckMore"
+      module: "Check.PowerFreeMore"
       status: proved
     - source: "paper, Theorem 3, exponents at least beta: q >= 3, beta > 2; q = 2, beta > 3"
       lean: "Check.exponent_free_eq"
-      module: "CheckMore"
+      module: "Check.PowerFreeMore"
       status: proved
     - source: "paper, Theorem 3, exponents greater than beta: q >= 3, beta >= 2; q = 2, beta >= 3"
       lean: "Check.exponent_plus_free_eq"
-      module: "CheckMore"
+      module: "Check.PowerFreeMore"
       status: proved
     - source: "paper, Theorem 4, the general step, for any property of words"
       lean: "Check.random_letters"
-      module: "CheckRandom"
+      module: "Check.PowerFreeRandom"
       status: proved
     - source: "paper, Theorem 4, inequality in the cases of Theorem 1"
       lean: "Check.random_match_sequences"
-      module: "CheckRandom"
+      module: "Check.PowerFreeRandom"
       status: proved
     - source: "paper, Theorem 4, inequality, k-th powers"
       lean: "Check.random_power_free"
-      module: "CheckRandom"
+      module: "Check.PowerFreeRandom"
       status: proved
     - source: "paper, Theorem 4, inequality, exponents at least beta"
       lean: "Check.random_exponent_free"
-      module: "CheckRandom"
+      module: "Check.PowerFreeRandom"
       status: proved
     - source: "paper, Theorem 4, inequality, exponents greater than beta"
       lean: "Check.random_exponent_plus_free"
-      module: "CheckRandom"
+      module: "Check.PowerFreeRandom"
       status: proved
     - source: "paper, Theorem 4, equality in the cases of Theorem 1"
       lean: "Check.random_match_sequences_eq"
-      module: "CheckRandom"
+      module: "Check.PowerFreeRandom"
       status: proved
     - source: "paper, Theorem 4, equality, k-th powers"
       lean: "Check.random_power_free_eq"
-      module: "CheckRandom"
+      module: "Check.PowerFreeRandom"
       status: proved
     - source: "paper, Theorem 4, equality, exponents at least beta"
       lean: "Check.random_exponent_free_eq"
-      module: "CheckRandom"
+      module: "Check.PowerFreeRandom"
       status: proved
     - source: "paper, Theorem 4, equality, exponents greater than beta"
       lean: "Check.random_exponent_plus_free_eq"
-      module: "CheckRandom"
+      module: "Check.PowerFreeRandom"
       status: proved
     - source: "paper, Section 11, growth after a word with a new last letter"
       lean: "Check.growth"
-      module: "CheckMore"
+      module: "Check.PowerFreeMore"
       status: proved
     - source: "paper, Section 11, growth from the empty word"
       lean: "Check.growth_nil"
-      module: "CheckMore"
+      module: "Check.PowerFreeMore"
       status: proved
     - source: "paper, Theorem 5, last statement, for words of finite length"
       lean: "Check.long_words"
-      module: "CheckMore"
+      module: "Check.PowerFreeMore"
       status: proved
     - source: "paper, Table 8, exponent 5/3, q = 3"
       lean: "Check.five_thirds"
-      module: "CheckMore"
+      module: "Check.PowerFreeMore"
       status: proved
     - source: "paper, Table 8, exponent 8/5, q = 3"
       lean: "Check.eight_fifths"
-      module: "CheckMore"
+      module: "Check.PowerFreeMore"
       status: proved
     - source: "paper, Table 8, exponent 8/5+, q = 3"
       lean: "Check.eight_fifths_plus"
-      module: "CheckMore"
+      module: "Check.PowerFreeMore"
       status: proved
     - source: "paper, Table 8, exponent 3/2+, q = 3"
       lean: "Check.three_halves_plus"
-      module: "CheckMore"
+      module: "Check.PowerFreeMore"
       status: proved
     - source: "paper, Table 8, exponent 3/2, q = 4"
       lean: "Check.three_halves"
-      module: "CheckMore"
+      module: "Check.PowerFreeMore"
       status: proved
     - source: "paper, Table 8, exponent 7/5+, q = 4"
       lean: "Check.seven_fifths_plus"
-      module: "CheckMore"
+      module: "Check.PowerFreeMore"
       status: proved
     - source: "paper, Table 8, exponent 3/2, q = 5"
       lean: "Check.three_halves_five"
-      module: "CheckMore"
+      module: "Check.PowerFreeMore"
       status: proved
     - source: "paper, Table 8, exponent 7/5+, q = 5"
       lean: "Check.seven_fifths_plus_five"
-      module: "CheckMore"
+      module: "Check.PowerFreeMore"
       status: proved
     - source: "paper, Table 8, exponent 4/3+, q = 5"
       lean: "Check.four_thirds_plus_five"
-      module: "CheckMore"
+      module: "Check.PowerFreeMore"
       status: proved
     - source: "paper, Table 8, exponent 5/4+, q = 5"
       lean: "Check.five_fourths_plus_five"
-      module: "CheckMore"
+      module: "Check.PowerFreeMore"
       status: proved
     - source: "paper, Table 8, exponent 4/3, q = 5"
       lean: "Check.four_thirds_five"
-      module: "CheckMore"
+      module: "Check.PowerFreeMore"
       status: proved
     - source: "paper, Theorem 5, last statement, infinite words"
       lean: "Check.infinite_word"
-      module: "CheckLimits"
+      module: "Check.PowerFreeLimits"
       status: proved
     - source: "paper, Theorem 5, upper bound for the list repetition threshold"
       lean: "Check.threshold"
-      module: "CheckLimits"
+      module: "Check.PowerFreeLimits"
       status: proved
     - source: "paper, Section 11, growth rates, exponents at least beta"
       lean: "Check.growth_rate"
-      module: "CheckLimits"
+      module: "Check.PowerFreeLimits"
       status: proved
     - source: "paper, Section 11, growth rates, exponents greater than beta"
       lean: "Check.growth_rate_plus"
-      module: "CheckLimits"
+      module: "Check.PowerFreeLimits"
       status: proved
     - source: "paper, Theorem 6, squares, q >= 5"
       lean: "Check.circular_square_free"
-      module: "CheckLimits"
+      module: "Check.PowerFreeLimits"
       status: proved
     - source: "paper, Theorem 6, exponents at least beta"
       lean: "Check.circular_exponent_free"
-      module: "CheckLimits"
+      module: "Check.PowerFreeLimits"
       status: proved
     - source: "paper, Theorem 6, exponents greater than beta"
       lean: "Check.circular_exponent_plus_free"
-      module: "CheckLimits"
+      module: "Check.PowerFreeLimits"
       status: proved
 acknowledgements: "Matthieu Rosenfeld, whose questions started this work, and the Lean and Mathlib communities."

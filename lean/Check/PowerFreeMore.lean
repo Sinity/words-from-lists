@@ -1,6 +1,6 @@
 module
 
-public import Check
+public import Check.PowerFree
 public import PowerFree.Equality
 import Mathlib.Algebra.Order.Floor.Semifield
 

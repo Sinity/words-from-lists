@@ -1,6 +1,6 @@
 module
 
-public import CheckMore
+public import Check.PowerFreeMore
 public import PowerFree.RandomWords
 
 @[expose] public section

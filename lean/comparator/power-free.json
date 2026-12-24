@@ -1,6 +1,6 @@
 {
-  "challenge_module": "Challenge",
-  "solution_module": "CheckLimits",
+  "challenge_module": "Challenge.PowerFree",
+  "solution_module": "Check.PowerFreeLimits",
   "theorem_names": [
     "Check.match_sequences",
     "Check.match_sequences_three",

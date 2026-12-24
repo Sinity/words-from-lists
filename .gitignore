@@ -1,5 +1,5 @@
 .lake/
-/paper/*.aux
-/paper/*.log
-/paper/*.out
+*.aux
+*.log
+*.out
 __pycache__/

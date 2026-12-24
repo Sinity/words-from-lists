@@ -1,6 +1,6 @@
 {
-  "challenge_module": "Challenge",
-  "solution_module": "Check",
+  "challenge_module": "Challenge.LargeLists",
+  "solution_module": "Check.LargeLists",
   "theorem_names": [
     "Check.trees",
     "Check.fixed_lists",
