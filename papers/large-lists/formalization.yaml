@@ -142,4 +142,8 @@ alignment:
       lean: "CheckSquareFree.square_free_eq"
       module: "Check.RandomLetters"
       status: proved
+    - source: "paper, Theorem 2, in the statement file for four letters"
+      lean: "Check.fixed_lists_unique"
+      module: "Check.FourLetters"
+      status: proved
 acknowledgements: "Matthieu Rosenfeld, whose questions started this work, and the Lean and Mathlib communities."
