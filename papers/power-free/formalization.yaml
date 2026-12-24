@@ -74,8 +74,9 @@ sources:
     note: "Proposed the matching in the proof of Lemma 3, for squares, q = 3 and lists fixed in advance."
 status:
   scope: >-
-    The 45 theorems in comparator/power-free.json and the six in
-    comparator/power-free-threshold.json. Not covered: the growth rates quoted
+    The 45 theorems in comparator/power-free.json and the five in
+    comparator/power-free-threshold.json. The elementary circular_le is proved
+    in Check/PowerFreeThreshold.lean but not selected. Not covered: the growth rates quoted
     from Shur in Section 11, and the counterexamples for q = 5
     and lengths 13 and 14 in Section 12.
   sorry_count: 0

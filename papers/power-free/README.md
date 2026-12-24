@@ -74,7 +74,7 @@ The *exponent* of a word is its length divided by a period, so squares have expo
 
 **Not in Lean:** Shur's formulas and numbers for the growth rates; the example with 360 and 408 at the end of Section 11; and the counterexamples for *q* = 5 and lengths 13 and 14, which rest on two programs.
 
-The proof is in [`PowerFree/`](../../lean/PowerFree/), about 14,400 lines; [`PowerFree.lean`](../../lean/PowerFree.lean) lists which lemma of the paper is which Lean theorem. It uses only the axioms `propext`, `Classical.choice` and `Quot.sound`, with no `sorry` and no `native_decide`. [`Challenge/PowerFree.lean`](../../lean/Challenge/PowerFree.lean) has the statements of the first four files, without proofs, and [`Challenge/PowerFreeThreshold.lean`](../../lean/Challenge/PowerFreeThreshold.lean) those of the fifth. General facts about words and trees come from [`LargeLists`](../../lean/LargeLists/), the proof of [Square-free words from large lists](../large-lists/).
+The proof is in [`PowerFree/`](../../lean/PowerFree/), about 14,400 lines; [`PowerFree.lean`](../../lean/PowerFree.lean) lists which lemma of the paper is which Lean theorem. It uses only the axioms `propext`, `Classical.choice` and `Quot.sound`, with no `sorry` and no `native_decide`. [`Challenge/PowerFree.lean`](../../lean/Challenge/PowerFree.lean) has the statements of the first four files, without proofs, and [`Challenge/PowerFreeThreshold.lean`](../../lean/Challenge/PowerFreeThreshold.lean) those of the fifth except `circular_le`, which is elementary. General facts about words and trees come from [`LargeLists`](../../lean/LargeLists/), the proof of [Square-free words from large lists](../large-lists/).
 
 In the folder [`lean`](../../lean/):
 
@@ -86,7 +86,7 @@ lake comparator --config comparator/power-free.json
 lake comparator --config comparator/power-free-threshold.json
 ```
 
-Comparator accepted the 45 statements of the first configuration and the six of the second with Lean's own kernel and with the independent checker NanoDa (24 December 2026, on our own machine; 14 and two minutes, at most 8.1 GiB). In the repository this paper had before, a third checker, con-ron, had accepted 24 of the 45. Lean and Mathlib are pinned at 4.37.1, and every file is a Lean module.
+Comparator accepted the 45 statements of the first configuration and the five of the second with Lean's own kernel and with the independent checker NanoDa (24 December 2026, on our own machine; 14 and two minutes, at most 8.1 GiB). In the repository this paper had before, a third checker, con-ron, had accepted 24 of the 45. Lean and Mathlib are pinned at 4.37.1, and every file is a Lean module.
 
 ## Scripts
 

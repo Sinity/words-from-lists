@@ -32,11 +32,6 @@ def ExponentPlusFree {α : Type} (β : ℝ) (w : List α) : Prop :=
 def Good {α : Type} (c : ℕ → ℕ) (w : List α) : Prop :=
   ∀ v, v <:+: w → ∀ p, 0 < p → HasPeriod v p → v.length < p + c p
 
-/-- The word `w` is written around a circle, and all factors that are not longer than `w` have the
-property `G`. -/
-def Circular {α : Type} (G : List α → Prop) (w : List α) : Prop :=
-  ∀ v, v <:+: w ++ w → v.length ≤ w.length → G v
-
 /-- The infimum of the `β` such that from any lists of `q` letters, one for each position, one can
 write an infinite `β`-free word. -/
 noncomputable def listThreshold (q : ℕ) : ℝ :=
@@ -72,12 +67,6 @@ theorem single_cause (c : ℕ → ℕ) (h1 : 1 ≤ c 1) (hc : ∀ p, 1 ≤ p →
     (u : List α) (hu : Good c u) (y : α) (p p' : ℕ) (hp : 0 < p) (hp' : 0 < p') (v v' : List α)
     (hv : v <:+ u ++ [y]) (hv' : v' <:+ u ++ [y]) (hl : v.length = p + c p)
     (hl' : v'.length = p' + c p') (h : HasPeriod v p) (h' : HasPeriod v' p') : p = p' := by
-  sorry
-
-/-- Equal lists: there are at most as many circular words with the property `G` as words. -/
-theorem circular_le (q n : ℕ) (G : List (Fin q) → Prop) :
-    Set.ncard {w : List (Fin q) | w.length = n ∧ Circular G w} ≤
-      Set.ncard {w : List (Fin q) | w.length = n ∧ G w} := by
   sorry
 
 end Check
