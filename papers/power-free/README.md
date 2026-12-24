@@ -62,17 +62,28 @@ The *exponent* of a word is its length divided by a period, so squares have expo
 | `Check.growth_rate`, `Check.growth_rate_plus` | the growth rate exists, and the least numbers of words that lists can leave have the same one; exponents as in `Check.exponent_free` and `Check.exponent_plus_free` |
 | `Check.circular_square_free`, `Check.circular_exponent_free`, `Check.circular_exponent_plus_free` | Theorem 6, with one list for each place on the circle: at least the share 0.32 of the square-free words is square-free on the circle if *q* ≥ 5; for other exponents the shares are 0.7 (*q* ≥ 4, overlaps and exponents above 2) and 0.52 (*q* ≥ 3, exponents from 3 on) |
 
-**Not in Lean:** the lower bound for the list repetition threshold, which rests on the known values for one alphabet; Shur's formulas and numbers for the growth rates; the entries *q* = 6 and *q* = 20 of Table 7; the example with 360 and 408 at the end of Section 11; Lemma 19; and the counterexamples for *q* = 5 and lengths 13 and 14, which rest on two programs.
+[`Check/PowerFreeThreshold.lean`](../../lean/Check/PowerFreeThreshold.lean) has the rest of Theorem 5 and three smaller results:
 
-The proof is in [`PowerFree/`](../../lean/PowerFree/), about 14,400 lines; [`PowerFree.lean`](../../lean/PowerFree.lean) lists which lemma of the paper is which Lean theorem. It uses only the axioms `propext`, `Classical.choice` and `Quot.sound`, with no `sorry` and no `native_decide`. [`Challenge/PowerFree.lean`](../../lean/Challenge/PowerFree.lean) has the statements of these four files, without proofs. General facts about words and trees come from [`LargeLists`](../../lean/LargeLists/), the proof of [Square-free words from large lists](../large-lists/).
+| Lean name | Statement |
+|---|---|
+| `Check.listThreshold_bounds` | Theorem 5 for all *q* ≥ 2: the list repetition threshold lies between 1 + 1/(*q* − 1) and 1 + 1/(√*q* − 1)² |
+| `Check.listThreshold_near` | for *q* ≥ 4 it differs from 1 + 1/*q* by at most 8/(*q*√*q*) |
+| `Check.threshold_six`, `Check.threshold_twenty` | two entries of Table 7: infinite words without exponents above 10/7 from lists of 6 letters, and above 27/25 from lists of 20 |
+| `Check.single_cause` | Lemma 19 |
+| `Check.circular_le` | among the words over *q* fixed letters, at most as many are good on the circle as on the line |
+
+**Not in Lean:** Shur's formulas and numbers for the growth rates; the example with 360 and 408 at the end of Section 11; and the counterexamples for *q* = 5 and lengths 13 and 14, which rest on two programs.
+
+The proof is in [`PowerFree/`](../../lean/PowerFree/), about 14,400 lines; [`PowerFree.lean`](../../lean/PowerFree.lean) lists which lemma of the paper is which Lean theorem. It uses only the axioms `propext`, `Classical.choice` and `Quot.sound`, with no `sorry` and no `native_decide`. [`Challenge/PowerFree.lean`](../../lean/Challenge/PowerFree.lean) has the statements of the first four files, without proofs, and [`Challenge/PowerFreeThreshold.lean`](../../lean/Challenge/PowerFreeThreshold.lean) those of the fifth. General facts about words and trees come from [`LargeLists`](../../lean/LargeLists/), the proof of [Square-free words from large lists](../large-lists/).
 
 In the folder [`lean`](../../lean/):
 
 ```sh
 lake exe cache get
-lake build Check.PowerFreeLimits           # prints the axiom reports
+lake build Check.PowerFreeThreshold        # prints the axiom reports
 export PATH="$(lean --print-prefix)/bin:$PATH"   # Comparator needs nanoda_bin from the Lean toolchain
 lake comparator --config comparator/power-free.json
+lake comparator --config comparator/power-free-threshold.json
 ```
 
 @CHECKED-POWER@

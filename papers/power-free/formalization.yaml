@@ -55,7 +55,7 @@ sources:
     type: paper
     relationship: formalizes
     id: "https://hexagonmath.org/2612.06314"
-    note: "The paper of this project, also in paper/. Its Theorems 1 and 2 are formalized here, and also Theorems 3, 4 and 6, the upper bound of Theorem 5 and eleven rows of Table 8."
+    note: "The paper of this project, also in paper/. Its Theorems 1 and 2 are formalized here, and also Theorems 3 to 6, Lemma 19 and eleven rows of Table 8."
   - title: "Square-free words from large lists"
     authors: ["Sinity"]
     type: paper
@@ -70,8 +70,9 @@ sources:
     note: "Proposed the matching in the proof of Lemma 3, for squares, q = 3 and lists fixed in advance."
 status:
   scope: >-
-    The 45 theorems in comparator.json. Not covered: the lower bound for the
-    list repetition threshold in Section 11, and the counterexamples for q = 5
+    The 45 theorems in comparator/power-free.json and the six in
+    comparator/power-free-threshold.json. Not covered: the growth rates quoted
+    from Shur in Section 11, and the counterexamples for q = 5
     and lengths 13 and 14 in Section 12.
   sorry_count: 0
   sorry_in_definitions: 0
@@ -262,6 +263,14 @@ alignment:
     - source: "paper, Theorem 5, upper bound for the list repetition threshold"
       lean: "Check.threshold"
       module: "Check.PowerFreeLimits"
+      status: proved
+    - source: "paper, Theorem 5, both bounds for the list repetition threshold"
+      lean: "Check.listThreshold_bounds"
+      module: "Check.PowerFreeThreshold"
+      status: proved
+    - source: "paper, Lemma 19"
+      lean: "Check.single_cause"
+      module: "Check.PowerFreeThreshold"
       status: proved
     - source: "paper, Section 11, growth rates, exponents at least beta"
       lean: "Check.growth_rate"

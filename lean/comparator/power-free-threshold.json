@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Challenge.PowerFreeThreshold",
+  "solution_module": "Check.PowerFreeThreshold",
+  "theorem_names": [
+    "Check.listThreshold_bounds",
+    "Check.listThreshold_near",
+    "Check.threshold_six",
+    "Check.threshold_twenty",
+    "Check.single_cause",
+    "Check.circular_le"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
