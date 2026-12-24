@@ -4,7 +4,7 @@
   "theorem_names": [
     "Check.fixed_lists",
     "Check.trees",
-    "CheckUnique.fixed_lists_unique",
+    "Check.fixed_lists_unique",
     "CheckSquareFree.square_free",
     "CheckSquareFree.square_free_eq"
   ],
