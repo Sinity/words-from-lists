@@ -2,7 +2,7 @@
 
 [Paper (PDF)](square-free-large-lists.pdf) · [Statements and definitions with proofs](../../lean/Check/LargeLists.lean) · [Statements only](../../lean/Challenge/LargeLists.lean) · [Provenance](formalization.yaml)
 
-[Hexagon 2612.06026](https://hexagonmath.org/2612.06026) · [Diderot](https://projectdiderot.com/papers/ae825a03-7771-4c7f-b8ea-3f9a6f9efdac) · [Palomar registry entry](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000019&version=1)
+[Hexagon 2612.06026](https://hexagonmath.org/2612.06026) · [Diderot](https://projectdiderot.com/papers/bc0f4e9c-521e-4098-82bb-c8727959b9c5) · [Palomar registry entry](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000019&version=1)
 
 A word is *square-free* if it has no two equal adjacent blocks. Suppose that at every step someone offers a list of *q* letters, which may depend on everything written so far, and the next letter must come from the list.
 

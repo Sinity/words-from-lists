@@ -18,7 +18,7 @@ For lists of four or more letters see [Square-free words from large lists](../la
 
 This is a computer-assisted proof of the counting comparison suggested in [Rosenfeld (2021), p. 10](https://arxiv.org/pdf/2104.09965v2#page=10) and [Rosenfeld (2026), §8](https://arxiv.org/pdf/2611.26768#page=13). Its fixed-list specialization is the [Left to Solve problem](https://lefttosolve.com/p/square-free-words-from-three-letter-lists).
 
-Published at [Hexagon 2612.05606](https://hexagonmath.org/2612.05606) · [Diderot](https://projectdiderot.com/papers/c829a4b7-a285-4ce1-ae7c-1adbc6801381) · [Palomar registry entry](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000133&version=2). The Palomar entry covers all six theorems in the table.
+Published at [Hexagon 2612.05606](https://hexagonmath.org/2612.05606) · [Diderot](https://projectdiderot.com/papers/b168341c-4670-40c8-99f7-5d6ca5da1535) · [Palomar registry entry](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000133&version=2). The Palomar entry covers all six theorems in the table.
 
 ## Checking it
 
