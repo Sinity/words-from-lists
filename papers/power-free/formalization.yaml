@@ -28,8 +28,10 @@ project:
     set, again from that length on. Further statements give a lower bound for
     growth; infinite words without exponents above 1 + 1/t if q >= t + 2
     sqrt(t), and with all exponents smaller than 1 + 1/(sqrt(q) - 1)^2 if q >=
-    2; and the same growth rate for lists as for one alphabet. The last
-    statements are about words around a circle, with one list for each place.
+    2; and that the smallest number of admissible words over all choices of
+    lists has the same growth rate as the number over one fixed alphabet of q
+    letters. The last statements are about words around a circle, with one list
+    for each place.
     For q >= 5 the number of words from the lists that are square-free on the
     circle is at least 0.32 times the number of words from the same lists that
     are square-free on the line. For words that avoid exponents of at least
