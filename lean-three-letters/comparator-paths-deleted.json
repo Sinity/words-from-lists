@@ -1,0 +1,16 @@
+{
+  "challenge_module": "PathsDeletedChallenge",
+  "solution_module": "CheckPathsDeleted",
+  "theorem_names": [
+    "CheckPathsDeleted.exists_nonrepetitive",
+    "CheckPathsDeleted.path_and_vertex",
+    "CheckPathsDeleted.cycle_and_chord"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}

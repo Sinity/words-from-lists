@@ -1,6 +1,6 @@
 name = "SquareFree"
 version = "0.1.0"
-defaultTargets = ["Challenge", "Solution"]
+defaultTargets = ["Challenge", "Solution", "CheckPathsDeleted", "PathsDeletedChallenge"]
 moreLeanArgs = ["-j2"]
 
 [[require]]
@@ -23,3 +23,12 @@ roots = ["Solution"]
 [[lean_lib]]
 name = "Check"
 roots = ["Check"]
+
+[[lean_lib]]
+name = "PathsDeleted"
+
+[[lean_lib]]
+name = "CheckPathsDeleted"
+
+[[lean_lib]]
+name = "PathsDeletedChallenge"

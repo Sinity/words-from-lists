@@ -14,6 +14,8 @@ For lists of four or more letters see [Square-free words from large lists](../la
 
 **A consequence for graphs: every cycle can be coloured without repetitions from any lists of four colours.** Without repetitions means that on no arc of 2*k* ≤ *n* vertices do the two halves have the same colours in the same order. On a cycle with *n* vertices at least 4·*T*(*n* − 1) colourings from the lists have this property, where *T*(*m*) is the number of square-free words of length *m* on three letters. The count is new here and also holds when the lists are revealed one vertex at a time. That one such colouring exists also follows at once from Theorem 1.1 of [Rosenfeld (2026)](https://arxiv.org/abs/2611.26768). All of this is proved in Lean.
 
+**More graphs.** If deleting *k* vertices from a graph leaves disjoint paths, the graph can be coloured without repetitions, on any of its paths, from any lists of *k* + 3 colours. So four colours are enough for a path with one more vertex, joined to any of its vertices, and for a cycle with one chord. This is proved in Lean too, in [CheckPathsDeleted.lean](../../lean-three-letters/CheckPathsDeleted.lean); version 6 of the paper still calls it a written proof.
+
 This is a computer-assisted proof of the counting comparison suggested in [Rosenfeld (2021), p. 10](https://arxiv.org/pdf/2104.09965v2#page=10) and [Rosenfeld (2026), §8](https://arxiv.org/pdf/2611.26768#page=13). Its fixed-list specialization is the [Left to Solve problem](https://lefttosolve.com/p/square-free-words-from-three-letter-lists).
 
 Published at [Hexagon 2612.05606](https://hexagonmath.org/2612.05606) · [Diderot](https://projectdiderot.com/papers/c829a4b7-a285-4ce1-ae7c-1adbc6801381) · [Palomar registry entry](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000133&version=2). The Palomar entry covers all six theorems in the table.
@@ -29,7 +31,15 @@ Published at [Hexagon 2612.05606](https://hexagonmath.org/2612.05606) · [Didero
 | The same with lists revealed one vertex at a time | `SquareFreeCycles.adaptive_count` |
 | Every cycle has such a colouring | `SquareFreeCycles.exists_colouring` |
 
-[Challenge.lean](../../lean-three-letters/Challenge.lean) states these six theorems using Mathlib only. The [main file](../../lean-three-letters/SquareFree.lean) proves the fixed-list conjecture as `OMA.solution` and the adaptive version as `SquareFreeLists.adaptive`. [Check.lean](../../lean-three-letters/Check.lean) repeats the [catalogue definitions](https://github.com/lefttosolve2/open-math-agents/blob/a1b7838a4c0d924b38d9067664d5449f1b6970ab/statements/square-free-words-from-three-letter-lists.lean) in a fresh namespace and uses `OMA.solution` as the proof term for the original statement.
+Three more are in [CheckPathsDeleted.lean](../../lean-three-letters/CheckPathsDeleted.lean), stated with Mathlib only and repeated without proofs in [PathsDeletedChallenge.lean](../../lean-three-letters/PathsDeletedChallenge.lean). Lean's own kernel has checked them, with no axioms but the three below.
+
+| Statement | Lean |
+|---|---|
+| Lists of *k* + 3 colours, if deleting *k* vertices leaves disjoint paths | `CheckPathsDeleted.exists_nonrepetitive` |
+| Four colours for a path and one more vertex | `CheckPathsDeleted.path_and_vertex` |
+| Four colours for a cycle with one chord | `CheckPathsDeleted.cycle_and_chord` |
+
+[Challenge.lean](../../lean-three-letters/Challenge.lean) states the six theorems of the first table using Mathlib only. The [main file](../../lean-three-letters/SquareFree.lean) proves the fixed-list conjecture as `OMA.solution` and the adaptive version as `SquareFreeLists.adaptive`. [Check.lean](../../lean-three-letters/Check.lean) repeats the [catalogue definitions](https://github.com/lefttosolve2/open-math-agents/blob/a1b7838a4c0d924b38d9067664d5449f1b6970ab/statements/square-free-words-from-three-letter-lists.lean) in a fresh namespace and uses `OMA.solution` as the proof term for the original statement.
 
 From a fresh clone with [elan](https://github.com/leanprover/elan), Git and Python 3.10 or later, run
 
