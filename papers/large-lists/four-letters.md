@@ -9,7 +9,9 @@ These proofs are part of the Lean project in [`lean`](../../lean/).
 | [`Check/UniqueFour.lean`](../../lean/Check/UniqueFour.lean) | Theorem 2 for all *q* ≥ 4: `CheckUnique.fixed_lists_unique`. It joins the two above. |
 | [`RandomLetters`](../../lean/RandomLetters/), stated in [`Check/RandomLetters.lean`](../../lean/Check/RandomLetters.lean) | Theorem 3 for all *q* ≥ 4: `CheckSquareFree.square_free` and, for equality, `CheckSquareFree.square_free_eq`. |
 
-@CHECKED-FOUR@
+Comparator compared the first, third and fourth of these files with statements without proofs ([`Challenge/FourLists.lean`](../../lean/Challenge/FourLists.lean), [`UniqueFour.lean`](../../lean/Challenge/UniqueFour.lean), [`RandomLetters.lean`](../../lean/Challenge/RandomLetters.lean)) and accepted all five theorems with Lean's own kernel and with the independent checker NanoDa (24 December 2026, on our own machine, 29 minutes, 8.3 GiB):
+
+    lake comparator --config comparator/four-letters.json
 
 ## Four letters
 

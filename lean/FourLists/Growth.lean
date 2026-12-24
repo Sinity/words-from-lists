@@ -400,7 +400,7 @@ theorem grow_step {x₀ : ℝ} (hx0 : 0 < x₀) (hx1 : x₀ < 1) {ρlo ρhi : �
           refine (le_pr h0' (fun j c1 c2 => (hr j c1 c2).2) (by omega)).trans
             (mul_le_mul_of_nonneg_right ?_ hw)
           unfold pr
-          calc _ ≤ ∏ _j ∈ range (P-1), x₀ := prod_le_prod (fun _ _ => h0' _) fun _ _ => h1 _
+          calc _ ≤ ∏ _j ∈ range (P-1), x₀ := prod_le_prod₀ (fun _ _ => h0' _) fun _ _ => h1 _
             _ = _ := by simp
       _ = (∑ m ∈ ((range (i+1)).filter (fun P => N < P)).image (fun P => P-1), x₀^m) * W β i := by
           rw [← sum_mul, sum_image]

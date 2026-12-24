@@ -57,7 +57,7 @@ theorem countFrom_congr {h : List α} (hh : ∀ v, choices (h ++ v) = choices' (
   unfold countFrom
   congr 1
   ext v
-  simp only [mem_filter, mem_continuations, Path, hh]
+  simp only [mem_filter, mem_continuations, LargeLists.Path, hh]
 
 theorem countFrom_bad {u : List α} (h : ¬ Good c u) (k : ℕ) : countFrom c choices u k = 0 := by
   unfold countFrom

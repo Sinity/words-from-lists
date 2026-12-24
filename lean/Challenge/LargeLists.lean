@@ -13,7 +13,7 @@ letter must come from it. For `q ≥ 5` at least as many square-free words of le
 written as over one fixed alphabet of `q` letters (`trees`). The same holds for one list for each
 position (`fixed_lists`), and offering the same letters every time gives equality (`constant`).
 
-This file has the definitions and the statements. The proofs are in `Check.lean`, which repeats
+This file has the definitions and the statements. The proofs are in `Check/LargeLists.lean`, which repeats
 both, and in `LargeLists/`.
 -/
 

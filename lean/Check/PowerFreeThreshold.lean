@@ -10,7 +10,7 @@ import Mathlib.Algebra.Order.Floor.Semifield
 /-!
 # The threshold of lists, and two smaller statements
 
-The definitions of good words are those of `Check.lean`.
+The definitions of good words are those of `Check/PowerFree.lean`.
 
 * `listThreshold_bounds`: both bounds of Theorem 5, for all `q ≥ 2`; `listThreshold_near`: the
   threshold is `1 + 1/q + O(q ^ (-3/2))`;

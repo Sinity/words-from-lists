@@ -86,7 +86,7 @@ lake comparator --config comparator/power-free.json
 lake comparator --config comparator/power-free-threshold.json
 ```
 
-@CHECKED-POWER@
+Comparator accepted the 45 statements of the first configuration and the six of the second with Lean's own kernel and with the independent checker NanoDa (24 December 2026, on our own machine; 14 and two minutes, at most 8.1 GiB). In the repository this paper had before, a third checker, con-ron, had accepted 24 of the 45. Lean and Mathlib are pinned at 4.37.1, and every file is a Lean module.
 
 ## Scripts
 

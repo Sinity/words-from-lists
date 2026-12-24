@@ -2,7 +2,7 @@
 
 [Paper (PDF)](square-free-large-lists.pdf) · [Statements and definitions with proofs](../../lean/Check/LargeLists.lean) · [Statements only](../../lean/Challenge/LargeLists.lean) · [Provenance](formalization.yaml)
 
-[Hexagon 2612.06026](https://hexagonmath.org/2612.06026) · [Diderot](https://projectdiderot.com/papers/ae825a03-7771-4c7f-b8ea-3f9a6f9efdac) · [Palomar registry entry](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000019&version=1)
+[Hexagon 2612.06026](https://hexagonmath.org/2612.06026) · [Diderot](https://projectdiderot.com/papers/ae825a03-7771-4c7f-b8ea-3f9a6f9efdac) · [Palomar registry entry](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000019&version=3)
 
 A word is *square-free* if it has no two equal adjacent blocks. Suppose that at every step someone offers a list of *q* letters, which may depend on everything written so far, and the next letter must come from the list.
 
@@ -45,9 +45,10 @@ lake exe cache get
 lake build Check.LargeLists Check.UniqueFour Check.RandomLetters   # prints the axiom reports
 export PATH="$(lean --print-prefix)/bin:$PATH"   # Comparator needs nanoda_bin from the Lean toolchain
 lake comparator --config comparator/large-lists.json               # Challenge/LargeLists.lean against Check/LargeLists.lean
+lake comparator --config comparator/four-letters.json              # the same for the second table
 ```
 
-@CHECKED-LARGE@
+Comparator accepted the six statements for five or more letters with Lean's own kernel and with the independent checker NanoDa (24 December 2026, five minutes, 7.6 GiB). [`comparator/four-letters.json`](../../lean/comparator/four-letters.json) does the same for the five statements in the second table; see [this page](four-letters.md). In the repository this paper had before, a third checker, con-ron, had accepted the six statements too. Lean and Mathlib are pinned at 4.37.1, and all of this ran on our own machine.
 
 ## Scripts
 

@@ -26,6 +26,9 @@ project:
   responsible_maintainers: ["Sinity"]
   license: "Apache-2.0"
 related_formalizations:
+  - id: "https://github.com/Sinity/square-free-large-lists/tree/44e2f4ec27770ef881b02af668d405dad3edffc3"
+    relationship: supersedes
+    note: "The repository this formalization had before. Its Palomar entry is PALOMAR-2026-12-23-000019 (https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000019)."
   - id: "https://github.com/Sinity/square-free-lists/tree/f45d38a5aedaa6fcc6b747e97ed5f9819212f3a0"
     relationship: adapts
     note: "The case q = 3, with a finite certificate. The definitions SquareFree, listCount, continuations and countFrom are taken from it, and wordCount q replaces ternaryCount. The proof here is separate and covers q >= 4."
@@ -38,7 +41,7 @@ sources:
     type: paper
     relationship: formalizes
     id: "https://hexagonmath.org/2612.06026"
-    note: "The paper of this project, also in paper/. Its Theorems 1, 2 and 3 and the equality for constant lists are formalized here."
+    note: "The paper of this project, also in papers/large-lists/. Its Theorems 1, 2 and 3 and the equality for constant lists are formalized here."
   - title: "Avoiding squares over words with lists of size three"
     authors: ["Matthieu Rosenfeld"]
     type: paper
@@ -65,15 +68,12 @@ sources:
     note: "Proposed the matching in the proof of Lemma 2, for q = 3 and lists fixed in advance."
 status:
   scope: >-
-    The main project proves the six theorems in comparator.json: trees,
-    fixed_lists and below for q >= 5, and three theorems on equality. The
-    folder lean-4.33 has more projects, for Lean 4.33.1: trees and
-    fixed_lists for q >= 4, and Theorems 2 and 3 of the paper for q >= 4. Not
-    covered: some numbers in Section 1, which come from the programs in
-    scripts/ and are not used in the proof. In the alignment below, the modules
-    FourLists.Main, CheckUnique and CheckSquareFree belong to the projects
-    square-free-lists-four, square-free-lists-unique-four and
-    square-free-random in lean-4.33.
+    The six theorems in comparator/large-lists.json, trees, fixed_lists and
+    below for q >= 5 and three theorems on equality, and the five in
+    comparator/four-letters.json: trees and fixed_lists for q >= 4, and
+    Theorems 2 and 3 of the paper for q >= 4. Not covered: some numbers in
+    Section 1, which come from the programs in computations/large-lists and
+    are not used in the proof.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -127,8 +127,8 @@ alignment:
       module: "Check.LargeLists"
       status: proved
     - source: "paper, Theorem 1 for q >= 4"
-      lean: "LargeLists.adaptive_four"
-      module: "FourLists.Main"
+      lean: "Check.trees"
+      module: "Check.FourLists"
       status: proved
     - source: "paper, Theorem 2"
       lean: "CheckUnique.fixed_lists_unique"

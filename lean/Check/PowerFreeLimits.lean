@@ -12,7 +12,7 @@ public import PowerFree.Threshold
 /-!
 # Infinite words, growth rates and circular words
 
-The definitions of good words are those of `Check.lean`.
+The definitions of good words are those of `Check/PowerFree.lean`.
 
 * `infinite_word`: from lists of `q ≥ t + 2 √t` letters one can write an infinite word without
   exponents above `1 + 1/t`;

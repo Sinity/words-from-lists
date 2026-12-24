@@ -31,7 +31,7 @@ Published at [Hexagon 2612.05606](https://hexagonmath.org/2612.05606) · [Didero
 | The same with lists revealed one vertex at a time | `SquareFreeCycles.adaptive_count` |
 | Every cycle has such a colouring | `SquareFreeCycles.exists_colouring` |
 
-Three more are in [CheckPathsDeleted.lean](../../lean-three-letters/CheckPathsDeleted.lean), stated with Mathlib only and repeated without proofs in [PathsDeletedChallenge.lean](../../lean-three-letters/PathsDeletedChallenge.lean). Lean's own kernel has checked them, with no axioms but the three below.
+Three more are in [CheckPathsDeleted.lean](../../lean-three-letters/CheckPathsDeleted.lean), stated with Mathlib only and repeated without proofs in [PathsDeletedChallenge.lean](../../lean-three-letters/PathsDeletedChallenge.lean). Lean has checked them when compiling, with no axioms but the three below, and Comparator found the statements in the two files identical. The independent checkers have not finished on them.
 
 | Statement | Lean |
 |---|---|
@@ -65,7 +65,7 @@ The proof uses 291 modules, about 425 MiB, mostly integer witnesses whose proper
 
 For version 4 every module of the project was compiled from nothing in a fresh clone, with only Mathlib precompiled. This took a little more than three hours on one desktop machine, with at most 5.5 GB of memory, and the final check printed the lines above.
 
-Three further checks accepted all six theorems, with no axioms but the three above. Comparator compared the statements with [Challenge.lean](../../lean-three-letters/Challenge.lean) and checked the proofs with Lean's own kernel. The independent checkers NanoDa and con-ron checked the exported proofs. All of this ran on our own machine.
+Three further checks accepted all six theorems of the first table, with no axioms but the three above; the Lean files of these theorems have not changed since. Comparator compared the statements with [Challenge.lean](../../lean-three-letters/Challenge.lean) and checked the proofs with Lean's own kernel. The independent checkers NanoDa and con-ron checked the exported proofs. All of this ran on our own machine.
 
 ## Checking the computations without Lean
 

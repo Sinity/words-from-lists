@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge.FourLetters",
+  "solution_module": "Check.FourLetters",
+  "theorem_names": [
+    "Check.fixed_lists",
+    "Check.trees",
+    "CheckUnique.fixed_lists_unique",
+    "CheckSquareFree.square_free",
+    "CheckSquareFree.square_free_eq"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Algebra.BigOperators.Field
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 public import Mathlib.Data.Fintype.BigOperators
 public import Mathlib.Data.Set.Card
 public import Mathlib.Data.Set.Finite.Lattice
@@ -126,9 +126,9 @@ lemma exists_least [Fintype α] {q : ℕ} (hq : 0 < q) (hc : q ≤ Fintype.card 
   have hnn : 0 ≤ ∑ a, (q * p a - if a ∈ S then s else 0) * (x a - x c) := by
     refine sum_nonneg fun a _ ↦ ?_
     by_cases ha : a ∈ S
-    · rw [if_pos ha]
+    · rw [ite_eq_left ha]
       exact mul_nonneg_of_nonpos_of_nonpos (by linarith [h1 a]) (by linarith [hmax a ha])
-    · rw [if_neg ha, sub_zero]
+    · rw [ite_eq_right ha, sub_zero]
       exact mul_nonneg (mul_nonneg (Nat.cast_nonneg q) (h0 a)) (by linarith [hout a ha])
   linarith
 

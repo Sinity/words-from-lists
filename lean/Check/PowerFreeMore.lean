@@ -9,7 +9,7 @@ import Mathlib.Algebra.Order.Floor.Semifield
 /-!
 # Further results on power-free words from lists
 
-The definitions are those of `Check.lean`.
+The definitions are those of `Check/PowerFree.lean`.
 
 * `five_thirds`, `eight_fifths`, `eight_fifths_plus`, `three_halves_plus`, `three_halves`,
   `seven_fifths_plus`, `three_halves_five`, `seven_fifths_plus_five`, `four_thirds_plus_five`,

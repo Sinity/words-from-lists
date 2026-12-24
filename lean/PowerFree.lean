@@ -18,7 +18,7 @@ public import PowerFree.TwoLow
 /-!
 # Power-free words from lists
 
-The statements are in `Check.lean`, `CheckMore.lean`, `CheckRandom.lean` and `CheckLimits.lean`.
+The statements are in `Check/PowerFree.lean`, `PowerFreeMore.lean`, `PowerFreeRandom.lean` and `PowerFreeLimits.lean`.
 Lemma numbers are those of the paper.
 
 * Lemma 1, growth: `Growth`, `W_lower`, `W_step_run`; its constants: `Constants`,

@@ -114,7 +114,7 @@ theorem lost_le {x : ℝ} (h0 : 0 < x) (h1 : x < 1) {k : ℕ}
 
 theorem lost_eq_zero {n M k : ℕ} (h : k ≤ M) : lost β n M k = 0 := by
   unfold lost pairs
-  rw [if_neg (by omega), filter_false_of_mem, sum_empty]
+  rw [ite_eq_right (by omega), filter_false_of_mem, sum_empty]
   intro x _; omega
 
 /-! ## Reading an entry for another word -/
@@ -276,7 +276,7 @@ theorem hi_step {ρ : ℕ → ℝ} {lo hi : List β → ℕ → ℝ} {k : ℕ} {
     have b4 : 1 ≤ p.length := by
       rw [Nat.one_le_iff_ne_zero, Ne, List.length_eq_zero_iff]
       rintro rfl; exact b2 (by simpa using hg)
-    unfold Fp; rw [if_pos b1]
+    unfold Fp; rw [ite_eq_left b1]
     exact b3.le b1 (hv _ (by omega)) (pr_le h0 hr b1)
   have a3 := mul_le_mul_of_nonneg_right h3 (show (0:ℝ) ≤ W β k by positivity)
   rw [sub_mul, one_mul] at a3
@@ -297,13 +297,13 @@ theorem lo_step {x₀ : ℝ} (hx0 : 0 < x₀) (hx1 : x₀ < 1) {ρ : ℕ → ℝ
     intro p hp
     obtain ⟨b1, b2, b3⟩ := h2 p hp
     have b4 := List.length_pos_iff.mpr b1
-    unfold Fp; rw [if_pos b2]
+    unfold Fp; rw [ite_eq_left b2]
     exact b3.ge b2 (hv _ (by omega)) (le_pr h0 hr b2)
   have hW : ∀ i ≤ k, (W β (k-i) : ℝ) ≤ x₀^i * W β k := by
     intro i hi
     refine (le_pr h0 hr hi).trans (mul_le_mul_of_nonneg_right ?_ hw)
     unfold pr
-    calc _ ≤ ∏ _j ∈ range i, x₀ := prod_le_prod (fun _ _ => h0 _) fun _ _ => h0' _
+    calc _ ≤ ∏ _j ∈ range i, x₀ := prod_le_prod₀ (fun _ _ => h0 _) fun _ _ => h0' _
       _ = _ := by simp
   have a3 : (lost β (x ++ [l]).length M k : ℝ) ≤ T * W β k := by
     rcases h4 with h4 | h4

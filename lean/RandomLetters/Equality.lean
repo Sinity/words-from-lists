@@ -180,7 +180,7 @@ theorem uniform_of_le (hq : 0 < q) (hn : 2 ≤ n) (hr : ∀ i, Weights q (r i)) 
   have low : ∀ r' : Fin n → α → ℝ, (∀ i, Weights q (r' i)) → T ≤ weight G r' := by
     intro r' hr'
     obtain ⟨L, hL, hle⟩ := exists_lists (G := G) hq hr' univ
-    simp only [mem_univ, if_true] at hle
+    simp only [mem_univ, ite_true] at hle
     exact (hT L fun i ↦ hL i (mem_univ i)).trans hle
   -- no weight lies strictly between zero and one
   have h01 : ∀ i a, r i a = 0 ∨ r i a = 1 := by

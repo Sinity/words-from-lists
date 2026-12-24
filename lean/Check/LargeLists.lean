@@ -6,7 +6,7 @@ public import LargeLists
 
 /-!
 Independent copy of the definitions and the statements, in a fresh namespace.
-Reading this file is enough to know what has been proved. `Challenge.lean` contains the
+Reading this file is enough to know what has been proved. `Challenge/LargeLists.lean` contains the
 same definitions and statements without proofs.
 -/
 

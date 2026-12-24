@@ -21,7 +21,7 @@ are uniform on one set of `q` letters.
 * `random_match_sequences_eq`, `random_power_free_eq`, `random_exponent_free_eq`,
   `random_exponent_plus_free_eq`: equality.
 
-The definitions of good words are those of `Check.lean`.
+The definitions of good words are those of `Check/PowerFree.lean`.
 -/
 
 namespace Check

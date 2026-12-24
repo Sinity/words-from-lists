@@ -138,7 +138,7 @@ variable {choices choices' : List α → Finset α}
 theorem path_append_iff {h v : List α} :
     Path choices [] (h ++ v) ↔ Path choices [] h ∧ Path choices h v := by
   induction v using List.reverseRecOn with
-  | nil => simp [Path]
+  | nil => simp [LargeLists.Path]
   | append_singleton v a ih =>
     rw [← List.append_assoc, path_snoc, ih, and_assoc]
     refine and_congr_right fun _ => ⟨fun h1 => path_append h1.1 h1.2, fun h1 => ?_⟩

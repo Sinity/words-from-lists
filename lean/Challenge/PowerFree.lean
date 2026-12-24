@@ -45,8 +45,8 @@ words of length `n` can be written as over one fixed alphabet of `q` letters:
   `random_exponent_plus_free_eq`: if the letters are independent, there is equality only for
   uniform letters from one set, from the first length at which a word is excluded.
 
-This file has the definitions and the statements. The proofs are in `Check.lean`,
-`CheckMore.lean`, `CheckRandom.lean` and `CheckLimits.lean`, which repeat both, and in `PowerFree/`.
+This file has the definitions and the statements. The proofs are in `Check/PowerFree.lean`,
+`PowerFreeMore.lean`, `PowerFreeRandom.lean` and `PowerFreeLimits.lean`, which repeat both, and in `PowerFree/`.
 * `infinite_word`, `threshold`: infinite words without large exponents, for lists of `q` letters;
 * `growth_rate`, `growth_rate_plus`: the least numbers of words that lists can leave have the same
   growth rate as the numbers of words over one alphabet;

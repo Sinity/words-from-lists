@@ -1,0 +1,53 @@
+module
+
+public import Mathlib
+
+/-! The statements of `Check/FourLists.lean` without proofs, for Comparator. -/
+
+@[expose] public section
+
+namespace Check
+
+/-- In every pair of adjacent, equally long nonempty blocks, at least one
+corresponding pair of letters differs. Positions are indexed from zero. The two long
+terms only prove that the positions `start + j` and `start + len + j` are below `n`. -/
+def SquareFree {α : Type} {n : ℕ} (w : Fin n → α) : Prop :=
+  ∀ (start len : ℕ), 0 < len → (h : start + 2 * len ≤ n) →
+    ∃ j : Fin len,
+      w ⟨start + j.val, Nat.lt_of_lt_of_le (Nat.add_lt_add_left j.isLt start)
+          (Nat.le_trans (Nat.add_le_add_left (Nat.le_mul_of_pos_left len Nat.two_pos) start) h)⟩ ≠
+      w ⟨start + len + j.val, Nat.lt_of_lt_of_le (Nat.add_lt_add_left j.isLt (start + len))
+          (Nat.le_trans (Nat.le_of_eq ((Nat.add_assoc start len len).trans
+            (congrArg (start + ·) (Nat.two_mul len).symm))) h)⟩
+
+/-- Square-free words of length `n` over one alphabet of `q` letters. -/
+noncomputable def wordCount (q n : ℕ) : ℕ := by
+  classical
+  exact (Finset.univ.filter (fun w : Fin n → Fin q => SquareFree w)).card
+
+/-- Square-free words with the letter at position `i` taken from `L i`. -/
+noncomputable def listCount {α : Type} {n : ℕ} (L : Fin n → Finset α) : ℕ := by
+  classical
+  exact (Finset.univ.filter
+    (fun w : (i : Fin n) → ↥(L i) => SquareFree (fun i => (w i).val))).card
+
+/-- A word with no factor `u u`, `u` nonempty. -/
+def Good {α : Type} (w : List α) : Prop :=
+  ∀ (x u y : List α), u ≠ [] → w ≠ x ++ u ++ u ++ y
+
+/-- Words of length `n` in which the letter written after each prefix `u` is in `choices u`.
+These are the root-to-leaf paths of a tree of depth `n`. -/
+def paths {α : Type} (choices : List α → Finset α) (n : ℕ) : Set (List α) :=
+  {w | w.length = n ∧ ∀ u a v, w = u ++ a :: v → a ∈ choices u}
+
+theorem fixed_lists (q : ℕ) (hq : 4 ≤ q) (n : ℕ) (α : Type) (L : Fin n → Finset α)
+    (hL : ∀ i, (L i).card = q) : wordCount q n ≤ listCount L := by
+  sorry
+
+/-- The number of square-free root-to-leaf paths is at least `wordCount q n`. -/
+theorem trees (q : ℕ) (hq : 4 ≤ q) (n : ℕ) (α : Type) (choices : List α → Finset α)
+    (h : ∀ u : List α, u.length < n → (choices u).card = q) :
+    wordCount q n ≤ Set.ncard {w ∈ paths choices n | Good w} := by
+  sorry
+
+end Check

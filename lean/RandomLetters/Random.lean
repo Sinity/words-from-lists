@@ -35,7 +35,7 @@ lemma word_succ (X : ℕ → Ω → α) (n : ℕ) (ω : Ω) : word X (n + 1) ω 
 omit [IsProbabilityMeasure μ] in
 lemma measurableSet_word (hX : ∀ i < n, Measurable (X i)) (P : List α → Prop) :
     MeasurableSet {ω | P (word X n ω)} := by
-  have h : Measurable fun ω ↦ fun i : Fin n ↦ X i ω := measurable_pi_lambda _ fun i ↦ hX i i.2
+  have h : Measurable fun ω ↦ fun i : Fin n ↦ X i ω := Measurable.of_eval fun i ↦ hX i i.2
   exact h (Set.toFinite {w : Fin n → α | P (List.ofFn w)}).measurableSet
 
 /-- **Random letters.** If at least `T` paths in every tree with `q` letters after each word have

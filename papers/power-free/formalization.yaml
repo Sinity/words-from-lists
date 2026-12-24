@@ -43,6 +43,9 @@ project:
   responsible_maintainers: ["Sinity"]
   license: "Apache-2.0"
 related_formalizations:
+  - id: "https://github.com/Sinity/power-free-lists/tree/fcd0eaeba85c771b9a3ffcb8db9a5fe3deaf8697"
+    relationship: supersedes
+    note: "The repository this formalization had before."
   - id: "https://github.com/Sinity/square-free-large-lists"
     relationship: adapts
     note: "The case of squares. General facts about words and trees come from its files in LargeLists/, which are in the same Lean project; the method of fees is the same."
@@ -55,7 +58,7 @@ sources:
     type: paper
     relationship: formalizes
     id: "https://hexagonmath.org/2612.06314"
-    note: "The paper of this project, also in paper/. Its Theorems 1 and 2 are formalized here, and also Theorems 3 to 6, Lemma 19 and eleven rows of Table 8."
+    note: "The paper of this project, also in papers/power-free/. Its Theorems 1 and 2 are formalized here, and also Theorems 3 to 6, Lemma 19 and eleven rows of Table 8."
   - title: "Square-free words from large lists"
     authors: ["Sinity"]
     type: paper
