@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "Please cite the paper you use. All of them are listed under references."
+title: "Words from lists: papers and Lean proofs"
+type: software
+authors:
+  - name: "Sinity"
+license: Apache-2.0
+repository-code: "https://github.com/Sinity/words-from-lists"
+references:
+  - {type: article, title: "Square-free words from adaptive lists", authors: [{name: "Sinity"}], year: 2026, url: "https://hexagonmath.org/2612.05606"}
+  - {type: article, title: "Square-free words from large lists", authors: [{name: "Sinity"}], year: 2026, url: "https://hexagonmath.org/2612.06026"}
+  - {type: article, title: "Power-free words from lists", authors: [{name: "Sinity"}], year: 2026, url: "https://hexagonmath.org/2612.06314"}

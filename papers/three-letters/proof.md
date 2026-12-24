@@ -4,7 +4,7 @@
 
 A list may depend on the entire path preceding it. Lists depending only on the depth give the original fixed-list comparison. These are the two questions in the paragraph on counting in [Rosenfeld, §8](https://arxiv.org/pdf/2611.26768#page=13).
 
-This is a computer-assisted proof. The finite arithmetic uses integers and fractions. The [ternary estimates](transfer/q.md) and the first-payment bounds are regenerated from source by [verify.py](verify.py).
+This is a computer-assisted proof. The finite arithmetic uses integers and fractions. The [ternary estimates](../../computations/three-letters/transfer/q.md) and the first-payment bounds are regenerated from source by [verify.py](../../computations/three-letters/verify.py).
 
 Write F(s,j) for the exact number of square-free continuations by j letters of a history s over one ternary alphabet, with zero value if s is already illegal. T_n=F(empty,n). A history on fewer than three letters can be embedded into an arbitrary ternary alphabet. Renaming does not affect the count. A square is a contiguous factor XX with X nonempty. Its period here means |X|.
 
@@ -131,4 +131,4 @@ The last argument is the maximum number of stationary sweeps. The program fails 
 
 All seed comparisons passed at every short horizon and through the stationary computation. The maximum decrease was 0 at sweep 117, numbering from 0, with a minimum stationary seed gap of 4,362,263 in units of 10⁻⁸. This verifies (1) for every horizon. Combining it with the two bounds on assigned payments proves the theorem.
 
-Both this adaptive statement and the fixed-list conjecture have [complete proofs in Lean 4](lean/SquareFree.lean). The two numerical checkers give separate ways to verify the finite inequalities in these notes.
+Both this adaptive statement and the fixed-list conjecture have [complete proofs in Lean 4](../../lean-three-letters/SquareFree.lean). The two numerical checkers give separate ways to verify the finite inequalities in these notes.

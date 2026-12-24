@@ -45,7 +45,7 @@ project:
 related_formalizations:
   - id: "https://github.com/Sinity/square-free-large-lists"
     relationship: adapts
-    note: "The case of squares. The files in LargeLists/ are copied from its part for q >= 5; the method of fees is the same."
+    note: "The case of squares. General facts about words and trees come from its files in LargeLists/, which are in the same Lean project; the method of fees is the same."
 classification:
   arxiv: ["math.CO", "cs.FL", "cs.DM"]
   msc2020: ["68R15", "05A16", "68V15"]

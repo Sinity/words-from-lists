@@ -1,0 +1,62 @@
+# Words from lists
+
+A word is *square-free* if no block stands twice in a row: `0120` is square-free, `0101` is not. With two letters every long word contains a square. With three letters there are square-free words of every length, as Axel Thue proved in 1906.
+
+Now suppose that at every step someone offers you a list of letters, which may depend on everything you have written so far, and your next letter must come from it. Which lists leave you the fewest square-free words? **Always the same letters.** The three papers here prove this for lists of three or more letters: for square-free words, for cube-free words and for all exponents above 2. Lean 4 has checked the proofs.
+
+![Two trees of words of length two. With the letters 0, 1, 2 at every step, six words are square-free. If 0, 1, 3 are offered after 2, seven are](papers/three-letters/figure.svg)
+
+Words of length two; dashed branches end in a square. Left: always the letters 0, 1, 2. Right: after 2 the letters 0, 1, 3 are offered, which leaves one word more.
+
+## Papers
+
+| Paper | What it proves | In Lean | Published |
+|---|---|---|---|
+| [**Square-free words from adaptive lists**](papers/three-letters/) ([PDF](papers/three-letters/square-free-lists.pdf)) | Lists of three letters: constant lists leave the fewest square-free words, and among lists fixed in advance only they do. Suggested by Matthieu Rosenfeld. A consequence: every cycle can be coloured without repetitions from any lists of four colours. | six theorems: [`lean-three-letters`](lean-three-letters/SquareFree.lean) | [Hexagon](https://hexagonmath.org/2612.05606), [Diderot](https://projectdiderot.com/papers/c829a4b7-a285-4ce1-ae7c-1adbc6801381), [Palomar](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000133&version=2) |
+| [**Square-free words from large lists**](papers/large-lists/) ([PDF](papers/large-lists/square-free-large-lists.pdf)) | The same for lists of four or more letters, and for random letters. | Theorems 1 to 3: [`Check/LargeLists`](lean/Check/LargeLists.lean), [`FourLists`](lean/Check/FourLists.lean), [`UniqueFour`](lean/Check/UniqueFour.lean), [`RandomLetters`](lean/Check/RandomLetters.lean) | [Hexagon](https://hexagonmath.org/2612.06026), [Diderot](https://projectdiderot.com/papers/ae825a03-7771-4c7f-b8ea-3f9a6f9efdac), [Palomar](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000019&version=1) |
+| [**Power-free words from lists**](papers/power-free/) ([PDF](papers/power-free/power-free-lists.pdf)) | The same for cubes and for every exponent above 2, for lists of three or more letters; with two letters for exponents above 3. Below exponent 2 it is false. | 45 theorems: [`Check/PowerFree`](lean/Check/PowerFree.lean) and three files beside it; its page lists what is not in Lean | [Hexagon](https://hexagonmath.org/2612.06314), [Diderot](https://projectdiderot.com/papers/64e90094-e10e-4dbc-b703-944ffbe1541b) |
+
+Each folder in [`papers`](papers/) has the paper and a page that explains the result, the proof and the Lean statements.
+
+## Checking the proofs
+
+There are two Lean projects, because the proof for three letters is very large.
+
+**[`lean`](lean/)**: lists of four and more letters, and all powers. With [elan](https://github.com/leanprover/elan) installed:
+
+```sh
+cd lean
+lake exe cache get      # Mathlib, already compiled
+lake build
+```
+
+**[`lean-three-letters`](lean-three-letters/)**: about 425 MiB of Lean, mostly tables of integers whose properties the Lean kernel verifies. A full build takes several hours:
+
+```sh
+cd lean-three-letters
+lake exe cache get
+python3 build.py -j 2
+```
+
+To get everything except these tables, about 5 MB:
+
+```sh
+git clone --filter=blob:none --no-checkout https://github.com/Sinity/words-from-lists
+cd words-from-lists
+git sparse-checkout set --no-cone '/*' '!/lean-three-letters/SquareFree/'
+git checkout main
+```
+
+In `lean`, the files in [`Check`](lean/Check/) state each theorem from scratch, prove it from the files of the project and print the axioms used; [`Challenge`](lean/Challenge/) has statements without proofs for the tool Comparator. All theorems use only the axioms `propext`, `Classical.choice` and `Quot.sound`. There is no `sorry` in a proof and no `native_decide`.
+
+The programs in [`computations`](computations/) check numbers in the papers or explored small cases. The page of each paper says which of them its written proof uses. The Lean proofs use none.
+
+## Before this repository
+
+Each paper had a repository of its own until December 2026: `square-free-lists`, `square-free-large-lists` and `power-free-lists`. They stay readable, because the published papers link to them, and `square-free-lists` has the earlier versions of its paper. Their whole history is also part of this one.
+
+## Contributions
+
+Sinity directed the projects. OpenAI Codex and Anthropic Claude agents found the arguments and wrote the Lean proofs, the programs and the papers; the page of each paper says who did what, and names the sources. No human mathematical review is claimed.
+
+The repository is licensed under [Apache-2.0](LICENSE). The papers are also available under CC BY 4.0. [NOTICE](NOTICE) names the material by others. To cite a paper, see [CITATION.cff](CITATION.cff).
