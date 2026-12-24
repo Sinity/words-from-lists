@@ -13,7 +13,8 @@ project:
     greater than beta, if q >= 3 and beta >= 2, or if q = 2 and beta >= 3. For
     q >= 3 it also holds for a more general kind of forbidden repetition,
     given by the numbers of matches c(p) at distance p, under growth
-    conditions on c and if N does not divide c(N) for large N. Two of these
+    conditions on c and if N does not divide c(N) for any N >= c(q-1) + q - 1.
+    Two of these
     comparisons start from a given word that is itself allowed and has at most
     q different letters. Offering the same q letters at every vertex gives
     equality. If one list is fixed for each position, only equal lists give
@@ -58,7 +59,7 @@ sources:
     type: paper
     relationship: formalizes
     id: "https://hexagonmath.org/2612.06314"
-    note: "The paper of this project, also in papers/power-free/. Its Theorems 1 and 2 are formalized here, and also Theorems 3 to 6, Lemma 19 and eleven rows of Table 8."
+    note: "The paper of this project, also in papers/power-free/. Its Theorems 1 and 2 are formalized here, and also Theorems 3 to 6 and Lemma 19. For eleven rows of Table 8 Lean proves the two counts at the stated length: some adaptive lists allow exactly the stated number of good words, and constant lists allow the stated larger number. That no failure occurs at a smaller length is not in Lean; it rests on the computations described in Section 12, within the limits named there."
   - title: "Square-free words from large lists"
     authors: ["Sinity"]
     type: paper
