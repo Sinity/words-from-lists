@@ -1,0 +1,23 @@
+{
+  "challenge_module": "Challenge.LargeListsMore",
+  "solution_module": "LargeLists",
+  "theorem_names": [
+    "LargeLists.merging",
+    "LargeLists.figure",
+    "LargeLists.four_periods",
+    "LargeLists.adaptive_few",
+    "LargeLists.twelve",
+    "LargeLists.thirteen",
+    "LargeLists.two_lists",
+    "LargeLists.three_lists",
+    "LargeLists.ternary_thirteen",
+    "LargeLists.no_embedding"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

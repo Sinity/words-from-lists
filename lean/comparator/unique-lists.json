@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge.UniqueLists",
+  "solution_module": "Check.UniqueLists",
+  "theorem_names": [
+    "Check.fixed_lists",
+    "Check.fixed_lists_of_trees"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
