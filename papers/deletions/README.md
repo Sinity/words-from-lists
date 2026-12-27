@@ -63,6 +63,6 @@ It needs TeX Live with the newpx and Source Sans Pro fonts. The style file `sini
 
 ## Contributions
 
-Sinity directed the project. Claude agents (Anthropic) found the arguments, wrote the Lean proofs and the paper, and checked each other's proofs. No human mathematical review is claimed.
+Sinity directed the project. OpenAI Codex agents (GPT-6.3 Astra) found the arguments and wrote most of the Lean proofs. Claude (Opus 5.6, Anthropic) completed the Lean proofs, wrote the paper and checked the arguments. No human mathematical review is claimed.
 
 Licence: [Apache-2.0](../../LICENSE); the paper is also available under CC BY 4.0 ([NOTICE](../../NOTICE)).

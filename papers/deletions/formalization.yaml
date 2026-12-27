@@ -45,11 +45,12 @@ status:
 automation:
   methods:
     - method: agent
-      models: ["Anthropic Claude agents"]
-      framework: "Claude Code"
+      models: ["OpenAI GPT-6.3 Astra", "Anthropic Claude Opus 5.6"]
+      framework: "OpenAI Codex and Claude Code"
       tool_setup: >-
-        Claude agents found the arguments, reviewed them, and wrote the Lean
-        proofs and the paper. The table for the five-letter theorem was found
+        Codex agents found the arguments and wrote most of the Lean proofs.
+        Claude completed the Lean proofs, wrote the paper and checked the
+        arguments. The table for the five-letter theorem was found
         by a program and is checked by the Lean kernel.
   spend_usd: "Subscription usage, cost not separately measured."
   notes: "Sinity directed the project."
@@ -60,7 +61,7 @@ fidelity:
     most k + 2 letters.
 review:
   status: agent-reviewed
-  reviewers: ["Anthropic Claude agents"]
+  reviewers: ["OpenAI Codex agents", "Anthropic Claude agents"]
   notes: "No human mathematical review is claimed."
 alignment:
   namespace: "CheckDeletions"
