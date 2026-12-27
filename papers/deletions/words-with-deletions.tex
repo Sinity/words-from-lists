@@ -1,0 +1,211 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{sinity-paper}
+\hypersetup{pdftitle={Square-free words that survive deletions}}
+\field{COMBINATORICS ON WORDS}\version{Research preprint}\paperdate{28 December 2026}
+\shorttitle{Square-free words that survive deletions}\footlinks{}
+\newcommand{\floor}[1]{\lfloor#1\rfloor}\newcommand{\half}{\floor{k/2}}\newcommand{\B}{\floor{3k/2}}
+\begin{document}
+\papertitle{Square-free words\\that survive deletions}{Lean has checked Theorems 1 to 5. No human mathematical review.}
+A word is \emph{square-free} if no block stands twice in a row. The word \word{abcab} is square-free, but if its \word{c} is deleted, the square \word{abab} remains. We say that a word \emph{survives $k$ deletions} if it is square-free and stays so whenever at most $k$ of its letters, at any places, are deleted.
+
+Suppose that at every step someone offers a finite set of letters, and the next letter must be one of them. The offers may depend on everything written so far. How many letters must every offer have, so that one can write for ever and every word on the way survives $k$ deletions?
+
+\thmbox{MAIN RESULTS}{\begin{center}\small\renewcommand{\arraystretch}{1.25}\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+\toprule
+\textsf{\textbf{Deletions}} & \textsf{\textbf{Letters in every offer}} & \textsf{\textbf{Result}}\\
+\midrule
+$k=1$ & 5 & enough; at least $2^n$ words of length $n$\\
+$k\ge0$ & $k+t+13$, with $t\ge1$ & enough; $t$ choices stay open at every step\\
+$k\ge0$ & $\B+5$ & enough; the better bound for $2\le k\le17$\\
+$k\ge0$ & $k+2$ & not enough, already for words of length $k+4$\\
+\bottomrule
+\end{tabular}\end{center}
+In the first three rows the letters are chosen by one rule, fixed before the offers are known.}
+
+So the smallest sufficient size lies between $k+3$ and $k+14$: each further deletion costs one letter, up to a bounded error.
+
+Words that survive one deletion were introduced by Dębski, Grytczuk and Pawlik~\cite{1}, who call them \emph{steady}. They show that four fixed letters suffice for steady words of every length, that sets of seven letters suffice if one set is given for each place, and conjecture that sets of four suffice there. Theorem~1 lowers seven to five, and it allows sets that depend on the word written so far. We have not found earlier results for more than one deletion.
+
+\parttitle{1}{Statements}
+An \emph{offer map} gives a finite set $C(u)$ of letters for every word $u$. A word $w$ \emph{follows} $C$ if, for every prefix $ua$ of $w$ with last letter $a$, we have $a\in C(u)$. The alphabet may be infinite. A \emph{rule} chooses a letter from a pair (word, offered set); it sees neither later offers nor the map $C$.
+
+\thm{1}{five_letters, five_letters_count} There is a rule which, for every offer map with $|C(u)|\ge5$ for all $u$, writes an infinite sequence whose prefixes all survive one deletion. For every such map at least $2^n$ words of length $n$ follow $C$ and survive one deletion.\upr
+
+\thm{2}{many_deletions} For every $k\ge0$ there is a rule that marks some of the offered letters, with this property. If $t\ge1$ and every offer has at least $k+t+13$ letters, then every word written with marked letters only survives $k$ deletions, at least $t$ letters are marked after each of these words, and there are at least $(t+12-\frac{303}{800})^n$ of them of length $n$.\upr
+
+\thm{3}{few_letters} No word of length $k+4$ or more over an alphabet of $k+2$ letters survives $k$ deletions.\upr
+
+The length is best possible: with $k+2$ different letters, the word $x_1x_2\dots x_{k+2}x_1$ has length $k+3$ and survives $k$ deletions, because its only two equal letters have $k+1$ letters between them.
+
+The next theorem says how far apart equal blocks must be. Blocks may overlap; their \emph{distance} is the difference of their starting places.
+
+\thm{4}{apart, apart_sharp} Suppose that in the word $w$ any two equal blocks of length $m$ at different places have distance greater than $(\B+1)\,m$, for every $m\ge1$. Then $w$ survives $k$ deletions. For every $k$ this fails if ``greater than'' is replaced by ``at least''.\upr
+
+\thm{5}{few_deletions} For every $k\ge0$ there is a rule which, if every offer has at least $\B+5$ letters, writes an infinite sequence whose prefixes all survive $k$ deletions.\upr
+
+Theorem~5 needs fewer letters than Theorem~2 for $k\le17$, and as many for $k=18$. For $k=1$ Theorem~1 is better than both.
+
+\wthm{6} For every $k\ge0$ there is an infinite word over $\B+3$ letters whose prefixes all survive $k$ deletions.\upr
+
+This is Theorem~4 together with Dejean's conjecture, which was proved by the work of many authors, the last cases in~\cite{2} and~\cite{3}. Let $q=\B+3$. For $q\ge5$ there is an infinite word over $q$ letters in which every block with period $p$ has length at most $\frac q{q-1}p$. Two equal blocks of length $m$ at distance $p$ make a block of length $p+m$ with period $p$, so $p\ge(q-1)m=(\B+2)m$. For $q=3$ and $q=4$, that is $k=0$ and $k=1$, the bounds are $\frac74p$ and $\frac75p$, which give $p\ge\frac43m$ and $p\ge\frac52m$. In all cases $p>(\B+1)m$. For $k=1$ this is the result of~\cite{1} for four letters. We have not formalized Dejean's conjecture, so Theorem~6 is not in Lean.
+
+\parttitle{2}{Squares in two rows}
+Number the places of $w$ from 0 and write $w[i]$ for the letter at place $i$. A \emph{pair of rows} consists of places
+\[ a_0<a_1<\dots<a_r\;<\;b_0<b_1<\dots<b_r,\qquad w[a_i]=w[b_i]\ \text{for all }i, \]
+such that at most $k$ places between $a_0$ and $b_r$ belong to neither row, that is,
+\begin{equation} b_r+1-a_0\le2(r+1)+k. \tag{1} \end{equation}
+
+\lem{1}{Witness.deletion_iff} The word $w$ survives $k$ deletions if and only if it has no pair of rows.\upr
+\pf If at most $k$ letters are deleted and a square $xx$ remains, then the places of its letters in $w$ form a pair of rows. Conversely, given a pair of rows, delete the places between $a_0$ and $b_r$ that belong to neither row.\pmark
+
+\fig{1}{\begin{tikzpicture}[x=8.6mm,y=1mm]
+\foreach \l/\k [count=\i from 0] in {a/1,x/0,b/1,c/1,y/0,a/2,b/2,z/0,c/2} {
+ \ifnum\k=0 \draw[thinrule,fill=paper] (\i-.42,-4) rectangle (\i+.42,4);\node[text=muted] at (\i,-.4) {\word{\l}};\fi
+ \ifnum\k=1 \fill[jade] (\i-.42,-4) rectangle (\i+.42,4);\node[text=white] at (\i,-.4) {\word{\l}};\fi
+ \ifnum\k=2 \fill[clay] (\i-.42,-4) rectangle (\i+.42,4);\node[text=white] at (\i,-.4) {\word{\l}};\fi}
+\foreach \i/\t in {0/{a_0},2/{a_1},3/{a_2},5/{b_0},6/{b_1},8/{b_2}} \node at (\i,-8.5) {\small$\t$};
+\end{tikzpicture}}{A pair of rows with $r=2$. Three places belong to neither row, one inside each row and one between them. Deleting them leaves the square \word{abcabc}, so the word does not survive three deletions.}
+
+\emph{Proof of Theorem 3.} Take the first $k+4$ letters. If two equal letters have distance at most $k+1$, they are a pair of rows with $r=0$. Otherwise any $k+2$ consecutive letters are different, so they are all letters of the alphabet, and the letter after them can only equal the first of them. Hence $w[0]=w[k+2]$ and $w[1]=w[k+3]$. This is a pair of rows with $r=1$: exactly $k$ places are unused.\pmark
+
+\parttitle{3}{Distance between equal blocks}
+We prove Theorem~4. Let $q=\half$, so $2q\le k\le2q+1$, and let $D=\B+1=k+q+1$. Suppose that $w$ satisfies the condition of the theorem and has a pair of rows. Let $h=r+1$, and let $x$, $y$ and $z$ be the numbers of unused places inside the first row, inside the second row, and between the rows. Then $x+y+z\le k$ and
+\begin{equation} b_i-a_i\le h+k,\qquad (b_0-a_0)+(b_r-a_r)=2h+x+y+2z. \tag{2} \end{equation}
+Cut the indices $0,\dots,r$ into \emph{runs}: $i$ and $i+1$ are in the same run if $a_{i+1}=a_i+1$ and $b_{i+1}=b_i+1$. There are at most $x+y+1$ runs. A run of $m$ indices gives two equal blocks of length $m$, so $b_i-a_i>Dm$ for its indices $i$. With (2) this gives $m\le M$, where $M=\floor{(h+k-1)/D}$; in particular $M\ge1$.
+
+\lead{One run.} If there is only one run, its length is $h$, so $hD+1\le h+k$. But $D\ge k+1$, so $hD\ge h+k$ because $hk\ge k$. This is impossible.
+
+Now let there be at least two runs, and let $e$ and $f$ be the lengths of the first and the last. The other runs, at most $x+y-1$, have length at most $M$, so
+\begin{equation} h\le e+f+(x+y-1)M,\qquad (e+f)D+2\le2h+x+y+2z. \tag{3} \end{equation}
+
+\lead{$M=1$.} Then $e=f=1$ and $h\le x+y+1$, and (3) gives $2D+2\le2+3(x+y)+2z\le2+3k$, that is $2q+2\le k$, which is false.
+
+\lead{$M\ge2$.} From $MD\le h+k-1$ and $Mq\ge2q\ge k-1$ we get $h\ge Mk+M$. But (3) gives $h\le(x+y+1)M\le(k+1)M$. So equality holds everywhere: $h=(k+1)M$, $x+y=k$, $z=0$ and $e=f=M$. Then (3) says $2MD+2\le2(k+1)M+k$, that is $2Mq+2\le k$, which is false.
+
+This proves the first part. For the second part write $k+1$ different letters twice,
+\[ s_0s_1\dots s_k\;s_0s_1\dots s_k, \]
+and put a new letter into each of the first $q$ gaps of the second copy and into each of the last $k-q$ gaps of the first copy. Deleting these $k$ letters gives the square back. The two letters $s_i$ have distance $k+1+(k-q)+i\ge D$ if $i\le q$, and $2k+1-(i-q)\ge D$ if $i\ge q$. No two blocks of length 2 are equal, because between $s_i$ and $s_{i+1}$ there is always a new letter in one of the copies.\pmark
+
+\subsection*{A rule that keeps equal blocks apart}
+\lem{2}{Online.uniform} Let $d\ge1$. There is a rule which, if every offer has at least $d+3$ letters, writes an infinite sequence in which any two equal blocks of length $m$ have distance at least $dm$, for every $m\ge1$.\upr
+\pf The rule never uses one of the last $d-1$ letters; at least four offered letters remain. So any $d$ consecutive letters are different. For $i,j\ge0$ let $w$ have the \emph{match} $(i,j)$ if for some distance $p$ with $(i+1)d\le p<(i+2)d$ the last $j+2$ letters of $w$ equal the letters $p$ places before them. Let $V(w)$ be the sum of $2^{j-i}$ over all matches $(i,j)$ of $w$.
+
+For given $i$, at most one of the $d$ consecutive places with these distances has the last letter of $w$. So for given $(i,j)$ at most one next letter $x$ gives $wx$ the match $(i,j)$. If $j\ge1$, then $w$ has the match $(i,j-1)$, which costs half as much. If $j=0$, the cost is $2^{-i}$. Hence for any set of next letters
+\[ \sum_xV(wx)\le2V(w)+\sum_i2^{-i}\le2V(w)+2. \]
+If $V(w)<1$, the right side is less than 4, so among four letters one has $V(wx)<1$. The rule takes such a letter. The empty word has $V=0$, so $V<1$ at all times.
+
+Suppose that two equal blocks of length $m$ have distance $p<dm$. Then $p\ge d$, because $d$ consecutive letters are different. Let $i+1=\floor{p/d}$, so $i+2\le m$. When the second block is complete, the word has the match $(i,i)$, which costs 1. This is a contradiction.\pmark
+
+\emph{Proof of Theorem 5.} Take $d=\B+2$. Then equal blocks of length $m$ have distance at least $dm>(\B+1)m$, and Theorem~4 applies.\pmark
+
+\parttitle{4}{Five letters for one deletion}
+Lemma~2 needs six letters for $k=1$. To save one, we follow the squares that a deletion may still complete.
+
+The rule uses only letters different from the last two, so at least three of the five offered letters remain. This excludes pairs of rows with $r=0$. Let now $h=r+1\ge2$ and $k=1$. Look at the word from the place $b_0$ on. If no place is unused, each of the next $h$ letters must equal the letter $h$ places before it. If the unused place comes in the first row or between the rows, after $i\ge1$ letters of the first row, then the first $i$ letters from $b_0$ on are matched at distance $h+1$ and the others at distance $h$. If it comes in the second row after $i$ letters, then the first $i$ letters are matched at distance $h$, the next letter is free, and the others are matched at distance $h+1$. Writing the distances one after another and $*$ for a free step, the forbidden \emph{patterns} are
+\begin{equation} (h+1)^i\,h^{h-i}\quad(0\le i\le h),\qquad h^i\,*\,(h+1)^{h-i}\quad(1\le i\le h-1). \tag{4} \end{equation}
+A word survives one deletion if none of its prefixes completes a pattern, started at any place, and if equal letters always have distance at least 3.
+
+\lead{Long patterns.} For $h\ge8$ we need only the patterns of the first kind with $i\ge2$ and those of the second kind with $i\le h-2$. Indeed, if a word completes the pattern with $i=1$, its last $h-1$ letters are matched at distance $h$, and this is the pattern $(h'+1)^{h'}$ for $h'=h-1$. The pattern with $i=0$ and the pattern $h^{h-1}*(h+1)$ begin with $h-1$ letters matched at distance $h$, so the same pattern was completed before.
+
+While a pattern is being followed and has $f$ matched and $g$ free steps left, let it cost $256\cdot2^{-f}(\frac32)^g$. Add up the costs over three different next letters. In a matched step at most one letter goes on, and its cost doubles. In a free step all three go on, each with $\frac23$ of the cost. So the sum is at most twice the cost before. A pattern that is completed costs 256. For given $h$, the $2h-3$ patterns that may start at a given step add at most
+\[ 2\cdot256\cdot2^{-h}\bigl((h-1)+\tfrac32(h-2)\bigr)=256\cdot2^{-h}(5h-8), \]
+and the sum over all $h\ge8$ is 74. Let $V$ be the total cost of the long patterns. Then for any three different letters
+\begin{equation} \sum_xV(wx)\le2V(w)+74. \tag{5} \end{equation}
+
+\lead{Short patterns.} For $2\le h\le7$ only finitely much has to be remembered: the last eight letters up to renaming, and the patterns that have been started, with the letters they still require. A table of 1914 such states gives each an integer weight $W$ between 0 and 256. The beginning has weight 256, a completed pattern has weight 0, and if $W(w)>0$, then for any three different letters other than the last two
+\begin{equation} \sum_xW(wx)\ge2W(w)+74. \tag{6} \end{equation}
+The table was found by computer: start with 256 everywhere and lower each weight until (6) holds. For the proof only the finished table matters. Lean's kernel checks that it contains the state after every possible next letter and that (6) holds in every row. Letters that do not occur among the last eight are all equivalent, so three of them represent the rest of the alphabet.
+
+\emph{Proof of Theorem 1.} Let $\mu(w)=\max(W(w)-V(w),0)$. By (5) and (6), if $\mu(w)>0$, then $\sum_x\mu(wx)\ge2\mu(w)$ for any three of the letters that remain after excluding the last two. The empty word has $\mu=256$, and $\mu\le256$ always. So there is always a next letter with $\mu>0$, and the rule takes one. If $\mu(w)>0$, no short pattern is complete, since $W(w)>0$, and no long one, since $V(w)<256$. Finally, the words of length $n$ with $\mu>0$ have total $\mu$ at least $2^n\cdot256$, so there are at least $2^n$ of them.\pmark
+
+\parttitle{5}{Many deletions}
+For large $k$ it would be expensive to follow every possible place of the deletions. The proof of Theorem~2 follows the first row only, and it uses a \emph{shortest} pair of rows.
+
+The rule never uses one of the last $k+1$ letters. So equal letters have distance at least $k+2$, and there is no pair of rows with $r=0$. If there are any pairs of rows, choose one with the smallest $r$ and, among these, one with the smallest sum $b_0+\dots+b_r$. For $0\le i<r$ let $X_i=a_{i+1}-a_i-1$ and $Y_i=b_{i+1}-b_i-1$ be the numbers of unused places after $a_i$ and after $b_i$.
+
+\lem{3}{Hit.shape, Exchange.exclude} (a) Equality holds in (1). For $1\le i\le r$ the first $i$ of the numbers $X_0,\dots,X_{r-1}$ have a sum less than $i$, and so have the last $i$ of the numbers $Y_0,\dots,Y_{r-1}$.\\
+(b) Let $b_i<c<b_{i+1}$. If $w[c]$ equals the letter at $a_i+1+u$ with $u\ge0$, then $X_i+X_{i+1}<u-1$. In particular $u\ge2$.\upr
+\pf (a) Let $e\ge0$ be the difference of the two sides of (1). Without its first $i$ places each row is still increasing, so by the choice of $r$ inequality (1) fails for the shorter rows: $b_r+1-a_i>2(r+1-i)+k$. Hence $a_i-a_0<2i-e$, that is $X_0+\dots+X_{i-1}<i-e$. For $i=1$ this gives $e=0$. Removing the last $i$ places instead gives the statement for the $Y_j$.
+
+(b) By (a), $Y_{r-1}=0$, so $i+2\le r$. If $w[c]=w[c']$ with $a_i<c'<a_{i+2}$, then we may replace $a_{i+1}$ and $b_{i+1}$ by $c'$ and $c$, which makes the sum of the second row smaller. If $w[c]=w[a_{i+2}]$, then $w[c]=w[b_{i+2}]$, and $b_{i+2}-c\le1+Y_i+Y_{i+1}\le k+1$, but equal letters have distance at least $k+2$. So $a_i+1+u>a_{i+2}=a_i+2+X_i+X_{i+1}$.\pmark
+
+\subsection*{Following the first row}
+A \emph{thread} tries to find such rows while the word is written. It knows the place $a$ in the first row that it used last, two integers $x$ and $s$, and a \emph{mode}, which records what is known about the next numbers $X_i$. A thread is started when the letter at $b_0$ is written. For each $s\ge1$ one is started at the place $a_0=b_0-(k+1+s)$ if this place has the same letter; it has $x=0$. Each further letter $\ell$ is treated in both possible ways:
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item[--] \emph{It belongs to the second row}, and $j$ places of the first row are left out. This is possible if $\ell$ is the letter at $a+1+j$. Then $a$ becomes $a+1+j$, $x$ becomes $x+1-j$, and $s$ becomes $s-1$. If now $s=0$, the thread is \emph{complete} and is not followed any further.
+\item[--] \emph{It is unused.} Then $s$ becomes $s+1$.
+\end{itemize}
+In the rows chosen above, equality in (1) gives $b_0-a_0=k+1+s$ with $s=r-(Y_0+\dots+Y_{r-1})$. After $i$ further letters of the second row, $x=i-(X_0+\dots+X_{i-1})$, and $s$ is $r-i$ minus the number of unused places that are still to come in the second row. By Lemma~3(a) we have $x\ge1$ from $i=1$ on, always $X_i\le x$ and $X_i\le k$, and $s$ is positive until it is 0 at $b_r$. So the thread that follows these rows is complete exactly at $b_r$.
+
+The modes are the following. In every mode of \emph{width} $m$ the next number $X_i$ is known to be less than $m$, except that $F_5$ says nothing.
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item[--] $J,E,D$ are used while $x=0,1,2$. They say $X_i\le x$ and have widths 1, 2, 3.
+\item[--] $F_m$ says $X_i<m$, for $m\le4$.
+\item[--] $G_m$ says $X_i+X_{i+1}<m$, for $m\le3$.
+\end{itemize}
+If $\ell$ is unused and $\ell$ is the letter at $a+1+u$, with $u\le k$ and $u$ smaller than the width ($u\le4$ in mode $F_5$), then Lemma~3(b) applies: for $u\le1$ the thread ends, and for $u\ge2$ its new mode is $G_{u-1}$. Otherwise the mode stays. If $\ell$ belongs to the second row, the mode changes as shown in Table~1. A thread in mode $G_m$ that leaves out $j$ places goes to $F_{m-j}$, and one in mode $F_m$ goes to $F_5$. The thread of the chosen rows is never ended by these rules.
+
+\begin{center}\small\renewcommand{\arraystretch}{1.12}\begin{tabular}{@{}lclll@{}}
+\toprule
+\textsf{\textbf{Mode}} & \textsf{\textbf{Width}} & \textsf{\textbf{Price $H$}} & \textsf{\textbf{New mode for $j=0,1,2,\dots$}} & \textsf{\textbf{Margin in (7)}}\\
+\midrule
+$J$ & 1 & 0.303 & $E$ & 0.002\\
+$E$ & 2 & 0.556 & $D,E$ & 0.285\\
+$D$ & 3 & 0.720 & $F_4,D,E$ & 0.059\\
+$F_1$ & 1 & 0.556 & $F_5$ & 0.070\\
+$F_2$ & 2 & 0.775 & $F_5,F_5$ & 0.004\\
+$F_3$ & 3 & 0.880 & $F_5,F_5,F_5$ & 0.008\\
+$F_4$ & 4 & 0.928 & $F_5,F_5,F_5,F_5$ & 0.006\\
+$F_5$ & all & 1 & always $F_5$ & 0.025\\
+$G_1$ & 1 & 0.303 & $F_1$ & 0.002\\
+$G_2$ & 2 & 0.541 & $F_2,F_1$ & 0.009\\
+$G_3$ & 3 & 0.705 & $F_3,F_2,F_1$ & 0.009\\
+\bottomrule
+\end{tabular}\end{center}
+\tabcap{1}{The modes and their prices. The last column is a lower bound for the right side minus the left side of (7).}
+
+\subsection*{Prices}
+Let $p=\frac95$. A thread in mode $g$ costs $H(g)\,p^{x-s}$. When the thread of the chosen rows is complete, it has $x\ge1$ and $s=0$, and its mode is not $J$ or a $G$. So it then costs at least $0.556\cdot1.8>1$.
+
+We add up the costs over $N\ge13$ different next letters. If a letter is unused and its $u$ is not smaller than the width, the thread costs $H(g)p^{x-s}/p$ afterwards. If it is the letter at $a+1+j$, there is also the thread for which it belongs to the second row; this costs $H(g_j)p^{x-s}p^{2-j}$, where $g_j$ is the new mode. Let $m$ be the width of $g$, with $m=5$ for $F_5$, and let $R_0=R_1=0$ and $R_u=H(G_{u-1})$ for $2\le u\le4$. Dividing by $p^{x-s}$, the sum over the $N$ letters is at most
+\[ \frac NpH(g)+\sum_{j<m}\max\Bigl(0,\;p^{2-j}H(g_j)+\frac{R_j-H(g)}p\Bigr)+\Bigl[\sum_{j\ge5}p^{2-j}\text{ if }g=F_5\Bigr]. \]
+Here we used that the letters at $a+1,\dots,a+k+1$ are different, so that each $j$ belongs to at most one letter. For $N=13$ the eleven rows of Table~1 satisfy
+\begin{equation} \frac{13}pH(g)+\sum_{j<m}\max(\dots)+[\dots]\;\le\;\frac{631}{50}\,H(g). \tag{7} \end{equation}
+For example, the row $J$ says $13\cdot\frac{0.303}{1.8}+\bigl(1.8^2\cdot0.556-\frac{0.303}{1.8}\bigr)\approx3.8214\le12.62\cdot0.303\approx3.8239$. For larger $N$ the left side grows by $(N-13)H(g)/p\le(N-13)H(g)$.
+
+The threads that start at one step have different places $a_0$, and each belongs to at most one letter. Together they cost at most $\sum_{s\ge1}0.303\,p^{-s}=\frac{303}{800}=:\varphi$. Since $\frac{631}{50}=13-0.38\le13-\varphi$, the sum $V$ of the costs of all threads satisfies
+\begin{equation} \sum_xV(wx)\le(N-\varphi)V(w)+\varphi \tag{8} \end{equation}
+for any $N\ge13$ different letters $x$ that are not among the last $k+1$.
+
+\emph{Proof of Theorem 2.} The rule marks each offered letter $x$ that is not among the last $k+1$ and has $V(wx)<1$. The empty word has $V=0$. A word all of whose prefixes have $V<1$ has no pair of rows, since otherwise the thread of the chosen rows would cost more than 1 when it is complete. So the word survives $k$ deletions.
+
+Let $V(w)<1$ and let the offer have at least $k+t+13$ letters. After excluding the last $k+1$ letters, $N\ge t+12$ remain. If 13 of them had $V(wx)\ge1$, then (8) with $N=13$ would give $13\le(13-\varphi)V(w)+\varphi<13$. So at most 12 are not marked, and at least $t$ are marked. For the number of words use $1-V$. By (8), applied to $t+12$ letters, the marked letters satisfy
+\[ \sum_x(1-V(wx))\ge(t+12-\varphi)(1-V(w)). \]
+The empty word has $1-V=1$, and $1-V\le1$ always. So there are at least $(t+12-\varphi)^n$ marked words of length $n$.\pmark
+
+\parttitle{6}{What Lean has checked}
+The file \lean{Check/Deletions.lean} defines square-free words, survival, offer maps and distance from scratch and states Theorems~1 to~5; reading it is enough to know what has been proved. All names below are in the namespace \lean{CheckDeletions}. The proofs use only the axioms \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}, with Lean and Mathlib 4.37.1. The kernel also checks the table of Section~4; no program outside Lean has to be trusted for it.
+
+\begin{leantable}
+\lean{five_letters} \lean{five_letters_count} & Theorem 1\\
+\lean{many_deletions} & Theorem 2\\
+\lean{few_letters} & Theorem 3\\
+\lean{apart} \lean{apart_sharp} & Theorem 4\\
+\lean{few_deletions} & Theorem 5\\
+\end{leantable}
+Not in Lean: Theorem~6, and the remark that the length in Theorem~3 is best possible.
+
+\parttitle{7}{Questions}
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item[--] Do four letters suffice for one deletion? For one set at each place this is the conjecture of~\cite{1}. For offers that depend on the word we do not know the answer either.
+\item[--] Let $k+c(k)$ be the smallest sufficient size of the offers. We know $3\le c(k)\le14$. Is $c(k)=3$ for all $k\ge1$?
+\item[--] Over a fixed alphabet the smallest number of letters lies between $k+3$ and $\min(\B+3,\,k+14)$. For $k=2$ this leaves 5 and 6. Theorem~4 shows that distance between equal blocks alone does not give fewer than $\B+3$.
+\end{itemize}
+
+\references
+\bibentry{1}{M. Dębski, J. Grytczuk, B. Pawlik, \href{https://arxiv.org/abs/2209.08507}{\emph{Extensions and reductions of square-free words}}, Discrete Math.\ 347 (2024), 113825; arXiv:2209.08507.}
+\bibentry{2}{J. Currie, N. Rampersad, \href{https://arxiv.org/abs/0905.1129}{\emph{A proof of Dejean's conjecture}}, Math.\ Comp.\ 80 (2011), 1063--1070; arXiv:0905.1129.}
+\bibentry{3}{M. Rao, \href{https://doi.org/10.1016/j.tcs.2010.06.020}{\emph{Last cases of Dejean's conjecture}}, Theoret.\ Comput.\ Sci.\ 412 (2011), 3010--3018.}
+
+\provenance{Sinity directed the project. Claude agents (Anthropic) found the arguments, wrote the Lean proofs and the paper, and checked each other's proofs. No human mathematical review is claimed. We searched for earlier results on 27 December 2026, on the web and on arXiv; the search was not exhaustive.}
+\end{document}

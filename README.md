@@ -2,7 +2,7 @@
 
 A word is *square-free* if no block stands twice in a row: `0120` is square-free, `0101` is not. With two letters every long word contains a square. With three letters there are square-free words of every length, as Axel Thue proved in 1906.
 
-Now suppose that at every step someone offers you a list of letters, which may depend on everything you have written so far, and your next letter must come from it. Which lists leave you the fewest square-free words? **Always the same letters.** The three papers here prove this for lists of three or more letters: for square-free words, for cube-free words and for all exponents above 2. Lean 4 has checked the proofs.
+Now suppose that at every step someone offers you a list of letters, which may depend on everything you have written so far, and your next letter must come from it. Which lists leave you the fewest square-free words? **Always the same letters.** Three of the four papers here prove this for lists of three or more letters: for square-free words, for cube-free words and for all exponents above 2. The fourth asks how large the lists must be if the word has to stay square-free even after some of its letters are deleted. Lean 4 has checked the proofs.
 
 ![Two trees of words of length two. With the letters 0, 1, 2 at every step, six words are square-free. If 0, 1, 3 are offered after 2, seven are](papers/three-letters/figure.svg)
 
@@ -15,6 +15,7 @@ Words of length two; dashed branches end in a square. Left: always the letters 0
 | [**Square-free words from adaptive lists**](papers/three-letters/) ([PDF](papers/three-letters/square-free-lists.pdf)) | Lists of three letters: constant lists leave the fewest square-free words, and among lists fixed in advance only they do. Suggested by Matthieu Rosenfeld. A consequence: every cycle can be coloured without repetitions from any lists of four colours. | six theorems: [`lean-three-letters`](lean-three-letters/SquareFree.lean); three more on [graphs that are paths except for some vertices](lean-three-letters/CheckPathsDeleted.lean) | [Hexagon](https://hexagonmath.org/2612.05606), [Diderot](https://projectdiderot.com/papers/b168341c-4670-40c8-99f7-5d6ca5da1535), [Palomar](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000133&version=2) |
 | [**Square-free words from large lists**](papers/large-lists/) ([PDF](papers/large-lists/square-free-large-lists.pdf)) | The same for lists of four or more letters, and for random letters. | Theorems 1 to 3: [`Check/LargeLists`](lean/Check/LargeLists.lean), [`FourLists`](lean/Check/FourLists.lean), [`UniqueFour`](lean/Check/UniqueFour.lean), [`RandomLetters`](lean/Check/RandomLetters.lean) | [Hexagon](https://hexagonmath.org/2612.06026), [Diderot](https://projectdiderot.com/papers/bc0f4e9c-521e-4098-82bb-c8727959b9c5), [Palomar](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000019&version=1) |
 | [**Power-free words from lists**](papers/power-free/) ([PDF](papers/power-free/power-free-lists.pdf)) | The same for cubes and for every exponent above 2, for lists of three or more letters; with two letters for exponents above 3. Below exponent 2 it is false. | 51 theorems: [`Check/PowerFree`](lean/Check/PowerFree.lean) and four files beside it; its page lists what is not in Lean | [Hexagon](https://hexagonmath.org/2612.06314), [Diderot](https://projectdiderot.com/papers/ed498157-008e-40bb-b010-58fc57a5d281) |
+| [**Square-free words that survive deletions**](papers/deletions/) ([PDF](papers/deletions/words-with-deletions.pdf)) | How many letters must be offered at every step, so that no square appears even after any *k* letters are deleted: five for *k* = 1, *k* + 14 for every *k*, and never as few as *k* + 2. | seven theorems: [`Check/Deletions`](lean/Check/Deletions.lean) | |
 
 Each folder in [`papers`](papers/) has the paper and a page that explains the result, the proof and the Lean statements.
 
@@ -22,7 +23,7 @@ Each folder in [`papers`](papers/) has the paper and a page that explains the re
 
 There are two Lean projects, because the proof for three letters is very large.
 
-**[`lean`](lean/)**: lists of four and more letters, and all powers. With [elan](https://github.com/leanprover/elan) installed:
+**[`lean`](lean/)**: lists of four and more letters, all powers, and deletions. With [elan](https://github.com/leanprover/elan) installed:
 
 ```sh
 cd lean

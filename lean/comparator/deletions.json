@@ -1,0 +1,20 @@
+{
+  "challenge_module": "Challenge.Deletions",
+  "solution_module": "Check.Deletions",
+  "theorem_names": [
+    "CheckDeletions.five_letters",
+    "CheckDeletions.five_letters_count",
+    "CheckDeletions.many_deletions",
+    "CheckDeletions.few_letters",
+    "CheckDeletions.apart",
+    "CheckDeletions.apart_sharp",
+    "CheckDeletions.few_deletions"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

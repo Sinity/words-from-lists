@@ -1,0 +1,75 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+project:
+  name: "Square-free words that survive deletions"
+  description: >-
+    A word survives k deletions if no square appears when at most k of its
+    letters are deleted. At every step a finite set of letters is offered,
+    which may depend on the whole word written so far, and the next letter
+    must come from it. If every offer has five letters, one rule fixed in
+    advance writes an infinite sequence whose prefixes survive one deletion,
+    and at least 2^n words of length n from the offers do. If every offer has
+    k + t + 13 letters, one rule keeps at least t of them at each step so that
+    all words written with kept letters survive k deletions; there are at
+    least (t + 12 - 303/800)^n of length n. Offers of floor(3k/2) + 5 letters
+    are also enough. Over k + 2 letters no word of length k + 4 survives k
+    deletions. If equal blocks of length m always start at distance greater
+    than (floor(3k/2) + 1) m, the word survives k deletions, and for every k
+    this is false with "at least" in place of "greater than".
+  authors: ["Sinity"]
+  responsible_maintainers: ["Sinity"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CO", "cs.FL", "cs.DM"]
+  msc2020: ["68R15", "05D40", "68V15"]
+sources:
+  - title: "Square-free words that survive deletions"
+    authors: ["Sinity"]
+    type: paper
+    relationship: formalizes
+    id: "https://github.com/Sinity/words-from-lists/tree/main/papers/deletions"
+    note: "Theorems 1 to 5 are formalized. Theorem 6 uses Dejean's conjecture and is not."
+  - title: "Extensions and reductions of square-free words"
+    authors: ["Michał Dębski", "Jarosław Grytczuk", "Bartłomiej Pawlik"]
+    type: paper
+    relationship: background
+    id: "https://arxiv.org/abs/2209.08507"
+    note: "Introduces words that survive one deletion, proves seven letters for sets fixed in advance and conjectures four."
+status:
+  scope: >-
+    The seven theorems in comparator/deletions.json. Not covered: Theorem 6
+    of the paper, and the remark that the length in Theorem 3 is best possible.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: agent
+      models: ["Anthropic Claude agents"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Claude agents found the arguments, reviewed them, and wrote the Lean
+        proofs and the paper. The table for the five-letter theorem was found
+        by a program and is checked by the Lean kernel.
+  spend_usd: "Subscription usage, cost not separately measured."
+  notes: "Sinity directed the project."
+fidelity:
+  divergences: >-
+    Offers are a function from words to finite sets of letters. In Lean the
+    condition of Theorem 3 is that all letters of the word lie in a set of at
+    most k + 2 letters.
+review:
+  status: agent-reviewed
+  reviewers: ["Anthropic Claude agents"]
+  notes: "No human mathematical review is claimed."
+alignment:
+  namespace: "CheckDeletions"
+  statements:
+    - {source: "paper, Theorem 1, the rule", lean: "CheckDeletions.five_letters", module: "Check.Deletions", status: proved}
+    - {source: "paper, Theorem 1, the number of words", lean: "CheckDeletions.five_letters_count", module: "Check.Deletions", status: proved}
+    - {source: "paper, Theorem 2", lean: "CheckDeletions.many_deletions", module: "Check.Deletions", status: proved}
+    - {source: "paper, Theorem 3", lean: "CheckDeletions.few_letters", module: "Check.Deletions", status: proved}
+    - {source: "paper, Theorem 4, first part", lean: "CheckDeletions.apart", module: "Check.Deletions", status: proved}
+    - {source: "paper, Theorem 4, second part", lean: "CheckDeletions.apart_sharp", module: "Check.Deletions", status: proved}
+    - {source: "paper, Theorem 5", lean: "CheckDeletions.few_deletions", module: "Check.Deletions", status: proved}
+acknowledgements: "The Lean and Mathlib communities."

@@ -32,3 +32,13 @@ name = "UniqueLists"
 
 [[lean_lib]]
 name = "RandomLetters"
+
+# Five letters and one deletion, with a table that the kernel checks
+[[lean_lib]]
+name = "OneDeletion"
+globs = ["OneDeletion.+"]
+
+# Words that survive deletions
+[[lean_lib]]
+name = "Deletions"
+globs = ["Deletions.+"]
