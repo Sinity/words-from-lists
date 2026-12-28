@@ -1,0 +1,486 @@
+\documentclass[11pt,a4paper]{article}
+\makeatletter
+% sinity-paper.sty: shared style of the Sinity mathematics papers. 2026-12-22.
+% Plain pdfLaTeX, two runs. Fonts: newpx (Pagella), Source Sans Pro, both in TeX Live.
+% Usage: \documentclass[11pt,a4paper]{article} \usepackage{sinity-paper}
+% --- reproducible PDF
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+% --- page and fonts
+\usepackage[T1]{fontenc}
+\usepackage[top=25.5mm,bottom=25mm,left=30mm,right=27mm,headheight=24pt,headsep=20pt,footskip=32pt]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{newpxtext,newpxmath}
+\newcommand*{\SourceSansPro@scale}{0.94}% select T1 directly, no LY1 encoding needed
+\renewcommand*{\sfdefault}{SourceSansPro-TLF}
+\usepackage{microtype}
+\usepackage{tikz,fancyhdr,needspace,booktabs,array}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{colorlinks=true,urlcolor=jade,linkcolor=jade,citecolor=jade,
+  hypertexnames=false,pdfauthor={Sinity},pdfdisplaydoctitle=true}
+\urlstyle{same}
+\DeclareUnicodeCharacter{2115}{\ensuremath{\mathbb{N}}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2200}{\ensuremath{\forall}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{27E8}{\ensuremath{\langle}}
+\DeclareUnicodeCharacter{27E9}{\ensuremath{\rangle}}
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+% --- colours. jade: links, labels, marked objects. clay: second kind, or "not in Lean".
+\definecolor{ink}{HTML}{152B38}
+\definecolor{bodyink}{HTML}{17232B}
+\definecolor{jade}{HTML}{006F68}
+\definecolor{clay}{HTML}{994925}
+\definecolor{plum}{HTML}{6A4C93}
+\definecolor{muted}{HTML}{4B626B}
+\definecolor{thinrule}{HTML}{B9CDCC}
+\definecolor{sea}{HTML}{D9EFEB}
+\definecolor{paper}{HTML}{F0F5F5}
+\definecolor{warm}{HTML}{F9E5D8}
+\definecolor{amber}{HTML}{FFF4DC}
+\colorlet{lacquer}{clay}\colorlet{wash}{paper}
+% --- paragraphs and displays
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.2pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{3em}
+\setlength{\jot}{4pt}
+\renewcommand{\baselinestretch}{1.04}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{7pt plus 1.5pt minus 1.5pt}%
+  \setlength{\belowdisplayskip}{7pt plus 1.5pt minus 1.5pt}%
+  \setlength{\abovedisplayshortskip}{4pt plus 1pt minus 1pt}%
+  \setlength{\belowdisplayshortskip}{7pt plus 1.5pt minus 1.5pt}%
+  \color{bodyink}}
+\clubpenalty=10000 \@clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000 \brokenpenalty=7500
+\raggedbottom
+% --- small building blocks
+\newcommand{\smallcapline}[1]{{\sffamily\bfseries\fontsize{8.4}{10}\selectfont\textls[120]{#1}}}
+\newcommand{\orient}[1]{\textcolor{jade}{\smallcapline{#1}}}
+\newcommand{\hairline}{\par\nointerlineskip{\color{thinrule}\hrule height .45pt}\nointerlineskip}
+\newcommand{\masthead}[1]{{\color{muted}\sffamily\fontsize{9.2}{11}\selectfont #1}}
+\newcommand{\slashsep}{\hspace{1.2em}\textcolor{thinrule}{/}\hspace{1.2em}}
+\newcommand{\bd}[1]{\textbf{\color{ink}#1}}
+\newcommand{\lead}[1]{\par\noindent\bd{#1}\enspace}
+\newcommand{\word}[1]{\textnormal{\texttt{#1}}}
+\newcommand{\lean}[1]{\leavevmode{\ttfamily\small\detokenize{#1}}}% Lean names, _ allowed
+% material at the end of the last line, or on a line of its own if it does not fit
+\newcommand{\flushend}[1]{\unskip\nobreak\hfil\penalty50\hskip1em\hbox{}\nobreak\hfil\hbox{#1}%
+  {\parfillskip=0pt\finalhyphendemerits=0\par}}
+\newcommand{\pmark}{\flushend{\textcolor{jade}{$\blacksquare$}}}
+\let\sq\pmark
+% --- opening block. \papertitle[size]{title, \\ allowed}{credit line}
+\newcommand{\@field}{}\newcommand{\field}[1]{\renewcommand{\@field}{#1}}
+\newcommand{\@short}{}\newcommand{\shorttitle}[1]{\renewcommand{\@short}{#1}}
+\newcommand{\@version}{}\newcommand{\version}[1]{\renewcommand{\@version}{#1}}
+\newcommand{\@pdate}{}\newcommand{\paperdate}[1]{\renewcommand{\@pdate}{#1}}
+\newcommand{\@flinks}{}\newcommand{\footlinks}[1]{\renewcommand{\@flinks}{#1}}
+\newcommand{\papertitle}[3][30]{\thispagestyle{opening}\pdfbookmark[0]{\@short}{title}%
+  {\fontsize{#1}{\fpeval{1.14*#1}}\selectfont\bfseries\color{ink}#2\par}\vspace{8pt}%
+  {\sffamily\color{ink}\large\bfseries Sinity\par}%
+  {\sffamily\small\color{muted}#3\par}\vspace{9pt}}
+\AtEndDocument{\label{lastpage}}
+% --- running heads
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{jade}\smallcapline{SINITY}}
+\fancyhead[R]{\masthead{\@short}}
+\fancyfoot[L]{\masthead{\ifx\@flinks\@empty\else\@flinks\slashsep\fi\@pdate}}
+\fancyfoot[R]{\masthead{\textbf{\textcolor{ink}{\thepage}}\hspace{.6em}/\hspace{.6em}\pageref*{lastpage}}}
+\renewcommand{\headrulewidth}{.4pt}\renewcommand{\footrulewidth}{0pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{thinrule}\leaders\hrule height .4pt\hfill}}
+\fancypagestyle{opening}{%
+  \fancyhead[L]{\color{jade}\smallcapline{\@field}}%
+  \fancyhead[R]{\masthead{\ifx\@version\@empty\else\@version\slashsep\fi\@pdate}}%
+  \fancyfoot[L]{\masthead{\@flinks}}}
+% --- headings. \parttitle{number}{title} sets the label sec:number
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{-10pt plus -3pt minus -2pt}{2.6pt}%
+  {\color{jade}\sffamily\bfseries\fontsize{12.6}{15.5}\selectfont}}
+\newcommand{\parttitle}[2]{\Needspace{7\baselineskip}\par\addvspace{16pt}%
+  \phantomsection\def\@currentlabel{#1}\label{sec:#1}\pdfbookmark[1]{#1\space\space#2}{sec:#1}%
+  {\color{ink}\fontsize{18}{22}\selectfont\bfseries
+  \noindent\llap{\textcolor{jade}{\fontsize{15}{18}\selectfont #1}\hspace{11pt}}#2\par}%
+  \nobreak\vspace{1.5pt}\@afterheading}
+\let\stitle\parttitle
+% --- statements. Headline results in a box; the others run in, with Lean names at the end
+\newcommand{\thmbox}[2]{\par\vspace{10pt}\hairline\vspace{7pt}\orient{#1}\par\nobreak{#2\par}\vspace{7pt}\hairline\vspace{7pt}}
+\newcommand{\@leansmall}[1]{{\ttfamily\detokenize{#1}}}
+\newcommand{\@endtag}{}
+\newcommand{\stmt}[2][jade]{\par\if@nobreak\vspace{2pt}\nobreak\else\Needspace{3\baselineskip}\addvspace{7pt}\fi\gdef\@endtag{}%
+  \noindent\textcolor{#1}{\smallcapline{#2}}\quad\ignorespaces}
+\newcommand{\thm}[2]{\stmt{THEOREM #1}\gdef\@endtag{\@leansmall{#2}}}
+\newcommand{\lem}[2]{\stmt{LEMMA #1}\gdef\@endtag{\@leansmall{#2}}}
+\newcommand{\cathm}[1]{\stmt[clay]{COMPUTER-ASSISTED THEOREM #1}}
+\newcommand{\wthm}[1]{\stmt[clay]{THEOREM #1}\gdef\@endtag{\textcolor{clay}{\sffamily written proof, not formalized}}}
+\newsavebox{\@tagbox}
+\newcommand{\upr}{\ifx\@endtag\@empty\par\else
+  \sbox{\@tagbox}{\footnotesize\color{muted}[\@endtag]}%
+  \ifdim\wd\@tagbox>\linewidth\par{\raggedleft\footnotesize\color{muted}[\@endtag]\par}%
+  \else\flushend{\usebox{\@tagbox}}\fi\fi\gdef\@endtag{}\addvspace{3pt}}
+\newcommand{\leanend}[1]{\flushend{\footnotesize\color{muted}[\@leansmall{#1}]}}% inside \thmbox
+\newcommand{\pf}{\par\noindent\textit{Proof.}\ \ignorespaces}
+\newcommand{\pfs}{\par\noindent\textit{Proof sketch.}\ \ignorespaces}
+\renewcommand{\tagform@}[1]{\maketag@@@{\color{jade}\sffamily\small(\ignorespaces#1\unskip\@@italiccorr)}}
+% --- captions, notes, lists
+\newcommand{\figcaption}[2]{\par\vspace{2pt}{\small\bd{Figure #1.}\enspace #2\par}\vspace{5pt}}
+% \fig{number}{picture}{caption}: picture and caption never part. Prefer it to \figcaption.
+\newcommand{\fig}[3]{\par\addvspace{9pt}\noindent\begin{minipage}{\linewidth}{\centering #2\par}\vspace{7pt}%
+  {\small\bd{Figure #1.}\enspace #3\par}\end{minipage}\par\addvspace{9pt}}
+\newcommand{\tabcap}[2]{\par\nobreak\vspace{2pt}{\small\bd{Table #1.}\enspace #2\par}\vspace{5pt}}
+% what Lean checked: rows  \lean{names} & Theorem 1.1 \\   The option replaces the first heading.
+\newenvironment{leantable}[1][Lean name]{\par\addvspace{6pt}\noindent\begin{minipage}{\linewidth}\centering\small
+  \renewcommand{\arraystretch}{1.12}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.77\linewidth}@{\hspace{4mm}}l@{}}\toprule
+  {\sffamily\bfseries #1}&{\sffamily\bfseries In this paper}\\\midrule}{\bottomrule\end{tabular}\end{minipage}\par\addvspace{8pt}}
+% what was checked: rows  statement & where or how \\   Both columns wrap.
+\newenvironment{scopetable}[2]{\par\addvspace{6pt}\noindent\begin{minipage}{\linewidth}\centering\small
+  \renewcommand{\arraystretch}{1.14}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.49\linewidth}@{\hspace{4mm}}>{\raggedright\arraybackslash}p{.46\linewidth}@{}}\toprule
+  {\sffamily\bfseries #1}&{\sffamily\bfseries #2}\\\midrule}{\bottomrule\end{tabular}\end{minipage}\par\addvspace{8pt}}
+\newcommand{\notebox}[2]{\par\addvspace{4pt}\begingroup\setlength{\fboxsep}{6pt}\noindent
+  \colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep}{\small #2}}\endgroup\par\addvspace{4pt}}
+\newcommand{\entry}[2]{\par\noindent\hangindent=1.7em\hangafter=1%
+  \makebox[1.7em][l]{\textcolor{jade}{\sffamily\bfseries #1}}#2\par}
+% --- references. \bibentry{key}{text}; \cite{key}, \cite{a,b} (no spaces), \cite[Section 3]{key} link to it
+\newlength{\bibwidth}\setlength{\bibwidth}{1.7em}
+\newcommand{\references}{\par\addvspace{14pt}\Needspace{6\baselineskip}\hairline\vspace{7pt}%
+  \phantomsection\pdfbookmark[1]{References}{refs}\orient{REFERENCES}\par\nobreak}
+\newcommand{\bibentry}[2]{{\small\emergencystretch=3em\par\noindent\hangindent=\bibwidth\hangafter=1%
+  \hypertarget{bib:#1}{\makebox[\bibwidth][l]{\textcolor{jade}{\sffamily\bfseries #1}}}#2\par}}
+\renewcommand{\cite}[2][]{\textcolor{jade}{[\def\@sep{}\@for\@k:=#2\do{\@sep\def\@sep{,\,}%
+  \hyperlink{bib:\@k}{\@k}}%
+  \if\relax\detokenize{#1}\relax\else, #1\fi]}}
+\newcommand{\provenance}[1]{\par\addvspace{12pt}\Needspace{4\baselineskip}\hairline\vspace{7pt}{\sffamily\small\color{muted}\bd{Provenance.} #1\par}}
+% --- tiles. \pinwheel{x}{y}{cell side}{centre side}
+\newcommand{\pinwheel}[4]{%
+  \pgfmathsetmacro{\ga}{(#3-#4)/2}\pgfmathsetmacro{\gb}{\ga+#4}
+  \draw[white,line width=.9pt] (#1+\gb,#2)--++(0,\ga) (#1+#3,#2+\gb)--++(-\ga,0) (#1+\ga,#2+#3)--++(0,-\ga) (#1,#2+\ga)--++(\ga,0);
+  \fill[ink] (#1+\ga,#2+\ga) rectangle ++(#4,#4);}
+% --- words. \offer{history}{0/x,1/x,2/o}: letters offered after a word; o continues, x completes a forbidden power
+\newcommand{\offer}[2]{\begin{tikzpicture}[x=9mm,y=1mm,baseline=0]
+  \foreach \l/\k [count=\i] in {#2} {\global\let\offern\i}
+  \coordinate (r) at ({(\offern+1)/2},15);
+  \foreach \l/\k [count=\i] in {#2} {\if x\k
+      \draw[clay,line width=.7pt,densely dashed] (r)--(\i,3.2);\draw[clay,line width=.7pt,fill=white] (\i,0) circle[radius=2.5mm];
+      \node[inner sep=0pt,text=clay] at (\i,0) {\small\word{\l}};
+    \else\draw[jade,line width=.8pt] (r)--(\i,3.2);\fill[jade] (\i,0) circle[radius=2.6mm];
+      \node[inner sep=0pt,text=white] at (\i,0) {\small\word{\l}};\fi}
+  \fill[ink] (r) circle[radius=.8mm];\node[anchor=south,inner sep=5pt] at (r) {\word{#1}};
+\end{tikzpicture}}
+\makeatother
+\hypersetup{pdftitle={Deleting and restoring letters in square-free words},pdfsubject={Square-free words under deletions and insertions of single letters},pdfkeywords={square-free words, steady words, extremal words, nonchalant words, list colouring}}
+\field{COMBINATORICS ON WORDS}\version{Version 1}\paperdate{28 December 2026}
+\shorttitle{Deleting and restoring letters in square-free words}
+\footlinks{\hyperref[sec:8]{What Lean has checked}\slashsep\hyperref[sec:9]{Open questions}}
+\newcommand{\floor}[1]{\lfloor#1\rfloor}\newcommand{\half}{\floor{k/2}}\newcommand{\B}{\floor{3k/2}}
+\newcommand{\rev}{\operatorname{rev}}
+\begin{document}
+\papertitle[28]{Deleting and restoring letters\\in square-free words}{Directed by Sinity. Proofs, Lean code and text by AI systems. No human mathematical review.}
+
+A word is \emph{square-free} if no block stands twice in a row. The word \word{abcab} is square-free, but if its \word{c} is deleted, the square \word{abab} remains. When does a square-free word stay square-free if letters are deleted? And what happens if we then insert letters, one at a time, and never allow a square?
+
+We say that a word \emph{survives $k$ deletions} if it is square-free and stays so whenever at most $k$ of its letters, at any places, are deleted. Suppose that at every step someone offers a finite set of letters, and the next letter must be one of them. The offers may depend on everything written so far. How many letters must every offer have, so that one can write for ever and every word on the way survives $k$ deletions?
+
+More formally, an \emph{offer map} gives a finite set $C(u)$ of letters for every word $u$. A word $w$ \emph{follows} $C$ if, for every prefix $ua$ of $w$ with last letter $a$, we have $a\in C(u)$. The alphabet may be infinite. A \emph{rule} chooses a letter, or several, from a pair (word, offered set). It sees neither later offers nor the map $C$.
+
+\thmbox{THEOREM 1 (DELETIONS AT ANY PLACES)}{
+\entry{a}{There is a rule which, for every offer map with $|C(u)|\ge5$ for all $u$, writes an infinite sequence whose prefixes all survive one deletion. For every such map at least $2^n$ words of length $n$ follow $C$ and survive one deletion.}
+\entry{b}{For every $k\ge0$ there is a rule that marks some of the offered letters, with this property. If $t\ge1$ and every offer has at least $k+t+13$ letters, then every word written with marked letters only survives $k$ deletions, at least $t$ letters are marked after each of these words, and there are at least $(t+12-\frac{303}{800})^n$ of them of length~$n$.}
+\entry{c}{For every $k\ge0$ there is a rule which, if every offer has at least $\B+5$ letters, writes an infinite sequence whose prefixes all survive $k$ deletions.}
+\entry{d}{No word of length $k+4$ or more over an alphabet of $k+2$ letters survives $k$ deletions.}
+{\raggedleft\leanend{five_letters, many_deletions, few_deletions, few_letters}\par}}
+
+So the smallest sufficient size of the offers lies between $k+3$ and $k+14$: each further deletion costs one letter, up to a bounded error. Part (c) needs fewer letters than (b) for $k\le17$ and as many for $k=18$. For $k=1$ part (a) is better than both. The length in (d) is best possible: with $k+2$ different letters, the word $x_1x_2\dots x_{k+2}x_1$ has length $k+3$ and survives $k$ deletions, because its only two equal letters have $k+1$ letters between them.
+
+Words that survive one deletion were introduced by Dębski, Grytczuk and Pawlik~\cite{1}, who call them \emph{steady}. They show that four fixed letters suffice for steady words of every length, that sets of seven letters suffice if one set is given for each place, and conjecture that sets of four suffice there. Theorem~1(a) lowers seven to five, and it allows sets that depend on the word written so far. We have not found earlier results for more than one deletion.
+
+The next theorem says how far apart equal blocks must be. Blocks may overlap. Their \emph{distance} is the difference of their starting places.
+
+\thm{2}{apart, apart_sharp} Suppose that in the word $w$ any two equal blocks of length $m$ at different places have distance greater than $(\B+1)\,m$, for every $m\ge1$. Then $w$ survives $k$ deletions. For every $k$ this fails if ``greater than'' is replaced by ``at least''.\upr
+
+\wthm{3} For every $k\ge0$ there is an infinite word over $\B+3$ letters whose prefixes all survive $k$ deletions.\upr
+
+\lead{Chosen places.} By Theorem~1(d) a word of length 5 over three letters does not survive one deletion. This changes completely if we may choose the places.
+
+\wthm{4} \entry{a}{There is an infinite square-free word over three letters and a set $D$ of its places, of density $\frac1{41}$, such that the word stays square-free whenever letters at places in $D$, finitely or infinitely many, are deleted.}
+\entry{b}{For every $r\ge1$ there is a square-free word $Z$ of length $98+41r$ over $0<1<2$, with a set $D$ of $r-1$ places, such that $Z$ stays square-free if letters at any places in $D$ are deleted. Different subsets of $D$ give different words. But no letter can be inserted in $Z$, at any place, without creating a square.}
+\entry{c}{Delete $t$ letters of $Z$ at places in $D$. Then insert letters one at a time, always as far to the right as possible, and there the smallest possible letter, such that the word stays square-free. This puts the deleted letters back, from right to left, and after $t$ steps, with the word~$Z$, the process stops.}\upr
+
+A square-free word in which no letter can be inserted without a square is called \emph{extremal}. Grytczuk, Kordulewski and Niewiadomski conjectured that the process in (c), started from the empty word, never stops. Its words are called \emph{nonchalant}. Grytczuk, Kordulewski and Pawlik~\cite{6} study the process for arbitrary first words. For a square-free word $w$ let $V(w)$ be the number of different square-free words that arise by inserting one letter in $w$ at an \emph{internal} gap, that is, between two letters of~$w$. They conjecture that the process never stops if $V>2$ for the first word \cite[Conjecture~11]{6}. This is false:
+
+\thm{5}{start_ok, reached, terminal_blocked, refutation} For $w=\word{2012}$ we have $V(w)=3$, and $V=4$ after one step. After 21 steps the process stops at the word
+\[ T=\word{2012021012010201202101201}. \]\upr
+
+There is no shorter example, because a word with fewer than four letters has at most two internal gaps, and at an internal gap of a square-free word at most one of the three letters is possible: it must differ from both neighbours, and these are different.
+
+Even very many possible insertions do not help. By Theorem~4 every one of the $\binom{r-1}t$ words obtained from $Z$ by deleting $t$ letters has $V\ge t$, and all of them end at $Z$ after $t$ steps. In fact all lengths occur, and the order of the insertions need not matter:
+
+\stmt[clay]{COROLLARY 1}
+\entry{a}{For every $n\ge1739$ there is a square-free word $w$ of length $n$ over $0<1<2$ with $45\,V(w)\ge2(n-1711)$ for which the process stops.}
+\entry{b}{For every $n\ge3379$ there is a square-free word $w$ of length $n$ over three letters with $V(w)\ge(n-3378)/81$ and with this property: if we insert letters in any way, at the ends or inside, so that the word stays square-free, then we get stuck after exactly $V(w)$ steps, and always at the same word.}\upr
+
+So neither the size of $V$ nor a clever choice of the insertions can guarantee that a word grows for ever. The question about the empty first word is open; its fourth word is \word{0102}. In the other direction, stopping is only possible if there are long squares near the end:
+
+\thm{6}{Nonchalant.survives, infinite_of_pools} Let $w$ be a square-free word of length $n$ over three letters. Let $I$ be a set of $m\ge1$ insertions, that is pairs of a gap and a letter, where each gap has at most $D$ letters to its right. Suppose that each insertion in $I$ creates a square, but none creates a square $xx$ with $|x|<D+h$, where $h\ge1$ and $D+h\ge2$. Then
+\[ 2D+2^m h\le n+1. \]
+So the process never stops if at each of its steps there are $D,h$ and $m$ insertions with at most $D$ letters to the right of the gap that create no square $xx$ with $|x|<D+h$, and $2D+2^mh>n+1$.\upr
+
+In the experiments of~\cite{6}, from the first word \word1 up to the length 10000, no letter was ever inserted more than 20 places from the end.
+
+Harju~\cite{4} calls a letter of a square-free word \emph{disposable} if it can be deleted. He shows that for all lengths except 4, 5, 7 and 12 there are ternary square-free words without an internal disposable letter. Milosevic and Rampersad~\cite{5} find the single disposable letters in Thue's word. The proof of Theorem~4 uses the blocks with which Mol and Rampersad~\cite{7} construct extremal words of all large lengths.
+
+\parttitle{1}{Squares in two rows}
+Number the places of $w$ from 0 and write $w[i]$ for the letter at place $i$. A \emph{pair of rows} consists of places
+\[ a_0<a_1<\dots<a_r\;<\;b_0<b_1<\dots<b_r,\qquad w[a_i]=w[b_i]\ \text{for all }i, \]
+such that at most $k$ places between $a_0$ and $b_r$ belong to neither row, that is,
+\begin{equation}\label{rows} b_r+1-a_0\le2(r+1)+k. \end{equation}
+
+\lem{1}{Witness.deletion_iff} The word $w$ survives $k$ deletions if and only if it has no pair of rows.\upr
+\pf If at most $k$ letters are deleted and a square $xx$ remains, then the places of its letters in $w$ form a pair of rows. Conversely, given a pair of rows, delete the places between $a_0$ and $b_r$ that belong to neither row.\pmark
+
+\fig{1}{\begin{tikzpicture}[x=8.6mm,y=1mm]
+\foreach \l/\k [count=\i from 0] in {a/1,x/0,b/1,c/1,y/0,a/2,b/2,z/0,c/2} {
+ \ifnum\k=0 \draw[thinrule,fill=paper] (\i-.42,-4) rectangle (\i+.42,4);\node[text=muted] at (\i,-.4) {\word{\l}};\fi
+ \ifnum\k=1 \fill[jade] (\i-.42,-4) rectangle (\i+.42,4);\node[text=white] at (\i,-.4) {\word{\l}};\fi
+ \ifnum\k=2 \fill[clay] (\i-.42,-4) rectangle (\i+.42,4);\node[text=white] at (\i,-.4) {\word{\l}};\fi}
+\foreach \i/\t in {0/{a_0},2/{a_1},3/{a_2},5/{b_0},6/{b_1},8/{b_2}} \node at (\i,-8.5) {\small$\t$};
+\end{tikzpicture}}{A pair of rows with $r=2$. Three places belong to neither row, one inside each row and one between them. Deleting them leaves the square \word{abcabc}, so the word does not survive three deletions.}
+
+\emph{Proof of Theorem 1(d).} Take the first $k+4$ letters. If two equal letters have distance at most $k+1$, they are a pair of rows with $r=0$. Otherwise any $k+2$ consecutive letters are different, so they are all letters of the alphabet, and the letter after them can only equal the first of them. Hence $w[0]=w[k+2]$ and $w[1]=w[k+3]$. This is a pair of rows with $r=1$, in which exactly $k$ places are unused.\pmark
+
+\parttitle{2}{Distance between equal blocks}
+\emph{Proof of Theorem 2.} Let $q=\half$, so $2q\le k\le2q+1$, and let $\Delta=\B+1=k+q+1$. Suppose that $w$ satisfies the condition of the theorem and has a pair of rows. Let $h=r+1$, and let $x$, $y$ and $z$ be the numbers of unused places inside the first row, inside the second row, and between the rows. Then $x+y+z\le k$ and
+\begin{equation}\label{dist} b_i-a_i\le h+k,\qquad (b_0-a_0)+(b_r-a_r)=2h+x+y+2z. \end{equation}
+Cut the indices $0,\dots,r$ into \emph{runs}: $i$ and $i+1$ are in the same run if $a_{i+1}=a_i+1$ and $b_{i+1}=b_i+1$. There are at most $x+y+1$ runs. A run of $m$ indices gives two equal blocks of length $m$, so $b_i-a_i>\Delta m$ for its indices $i$. With \eqref{dist} this gives $m\le M$, where $M=\floor{(h+k-1)/\Delta}$. In particular $M\ge1$.
+
+\lead{One run.} If there is only one run, its length is $h$, so $h\Delta+1\le h+k$. But $\Delta\ge k+1$, so $h\Delta\ge h+k$ because $hk\ge k$. This is impossible.
+
+Now let there be at least two runs, and let $e$ and $f$ be the lengths of the first and the last. The other runs, at most $x+y-1$, have length at most $M$, so
+\begin{equation}\label{runs} h\le e+f+(x+y-1)M,\qquad (e+f)\Delta+2\le2h+x+y+2z. \end{equation}
+
+\lead{$M=1$.} Then $e=f=1$ and $h\le x+y+1$, and \eqref{runs} gives $2\Delta+2\le2+3(x+y)+2z\le2+3k$, that is $2q+2\le k$, which is false.
+
+\lead{$M\ge2$.} From $M\Delta\le h+k-1$ and $Mq\ge2q\ge k-1$ we get $h\ge Mk+M$. But \eqref{runs} gives $h\le(x+y+1)M\le(k+1)M$. So equality holds everywhere: $h=(k+1)M$, $x+y=k$, $z=0$ and $e=f=M$. Then \eqref{runs} says $2M\Delta+2\le2(k+1)M+k$, that is $2Mq+2\le k$, which is false.
+
+This proves the first part. For the second part write $k+1$ different letters twice,
+\[ s_0s_1\dots s_k\;s_0s_1\dots s_k, \]
+and put a new letter into each of the first $q$ gaps of the second copy and into each of the last $k-q$ gaps of the first copy. Deleting these $k$ letters gives the square back. The two letters $s_i$ have distance $k+1+(k-q)+i\ge\Delta$ if $i\le q$, and $2k+1-(i-q)\ge\Delta$ if $i\ge q$. No two blocks of length 2 are equal, because between $s_i$ and $s_{i+1}$ there is always a new letter in one of the copies.\pmark
+
+\emph{Proof of Theorem 3.} We use Dejean's conjecture, which was proved by the work of many authors, the last cases in~\cite{2} and~\cite{3}. Let $q=\B+3$. For $q\ge5$ there is an infinite word over $q$ letters in which every block with period $p$ has length at most $\frac q{q-1}p$. Two equal blocks of length $m$ at distance $p$ make a block of length $p+m$ with period $p$, so $p\ge(q-1)m=(\B+2)m$. For $q=3$ and $q=4$, that is $k=0$ and $k=1$, the bounds are $\frac74p$ and $\frac75p$, which give $p\ge\frac43m$ and $p\ge\frac52m$. In all cases $p>(\B+1)m$, and Theorem~2 applies.\pmark
+
+For $k=1$ this is the result of~\cite{1} for four letters.
+
+\subsection*{A rule that keeps equal blocks apart}
+\lem{2}{Online.uniform} Let $d\ge1$. There is a rule which, if every offer has at least $d+3$ letters, writes an infinite sequence in which any two equal blocks of length $m$ have distance at least $dm$, for every $m\ge1$.\upr
+\pf The rule never uses one of the last $d-1$ letters. At least four offered letters remain, and any $d$ consecutive letters are different. For $i,j\ge0$ let $w$ have the \emph{match} $(i,j)$ if for some distance $p$ with $(i+1)d\le p<(i+2)d$ the last $j+2$ letters of $w$ equal the letters $p$ places before them. Let $U(w)$ be the sum of $2^{j-i}$ over all matches $(i,j)$ of $w$.
+
+For given $i$, at most one of the $d$ consecutive places with these distances has the last letter of $w$. So for given $(i,j)$ at most one next letter $x$ gives $wx$ the match $(i,j)$. If $j\ge1$, then $w$ has the match $(i,j-1)$, which costs half as much. If $j=0$, the cost is $2^{-i}$. Hence for any set of next letters
+\[ \sum_xU(wx)\le2U(w)+\sum_i2^{-i}\le2U(w)+2. \]
+If $U(w)<1$, the right side is less than 4, so among four letters one has $U(wx)<1$. The rule takes such a letter. The empty word has $U=0$, so $U<1$ at all times.
+
+Suppose that two equal blocks of length $m$ have distance $p<dm$. Then $p\ge d$, because $d$ consecutive letters are different. Let $i+1=\floor{p/d}$, so $i+2\le m$. When the second block is complete, the word has the match $(i,i)$, which costs~1. This is a contradiction.\pmark
+
+\emph{Proof of Theorem 1(c).} Take $d=\B+2$. Then equal blocks of length $m$ have distance at least $dm>(\B+1)m$, and Theorem~2 applies.\pmark
+
+\parttitle{3}{Five letters for one deletion}
+Lemma~2 needs six letters for $k=1$. To save one, we follow the squares that a deletion may still complete.
+
+The rule uses only letters different from the last two, so at least three of the five offered letters remain. This excludes pairs of rows with $r=0$. Let now $h=r+1\ge2$ and $k=1$. Look at the word from the place $b_0$ on. If no place is unused, each of the next $h$ letters must equal the letter $h$ places before it. If the unused place comes in the first row or between the rows, after $i\ge1$ letters of the first row, then the first $i$ letters from $b_0$ on are matched at distance $h+1$ and the others at distance $h$. If it comes in the second row after $i$ letters, then the first $i$ letters are matched at distance $h$, the next letter is free, and the others are matched at distance $h+1$. Writing the distances one after another and $*$ for a free step, the forbidden \emph{patterns} are
+\begin{equation}\label{patterns} (h+1)^i\,h^{h-i}\quad(0\le i\le h),\qquad h^i\,*\,(h+1)^{h-i}\quad(1\le i\le h-1). \end{equation}
+A word survives one deletion if none of its prefixes completes a pattern, started at any place, and if equal letters always have distance at least 3.
+
+\lead{Long patterns.} For $h\ge8$ we need only the patterns of the first kind with $i\ge2$ and those of the second kind with $i\le h-2$. Indeed, if a word completes the pattern with $i=1$, its last $h-1$ letters are matched at distance $h$, and this is the pattern $(h'+1)^{h'}$ for $h'=h-1$. The pattern with $i=0$ and the pattern $h^{h-1}*(h+1)$ begin with $h-1$ letters matched at distance $h$, so the same pattern was completed before.
+
+While a pattern is being followed and has $f$ matched and $g$ free steps left, let it cost $256\cdot2^{-f}(\frac32)^g$. Add up the costs over three different next letters. In a matched step at most one letter goes on, and its cost doubles. In a free step all three go on, each with $\frac23$ of the cost. So the sum is at most twice the cost before. A pattern that is completed costs 256. For given $h$, the $2h-3$ patterns that may start at a given step add at most
+\[ 2\cdot256\cdot2^{-h}\bigl((h-1)+\tfrac32(h-2)\bigr)=256\cdot2^{-h}(5h-8), \]
+and the sum over all $h\ge8$ is 74. Let $U$ be the total cost of the long patterns. Then for any three different letters
+\begin{equation}\label{long} \sum_xU(wx)\le2U(w)+74. \end{equation}
+
+\lead{Short patterns.} For $2\le h\le7$ only finitely much has to be remembered: the last eight letters up to renaming, and the patterns that have been started, with the letters they still require. A table of 1914 such states gives each an integer weight $W$ between 0 and 256. The beginning has weight 256, a completed pattern has weight 0, and if $W(w)>0$, then for any three different letters other than the last two
+\begin{equation}\label{short} \sum_xW(wx)\ge2W(w)+74. \end{equation}
+The table was found by computer: start with 256 everywhere and lower each weight until \eqref{short} holds. For the proof only the finished table matters. Lean's kernel checks that it contains the state after every possible next letter and that \eqref{short} holds in every row. Letters that do not occur among the last eight are all equivalent, so three of them represent the rest of the alphabet.
+
+\emph{Proof of Theorem 1(a).} Let $\mu(w)=\max(W(w)-U(w),0)$. By \eqref{long} and \eqref{short}, if $\mu(w)>0$, then $\sum_x\mu(wx)\ge2\mu(w)$ for any three of the letters that remain after excluding the last two. The empty word has $\mu=256$, and $\mu\le256$ always. So there is always a next letter with $\mu>0$, and the rule takes one. If $\mu(w)>0$, no short pattern is complete, since $W(w)>0$, and no long one, since $U(w)<256$. Finally, the words of length $n$ with $\mu>0$ have total $\mu$ at least $2^n\cdot256$, so there are at least $2^n$ of them.\pmark
+
+\parttitle{4}{Many deletions}
+For large $k$ it would be expensive to follow every possible place of the deletions. The proof of Theorem~1(b) follows the first row only, and it uses a \emph{shortest} pair of rows.
+
+The rule never uses one of the last $k+1$ letters. So equal letters have distance at least $k+2$, and there is no pair of rows with $r=0$. If there are any pairs of rows, choose one with the smallest $r$ and, among these, one with the smallest sum $b_0+\dots+b_r$. For $0\le i<r$ let $X_i=a_{i+1}-a_i-1$ and $Y_i=b_{i+1}-b_i-1$ be the numbers of unused places after $a_i$ and after $b_i$.
+
+\lem{3}{Hit.shape, Exchange.exclude} (a) Equality holds in \eqref{rows}. For $1\le i\le r$ the first $i$ of the numbers $X_0,\dots,X_{r-1}$ have a sum less than $i$, and so have the last $i$ of the numbers $Y_0,\dots,Y_{r-1}$.\\
+(b) Let $b_i<c<b_{i+1}$. If $w[c]$ equals the letter at $a_i+1+u$ with $u\ge0$, then $X_i+X_{i+1}<u-1$. In particular $u\ge2$.\upr
+\pf (a) Let $e\ge0$ be the difference of the two sides of \eqref{rows}. Without its first $i$ places each row is still increasing, so by the choice of $r$ inequality \eqref{rows} fails for the shorter rows: $b_r+1-a_i>2(r+1-i)+k$. Hence $a_i-a_0<2i-e$, that is $X_0+\dots+X_{i-1}<i-e$. For $i=1$ this gives $e=0$. Removing the last $i$ places instead gives the statement for the $Y_j$.
+
+(b) By (a), $Y_{r-1}=0$, so $i+2\le r$. If $w[c]=w[c']$ with $a_i<c'<a_{i+2}$, then we may replace $a_{i+1}$ and $b_{i+1}$ by $c'$ and $c$, which makes the sum of the second row smaller. If $w[c]=w[a_{i+2}]$, then $w[c]=w[b_{i+2}]$, and $b_{i+2}-c\le1+Y_i+Y_{i+1}\le k+1$, but equal letters have distance at least $k+2$. So $a_i+1+u>a_{i+2}=a_i+2+X_i+X_{i+1}$.\pmark
+
+\subsection*{Following the first row}
+A \emph{thread} tries to find such rows while the word is written. It knows the place $a$ in the first row that it used last, two integers $x$ and $s$, and a \emph{mode}, which records what is known about the next numbers $X_i$. A thread is started when the letter at $b_0$ is written. For each $s\ge1$ one is started at the place $a_0=b_0-(k+1+s)$ if this place has the same letter. It has $x=0$. Each further letter $\ell$ is treated in both possible ways:
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item[--] \emph{It belongs to the second row}, and $j$ places of the first row are left out. This is possible if $\ell$ is the letter at $a+1+j$. Then $a$ becomes $a+1+j$, $x$ becomes $x+1-j$, and $s$ becomes $s-1$. If now $s=0$, the thread is \emph{complete} and is not followed any further.
+\item[--] \emph{It is unused.} Then $s$ becomes $s+1$.
+\end{itemize}
+In the rows chosen above, equality in \eqref{rows} gives $b_0-a_0=k+1+s$ with $s=r-(Y_0+\dots+Y_{r-1})$. After $i$ further letters of the second row, $x=i-(X_0+\dots+X_{i-1})$, and $s$ is $r-i$ minus the number of unused places that are still to come in the second row. By Lemma~3(a) we have $x\ge1$ from $i=1$ on, always $X_i\le x$ and $X_i\le k$, and $s$ is positive until it is 0 at $b_r$. So the thread that follows these rows is complete exactly at $b_r$.
+
+The modes are the following. In every mode of \emph{width} $m$ the next number $X_i$ is known to be less than $m$, except that $F_5$ says nothing.
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item[--] $J,E,D$ are used while $x=0,1,2$. They say $X_i\le x$ and have widths 1, 2, 3.
+\item[--] $F_m$ says $X_i<m$, for $m\le4$.
+\item[--] $G_m$ says $X_i+X_{i+1}<m$, for $m\le3$.
+\end{itemize}
+If $\ell$ is unused and $\ell$ is the letter at $a+1+u$, with $u\le k$ and $u$ smaller than the width ($u\le4$ in mode $F_5$), then Lemma~3(b) applies: for $u\le1$ the thread ends, and for $u\ge2$ its new mode is $G_{u-1}$. Otherwise the mode stays. If $\ell$ belongs to the second row, the mode changes as shown in Table~1. A thread in mode $G_m$ that leaves out $j$ places goes to $F_{m-j}$, and one in mode $F_m$ goes to $F_5$. The thread of the chosen rows is never ended by these rules.
+
+\begin{center}\small\renewcommand{\arraystretch}{1.12}\begin{tabular}{@{}lclll@{}}
+\toprule
+\textsf{\textbf{Mode}} & \textsf{\textbf{Width}} & \textsf{\textbf{Price $H$}} & \textsf{\textbf{New mode for $j=0,1,2,\dots$}} & \textsf{\textbf{Margin in \eqref{price}}}\\
+\midrule
+$J$ & 1 & 0.303 & $E$ & 0.002\\
+$E$ & 2 & 0.556 & $D,E$ & 0.285\\
+$D$ & 3 & 0.720 & $F_4,D,E$ & 0.059\\
+$F_1$ & 1 & 0.556 & $F_5$ & 0.070\\
+$F_2$ & 2 & 0.775 & $F_5,F_5$ & 0.004\\
+$F_3$ & 3 & 0.880 & $F_5,F_5,F_5$ & 0.008\\
+$F_4$ & 4 & 0.928 & $F_5,F_5,F_5,F_5$ & 0.006\\
+$F_5$ & all & 1 & always $F_5$ & 0.025\\
+$G_1$ & 1 & 0.303 & $F_1$ & 0.002\\
+$G_2$ & 2 & 0.541 & $F_2,F_1$ & 0.009\\
+$G_3$ & 3 & 0.705 & $F_3,F_2,F_1$ & 0.009\\
+\bottomrule
+\end{tabular}\end{center}
+\tabcap{1}{The modes and their prices. The last column is a lower bound for the right side minus the left side of \eqref{price}.}
+
+\subsection*{Prices}
+Let $p=\frac95$. A thread in mode $g$ costs $H(g)\,p^{x-s}$. When the thread of the chosen rows is complete, it has $x\ge1$ and $s=0$, and its mode is not $J$ or a $G$. So it then costs at least $0.556\cdot1.8>1$.
+
+We add up the costs over $N\ge13$ different next letters. If a letter is unused and its $u$ is not smaller than the width, the thread costs $H(g)p^{x-s}/p$ afterwards. If it is the letter at $a+1+j$, there is also the thread for which it belongs to the second row. This costs $H(g_j)p^{x-s}p^{2-j}$, where $g_j$ is the new mode. Let $m$ be the width of $g$, with $m=5$ for $F_5$, and let $R_0=R_1=0$ and $R_u=H(G_{u-1})$ for $2\le u\le4$. Dividing by $p^{x-s}$, the sum over the $N$ letters is at most
+\[ \frac NpH(g)+\sum_{j<m}\max\Bigl(0,\;p^{2-j}H(g_j)+\frac{R_j-H(g)}p\Bigr)+\Bigl[\sum_{j\ge5}p^{2-j}\text{ if }g=F_5\Bigr]. \]
+Here we used that the letters at $a+1,\dots,a+k+1$ are different, so that each $j$ belongs to at most one letter. For $N=13$ the eleven rows of Table~1 satisfy
+\begin{equation}\label{price} \frac{13}pH(g)+\sum_{j<m}\max(\dots)+[\dots]\;\le\;\frac{631}{50}\,H(g). \end{equation}
+For example, the row $J$ says $13\cdot\frac{0.303}{1.8}+\bigl(1.8^2\cdot0.556-\frac{0.303}{1.8}\bigr)\approx3.8214\le12.62\cdot0.303\approx3.8239$. For larger $N$ the left side grows by $(N-13)H(g)/p\le(N-13)H(g)$.
+
+The threads that start at one step have different places $a_0$, and each belongs to at most one letter. Together they cost at most $\sum_{s\ge1}0.303\,p^{-s}=\frac{303}{800}=:\varphi$. Since $\frac{631}{50}=13-0.38\le13-\varphi$, the sum $U$ of the costs of all threads satisfies
+\begin{equation}\label{threads} \sum_xU(wx)\le(N-\varphi)U(w)+\varphi \end{equation}
+for any $N\ge13$ different letters $x$ that are not among the last $k+1$.
+
+\emph{Proof of Theorem 1(b).} The rule marks each offered letter $x$ that is not among the last $k+1$ and has $U(wx)<1$. The empty word has $U=0$. A word all of whose prefixes have $U<1$ has no pair of rows, since otherwise the thread of the chosen rows would cost more than 1 when it is complete. So the word survives $k$ deletions.
+
+Let $U(w)<1$ and let the offer have at least $k+t+13$ letters. After excluding the last $k+1$ letters, $N\ge t+12$ remain. If 13 of them had $U(wx)\ge1$, then \eqref{threads} with $N=13$ would give $13\le(13-\varphi)U(w)+\varphi<13$. So at most 12 are not marked, and at least $t$ are marked. For the number of words use $1-U$. By \eqref{threads}, applied to $t+12$ letters, the marked letters satisfy
+\[ \sum_x(1-U(wx))\ge(t+12-\varphi)(1-U(w)). \]
+The empty word has $1-U=1$, and $1-U\le1$ always. So there are at least $(t+12-\varphi)^n$ marked words of length $n$.\pmark
+
+\parttitle{5}{Blocks with a letter to spare}
+Now we choose the places. We take a long square-free word over eleven symbols and replace each symbol by a block of 41 letters from which one letter can be deleted.
+
+\lead{Rows of symbols.} The symbols are the six permutations of \word{012}, written as words, and starred copies of five of them. In Thue's infinite square-free word over $\{0,1,2\}$ replace $0$, $1$ and $2$ by the three rows
+\[ \begin{array}{r@{\quad}cccccc}
+0\colon&\word{012}&\word{021}&\word{201}^*&\word{102}&\word{120}&\word{210}^*\\
+1\colon&\word{012}&\word{102}^*&\word{201}&\word{210}&\word{120}^*&\word{021}\\
+2\colon&\word{012}&\word{102}^*&\word{201}&\word{021}^*&\word{120}&\word{210}^*
+\end{array} \]
+The result is square-free. A factor without the symbol \word{012} lies in one row, and its symbols are different. If a square $xx$ contains \word{012}, then $|x|$ is divisible by 6, because \word{012} stands exactly at the beginning of each row. The fourth symbols of the rows are different, and those in the two halves of $xx$ give a square in Thue's word.
+
+\lead{Blocks.} Mol and Rampersad~\cite[Section~3]{7} use the following words. We write $0,1,2$ for their letters $a,b,c$, and $\rev$ for reversal.
+\begin{align*}
+ P &= \word{0102120121020102120121012021201210201021201210212}&&(49\text{ letters}),\\
+ Q &= \word{01021012021020102120210201210120102120121}&&(41\text{ letters}),\\
+ S &= \word{0201021012021020121021201021012021020121012021020}&&(49\text{ letters}).
+\end{align*}
+Each symbol $x$ gives a permutation $\pi_x$ of the letters, which sends $0,1,2$ to the digits of $x$ in this order. The \emph{full} block of $x$ is $\pi_x(Q)$ if $x$ has no star and $\pi_x(\rev Q)$ if it has one. The \emph{short} block arises from it by deleting one letter, at the place 38 if $x$ has no star and at the place 29 if it has one, where we count from 0. The \emph{left cap} is $P$. The \emph{right cap} after the symbol $x$ is $\pi_x(S)$ without star and $\pi_x(\rev P)$ with star.
+
+\stmt[clay]{LEMMA 4} Take the first $r$ symbols of the infinite word of rows, and write the left cap, then for each symbol its full or its short block, chosen independently, and then the right cap for the last symbol. The word is square-free. It is also square-free if some of the full blocks are replaced by other square-free words of length $41$ that arise from short blocks of the same starred symbols by inserting a letter inside.\upr
+\pf Add a new symbol $L$ in front, with the block $P$, and a new symbol $R_x$ at the end, with the right cap. The enlarged word of symbols is square-free, since the new symbols occur once. By \cite[Theorem~2.3]{7} every choice of blocks gives a square-free word if two conditions hold. (I)~The blocks of any one, two or three consecutive symbols give square-free words. (II)~Let $A$, $B$, $C$ be blocks of symbols $a$, $b$, $c$. If $A$ occurs in $B$, then $a=b$ and $A=B$. If $C$ occurs in $AB$, then at the beginning or at the end. If $C$ is a prefix of $A$ followed by a suffix of $B$, then $c=a$ or $c=b$.
+
+Consecutive symbols are neighbours in a row, or the end of a row and \word{012}, or one of them is new. This gives 26 pairs and 36 triples of symbols. The program \lean{blocks.py} verifies (I) for these, with all choices of blocks, and (II) for all triples of the 44 blocks, which is a finite check.\pmark
+
+\emph{Proof of Theorem 4(a).} Use the infinite word of rows without caps, and full blocks. The set $D$ consists of the places that are deleted in the short blocks, one in every 41 places. After any deletions, every finite factor is a factor of a word as in Lemma~4, because every finite factor of the word of rows lies in a prefix of it.\pmark
+
+\parttitle{6}{Putting letters back}
+Let $Z$ be the word of Lemma~4 with full blocks only. Its length is $49+41r+49$. Let $D$ be the set of the places 38 or 29 in the first $r-1$ blocks. By Lemma~4 the word $Z$ stays square-free if letters at places in $D$ are deleted. Different subsets give different words: at the first place where only one of the two words has lost its letter, the other one shows this letter and the first one shows the next letter, and these are different.
+
+\stmt[clay]{LEMMA 5} In the words of Lemma 4 with only the full and short blocks, and with a full last block, the following is true. At every gap at most one letter can be inserted without creating a square, and this is possible exactly
+\entry{a}{in a short block without star at the gap 38, which gives the full block,}
+\entry{b}{in a short block with star at the gaps 29, 24 and 15. The gap 29 gives the full block.}\upr
+\pf A square in a part of the word remains when the rest is added. So it is enough to look at small parts for the gaps that are excluded. The program \lean{blocks.py} verifies the following by trying all three letters. No letter can be inserted inside a full block, nor between any two consecutive blocks that may occur, nor in $P$ except after its last letter, nor in a full block followed by its right cap except before the first letter. In a short block without star only the gaps 35 and 38 are possible, and 35 is excluded if any block of a possible next symbol follows, full or short. In a short block with star only the gaps 15, 24 and 29 are possible.
+
+The insertions in (a) and (b) are possible in the whole word, because their results are words as in Lemma~4. At an internal gap at most one letter is possible, since the two neighbours are different.\pmark
+
+\emph{Proof of Theorem 4(b), (c).} With full blocks only, Lemma~5 allows no insertion, so $Z$ is extremal. If $t$ letters are deleted, consider the last short block. The greatest gap at which an insertion is possible is 38 or 29 in this block, and there only one letter is possible. It makes the block full. After $t$ steps we have $Z$.\pmark
+
+If $f$ short blocks have no star and $b$ have one, then Lemma~5 gives
+\begin{equation}\label{pot} V=f+3b. \end{equation}
+Two insertions at different gaps give different words: if the results were equal, the letter inserted at the left gap would equal the letter to its right.
+
+\emph{Proof of Corollary 1.} (a) Let $n=99+40r+s$ with $0\le s\le39$, and $t=r-1-s$. Then $r\ge41$ and $1\le t\le r-1$, and $n=98+41r-t=139+40t+41s$. We delete $t$ letters and want many starred blocks among them. In Thue's word we may first permute the three letters cyclically. The three rows contain 2, 2 and 3 stars, together 7. Among the first $u$ symbols the three rows contain together $0,0,2,3,4,5$ stars for $u=0,\dots,5$, and six times this number is at least $7u-12$. So if we add up the numbers of stars among the first $r-1$ symbols over the three cyclic permutations, six times the sum is at least $7(r-1)-12$. Hence for one of the permutations the number $B$ of these stars satisfies
+\begin{equation}\label{stars} 18B\ge7(r-1)-12. \end{equation}
+Delete $b=\min(t,B)$ letters in starred blocks and $t-b$ in others. By \eqref{pot}, $V=t+2b$. If $B\ge t$, then
+\[ 45V-2(n-1711)=135t-2(40t+41s-1572)=55t+3144-82s\ge1. \]
+If $B<t$, then $45V=45t+90B\ge45t+35(t+s)-60$, and
+\[ 45V-2(n-1711)\ge80t+35s-60-80t-82s+3144=3084-47s>0. \]
+
+(b) Use only blocks without star. By Lemma~5 the only possible insertions are at the gaps 38 of the short blocks. So every insertion makes a short block full, and whatever we do, we reach $Z$ after $t=V$ steps. In each row every beginning contains at least as many symbols without star as with star. So there are at least $\floor{r/2}$ symbols without star among the first $r-1$. Write $n=98+81a+s$ with $0\le s\le80$. If $s\le40$, take $r=2a$ and $t=a-s$. Otherwise take $r=2a+1$ and $t=a+41-s$. In both cases $n=98+41r-t$ and $a\ge t\ge(n-3378)/81>0$.\pmark
+
+In Thue's word the three letters are equally frequent. So the words of this construction have $V\le(\frac2{45}+o(1))n$, and the constant in (a) is the best that it gives. With $t$ near $(r-1)/2$ instead one gets exponentially many first words of the same length with the same end~$Z$.
+
+\parttitle{7}{Short and long squares}
+\emph{Proof of Theorem 5.} The words with one more letter inside are \word{21012}, \word{20212} and \word{20102} for \word{2012}, and \word{210120}, \word{202120}, \word{201020} and \word{201210} for the next word \word{20120}. For the prefixes of $T$ of lengths 4 to 24 the letters that can be appended are, in this order,
+\begin{center}\small
+\begin{tabular}{@{}r@{\hspace{5mm}}lllllll@{}}
+\toprule
+\textsf{\textbf{Length}} & \multicolumn{7}{l}{\textsf{\textbf{Letters that can be appended}}}\\\midrule
+4--10 & \word{0,1} & \word{2} & \word{1} & \word{0,2} & \word{1,2} & \word{2} & \word{0,1} \\
+11--17 & \word{1,2} & \word{0} & \word{2} & \word{0,1} & \word{1} & \word{2} & \word{0,1} \\
+18--24 & \word{2} & \word{1} & \word{0,2} & \word{1,2} & \word{2} & \word{0,1} & \word{1,2} \\
+\bottomrule
+\end{tabular}
+\end{center}
+The smallest ones are the remaining letters of $T$. All 78 insertions in $T$ create a square.\pmark
+
+Up to the names of the letters, $T$ is the example of an extremal word in~\cite[p.~2]{6}. No extremal word over three letters is shorter~\cite{7}.
+
+\emph{Proof of Theorem 6.} Consider an insertion in $I$, of the letter $c$ at the gap before $w[i]$, so $n-i\le D$. It creates a square $xx$ with $p=|x|>D$. The new letter belongs to the square. At most $D$ letters stand to its right, so it is in the second half. Hence
+\begin{equation}\label{match} w[t-p]=w[t]\quad(n+1-p\le t<i),\qquad w[i-p]=c\ne w[i]\ \text{ if }i<n. \end{equation}
+Here $c\ne w[i]$ because no square $xx$ with $|x|=1$ was created. Now take two different insertions $(i,c)$ and $(i',c')$ in $I$ with squares of periods $p\le p'$.
+
+If $p=p'$ and $i=i'$, then $c=w[i-p]=c'$, a contradiction. If $p=p'$ and, say, $i<i'$, then \eqref{match} for $i'$ and $t=i$ says $w[i-p]=w[i]$, which contradicts \eqref{match} for~$i$. So $p<p'$. Then \eqref{match} holds for both insertions if $n+1-p\le t<n-D$, so $w[t-p']=w[t-p]$ for $p-D-1$ consecutive values of $t$. These are two equal blocks at distance $p'-p$, and $w$ is square-free. So $p-D-1<p'-p$, that is
+\[ p'-D\ge2(p-D). \]
+Therefore the $m$ periods, in increasing order $p_1<\dots<p_m$, satisfy $p_m-D\ge2^{m-1}(p_1-D)\ge2^{m-1}h$. A square of period $p_m$ fits into a word of length $n+1$, so $n+1\ge2p_m\ge2D+2^mh$.
+
+If at some step there is a set of insertions as in the second part, one of them creates no square, so the process goes on.\pmark
+
+\parttitle{8}{What Lean has checked}
+The statements that carry a Lean name have been checked in Lean, with the axioms \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound} only. The file \lean{Check/Deletions.lean} in~\cite{8} defines square-free words, survival, offer maps and distance from scratch; reading it is enough to know what has been proved about deletions. Its names belong to the namespace \lean{CheckDeletions}. The kernel also checks the table of Section~3, and no program outside Lean has to be trusted for it. The process of Theorem~5 is defined in \lean{Endpoint.lean}, which contains the namespaces \lean{Seed} and \lean{Nonchalant}. It follows a formal statement of the question on nonchalant words by \texttt{@winsid96}~\cite{9}. The files with the namespace \lean{SeedStop} come with this paper and need no library.
+
+\begin{scopetable}{Lean names}{In this paper}
+\lean{five_letters}, \lean{five_letters_count} & Theorem 1(a)\\
+\lean{many_deletions} & Theorem 1(b)\\
+\lean{few_deletions}, \lean{few_letters} & Theorem 1(c), (d)\\
+\lean{apart}, \lean{apart_sharp} & Theorem 2\\
+\lean{Seed.start_ok}, \lean{reached}, \lean{terminal_blocked}, \lean{stops}, \lean{refutation} & Theorem 5 and the failure of \cite[Conjecture~11]{6} for three letters\\
+\lean{SeedStop.shortest} & no example is shorter than four letters\\
+\lean{Nonchalant.survives}, \lean{infinite_of_pools} & Theorem 6; the last sentence for the process that starts from the empty word\\
+\lean{SeedStop.repair}, \lean{finish} & the process puts deleted letters back and then stops, if the finite facts in the proof of Lemma~5 and Lemma~4 are given\\
+\lean{SeedStop.averaging}, \lean{density} & \eqref{stars} and the arithmetic of Corollary~1(a)\\
+\end{scopetable}
+Not in Lean are Theorem~3, Theorem~4, Corollary~1 and Lemmas 4 and~5 as a whole, and the remark that the length in Theorem~1(d) is best possible. Lemmas 4 and~5 rest on finite checks by a program, which also tests Theorem~5 independently. A second program recomputes Table~1 with exact fractions, tests Theorems 1(d), 2 and 6 and Lemma~2 on small words, and runs the process on words from Theorem~4.
+
+\parttitle{9}{Open questions}
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item[--] Do four letters suffice for one deletion? For one set at each place this is the conjecture of~\cite{1}. For offers that depend on the word we do not know the answer either.
+\item[--] Let $k+c(k)$ be the smallest sufficient size of the offers. We know $3\le c(k)\le14$. Is $c(k)=3$ for all $k\ge1$?
+\item[--] Over a fixed alphabet the smallest number of letters lies between $k+3$ and $\min(\B+3,\,k+14)$. For $k=2$ this leaves 5 and 6. Theorem~2 shows that distance between equal blocks alone does not give fewer than $\B+3$.
+\item[--] What is the greatest density of a set $D$ as in Theorem~4(a)?
+\item[--] Does the process that starts from the empty word over three or four letters ever stop? Conjecturally not~\cite{6}. Over five or more letters no square-free word is extremal, so there it never stops~\cite{10}.
+\end{itemize}
+
+\references
+\bibentry{1}{M. Dębski, J. Grytczuk, B. Pawlik, \href{https://arxiv.org/abs/2209.08507}{\emph{Extensions and reductions of square-free words}}, Discrete Math.\ 347 (2024), 113825; arXiv:2209.08507.}
+\bibentry{2}{J. Currie, N. Rampersad, \href{https://arxiv.org/abs/0905.1129}{\emph{A proof of Dejean's conjecture}}, Math.\ Comp.\ 80 (2011), 1063--1070; arXiv:0905.1129.}
+\bibentry{3}{M. Rao, \href{https://doi.org/10.1016/j.tcs.2010.06.020}{\emph{Last cases of Dejean's conjecture}}, Theoret.\ Comput.\ Sci.\ 412 (2011), 3010--3018.}
+\bibentry{4}{T. Harju, \href{https://arxiv.org/abs/1911.09973}{\emph{Disposability in square-free words}}, Theoret.\ Comput.\ Sci.\ 862 (2021), 155--159; arXiv:1911.09973.}
+\bibentry{5}{M. Milosevic, N. Rampersad, \href{https://arxiv.org/abs/2007.03557}{\emph{Squarefree words with interior disposable factors}}, Theoret.\ Comput.\ Sci.\ 863 (2021), 120--126; arXiv:2007.03557.}
+\bibentry{6}{J. Grytczuk, H. Kordulewski, B. Pawlik, \href{https://cs.uwaterloo.ca/journals/JIS/VOL24/Grytczuk/grytczuk7.pdf}{\emph{Squarefree extensions of words}}, J.\ Integer Seq.\ 24 (2021), Article 21.8.7. Nonchalant words: Section 2. Conjecture 11: Section 3.1.}
+\bibentry{7}{L. Mol, N. Rampersad, \href{https://arxiv.org/abs/2001.11763}{\emph{Lengths of extremal square-free ternary words}}, arXiv:2001.11763 (2020).}
+\bibentry{8}{Sinity, \href{https://github.com/Sinity/words-from-lists}{\emph{words-from-lists}}, Lean development for Lean and Mathlib 4.37.1 (2026).}
+\bibentry{9}{\texttt{@winsid96}, \href{https://lefttosolve.com/p/nonchalant-words-three-letters}{\emph{Nonchalant words over three letters}}, formal statement, Left to Solve (2026).}
+\bibentry{10}{E.\,K. Hng, S. Rathke, \href{https://arxiv.org/abs/2608.10591}{\emph{No extremal square-free words over alphabets of size at least 5}}, arXiv:2608.10591 (2026).}
+
+\provenance{Sinity directed the project. OpenAI Codex agents found most of the arguments and wrote most of the Lean proofs. Anthropic Claude completed the Lean proofs and wrote \emph{Square-free words that survive deletions}. This paper replaces that one and \emph{Many internal extensions can lead to a finite nonchalant sequence}. Claude merged them, checked and rewrote the proofs and added Theorem~4(a). The bound in Corollary~1(a) is due to Codex. No human mathematical review is claimed. We searched the web and arXiv for earlier results on 27 and 28 December 2026; the search was not exhaustive.}
+\end{document}

@@ -1,5 +1,7 @@
 # Square-free words that survive deletions
 
+> This paper is now part of [*Deleting and restoring letters in square-free words*](../edits/), as Theorems 1 to 3. This page and the PDF stay as they were.
+
 [Paper (PDF)](words-with-deletions.pdf) · [Statements and definitions with proofs](../../lean/Check/Deletions.lean) · [Statements only](../../lean/Challenge/Deletions.lean)
 
 A word is *square-free* if no block stands twice in a row. `abcab` is square-free, but if its `c` is deleted, the square `abab` remains. A word *survives k deletions* if no square appears when at most *k* of its letters are deleted.

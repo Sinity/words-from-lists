@@ -1,5 +1,7 @@
 # Many internal extensions can lead to a finite nonchalant sequence
 
+> This paper is now part of [*Deleting and restoring letters in square-free words*](../edits/), as Theorems 4 and 5. This page and the PDF stay as they were.
+
 [Paper](nonchalant-seeds.pdf) · [LaTeX](nonchalant-seeds.tex) · [Lean](Endpoint.lean) · [Finite checks](check.py)
 
 Start with `2012` and order the letters 0, 1, 2. At each step, insert a letter as far to the right as possible without creating two identical adjacent blocks. Choose the smallest legal letter there.

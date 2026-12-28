@@ -10,6 +10,6 @@ references:
   - {type: article, title: "Square-free words from adaptive lists", authors: [{name: "Sinity"}], year: 2026, url: "https://hexagonmath.org/2612.05606"}
   - {type: article, title: "Square-free words from large lists", authors: [{name: "Sinity"}], year: 2026, url: "https://hexagonmath.org/2612.06026"}
   - {type: article, title: "Power-free words from lists", authors: [{name: "Sinity"}], year: 2026, url: "https://hexagonmath.org/2612.06314"}
-  - {type: article, title: "Square-free words that survive deletions", authors: [{name: "Sinity"}], year: 2026, url: "https://github.com/Sinity/words-from-lists/tree/main/papers/deletions"}
+  - {type: article, title: "Deleting and restoring letters in square-free words", authors: [{name: "Sinity"}], year: 2026, url: "https://github.com/Sinity/words-from-lists/tree/main/papers/edits"}
   - {type: article, title: "Words that avoid tangrams", authors: [{name: "Sinity"}], year: 2026, url: "https://github.com/Sinity/words-from-lists/tree/main/papers/tangrams"}
   - {type: article, title: "Races between order patterns", authors: [{name: "Sinity"}], year: 2026, url: "https://github.com/Sinity/words-from-lists/tree/main/papers/races"}
