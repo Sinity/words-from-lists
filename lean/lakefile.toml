@@ -40,5 +40,8 @@ globs = ["OneDeletion.+"]
 
 # Words that survive deletions
 [[lean_lib]]
+name = "Tangrams"
+
+[[lean_lib]]
 name = "Deletions"
 globs = ["Deletions.+"]

@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge.Tangrams",
+  "solution_module": "Check.Tangrams",
+  "theorem_names": [
+    "CheckTangrams.problem_one",
+    "CheckTangrams.finite_gap",
+    "CheckTangrams.finite_lead"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

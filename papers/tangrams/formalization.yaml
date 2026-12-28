@@ -1,0 +1,62 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+project:
+  name: "Words that avoid tangrams: a lower bound"
+  description: >-
+    A tangram is a word that can be cut into pieces which, in another order,
+    form a square XX with a cut in the middle. If one word of length 2^q on q
+    letters contains no tangram with at most k cuts, then for every fixed C
+    and all large k we have q > log2 k + C, and for every fixed eps > 0 and
+    all large k we have q > log k + log log k - log log log k - eps. So the
+    least number of letters t(k) is not at most log2 k + C.
+  authors: ["Sinity"]
+  responsible_maintainers: ["Sinity"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CO", "cs.FL", "cs.DM"]
+  msc2020: ["68R15", "05A16", "68V15"]
+sources:
+  - title: "Words that avoid tangrams"
+    authors: ["Sinity"]
+    type: paper
+    relationship: formalizes
+    id: "https://github.com/Sinity/words-from-lists/tree/main/papers/tangrams"
+    note: "Only the weaker lower bound stated after Theorem 1 is formalized."
+  - title: "Words avoiding tangrams"
+    authors: ["Michał Dębski", "Jarosław Grytczuk", "Bartłomiej Pawlik", "Jakub Przybyło", "Małgorzata Śleszyńska-Nowak"]
+    type: paper
+    relationship: background
+    id: "https://arxiv.org/abs/2407.03819"
+    note: "Problem 1 asks whether t(k) <= log2 k + C."
+status:
+  scope: >-
+    The three theorems in comparator/tangrams.json. Not covered: Theorem 1 of
+    the paper, whose lower bound is larger by 1, all upper bounds, and Theorem 2.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: agent
+      models: ["OpenAI GPT-6.3 Astra", "Anthropic Claude Opus 5.6"]
+      framework: "OpenAI Codex and Claude Code"
+      tool_setup: >-
+        Codex agents found the arguments and wrote the programs and the Lean
+        proof. Claude wrote the paper and the file with the statements.
+  spend_usd: "Subscription usage, cost not separately measured."
+  notes: "Sinity directed the project."
+fidelity:
+  divergences: >-
+    A cut of a word is a list of at most k + 1 nonempty pieces that can be
+    distributed to two sides which read the same nonempty word. t(k) is not
+    defined in Lean; the statements speak about all alphabet sizes q.
+review:
+  status: agent-reviewed
+  reviewers: ["OpenAI Codex agents", "Anthropic Claude agents"]
+  notes: "No human mathematical review is claimed."
+alignment:
+  namespace: "CheckTangrams"
+  statements:
+    - {source: "paper, statement after Theorem 1, no constant C", lean: "CheckTangrams.problem_one", module: "Check.Tangrams", status: proved}
+    - {source: "the same for one word of length 2^q", lean: "CheckTangrams.finite_gap", module: "Check.Tangrams", status: proved}
+    - {source: "paper, statement after Theorem 1, bound with epsilon", lean: "CheckTangrams.finite_lead", module: "Check.Tangrams", status: proved}
