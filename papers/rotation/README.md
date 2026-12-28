@@ -14,6 +14,12 @@ Run `python3 -I check.py` with Python 3.9 or later. No third-party dependencies 
 
 * For lengths three and four the program computes signed counts by the ranks at the start of the permutation. By horizons 10 and 11 respectively every entry is nonnegative and some entry is positive. Section 4 proves that this persists.
 * For lengths five through seven it checks the upper bound on losses by exact rational arithmetic for all starting patterns. It also checks the geometric estimate used from length eight on.
-* The probability argument, propagation to unbounded horizons and uniform asymptotic are written proofs. There is no Lean formalization.
+* The probability argument, propagation to unbounded horizons and uniform asymptotic are written proofs. [Lean](Rotation.lean) checks finite parts of the argument.
 
 Compile `rotation-race.tex` with pdfLaTeX twice to resolve references. OpenAI Codex agents under Sinity’s direction developed the proof, code and paper and carried out a separate proof review. No independent human review or claim of priority. The repository’s Apache 2.0 licence applies, and the paper is also available under CC BY 4.0.
+
+## What Lean proves
+
+Write k for the length of the pattern. At time k the counts tie. Rotation wins strictly at time k + 1 for k ≥ 3 and at time k + 2 for k ≥ 11 (`strict_next`, `strict_second`). The general result `strict_of_overlaps` requires an inequality on overlap counts. `conditional_advantage` converts a strict comparison into a ratio above one half. The passage to iid samples and the comparison at all later times remain on paper.
+
+From `lean-three-letters` run `lake exe cache get` and `lake env bash ../papers/rotation/check.sh`. AI agents developed and checked this supplement under Sinity’s direction. No independent human review is claimed.
