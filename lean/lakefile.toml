@@ -43,5 +43,9 @@ globs = ["OneDeletion.+"]
 name = "Tangrams"
 
 [[lean_lib]]
+name = "TangramSix"
+globs = ["TangramSix.+"]
+
+[[lean_lib]]
 name = "Deletions"
 globs = ["Deletions.+"]

@@ -8,7 +8,9 @@ project:
     letters contains no tangram with at most k cuts, then for every fixed C
     and all large k we have q > log2 k + C, and for every fixed eps > 0 and
     all large k we have q > log k + log log k - log log log k - eps. So the
-    least number of letters t(k) is not at most log2 k + C.
+    least number of letters t(k) is not at most log2 k + C. Every word of
+    length 16 on four letters contains a tangram with at most 6 cuts, so
+    t(6) >= 5.
   authors: ["Sinity"]
   responsible_maintainers: ["Sinity"]
   license: "Apache-2.0"
@@ -21,7 +23,7 @@ sources:
     type: paper
     relationship: formalizes
     id: "https://github.com/Sinity/words-from-lists/tree/main/papers/tangrams"
-    note: "Only the weaker lower bound stated after Theorem 1 is formalized."
+    note: "Formalized are the weaker lower bound stated after Theorem 1 and t(6) >= 5 from Theorem 2."
   - title: "Words avoiding tangrams"
     authors: ["Michał Dębski", "Jarosław Grytczuk", "Bartłomiej Pawlik", "Jakub Przybyło", "Małgorzata Śleszyńska-Nowak"]
     type: paper
@@ -30,8 +32,8 @@ sources:
     note: "Problem 1 asks whether t(k) <= log2 k + C."
 status:
   scope: >-
-    The three theorems in comparator/tangrams.json. Not covered: Theorem 1 of
-    the paper, whose lower bound is larger by 1, all upper bounds, and Theorem 2.
+    The four theorems in comparator/tangrams.json. Not covered: Theorem 1 of
+    the paper, whose lower bound is larger by 1, and all upper bounds.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -42,7 +44,8 @@ automation:
       framework: "OpenAI Codex and Claude Code"
       tool_setup: >-
         Codex agents found the arguments and wrote the programs and the Lean
-        proof. Claude wrote the paper and the file with the statements.
+        proof. Claude wrote the paper, the Lean proof of t(6) >= 5 and
+        the file with the statements.
   spend_usd: "Subscription usage, cost not separately measured."
   notes: "Sinity directed the project."
 fidelity:
@@ -60,3 +63,4 @@ alignment:
     - {source: "paper, statement after Theorem 1, no constant C", lean: "CheckTangrams.problem_one", module: "Check.Tangrams", status: proved}
     - {source: "the same for one word of length 2^q", lean: "CheckTangrams.finite_gap", module: "Check.Tangrams", status: proved}
     - {source: "paper, statement after Theorem 1, bound with epsilon", lean: "CheckTangrams.finite_lead", module: "Check.Tangrams", status: proved}
+    - {source: "paper, Theorem 2, lower bound", lean: "CheckTangrams.four_letters", module: "Check.Tangrams", status: proved}

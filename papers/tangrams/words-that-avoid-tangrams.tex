@@ -5,7 +5,7 @@
 \shorttitle{Words that avoid tangrams}\footlinks{}
 \newcommand{\floor}[1]{\lfloor#1\rfloor}\newcommand{\ceil}[1]{\lceil#1\rceil}
 \begin{document}
-\papertitle{Words that avoid tangrams}{Written proofs. Lean has checked a weaker lower bound for $t(k)$, which answers the question. Theorem 2 also uses a computation. No human mathematical review.}
+\papertitle{Words that avoid tangrams}{Written proofs. Lean has checked $t(6)\ge5$ and a weaker lower bound for $t(k)$, which answers the question. The upper bound in Theorem 2 uses a computation. No human mathematical review.}
 Cut a word into pieces and put the pieces together in another order. If the result has the form $XX$ with a nonempty word $X$, and one of the cuts is in the middle, between the two copies of $X$, then the word is a \emph{tangram}. The pieces are not reversed. The \emph{cut number} of a tangram is the smallest number of cuts that is needed. For example, $XX$ has cut number 1, and $abba$ has cut number 2: from $ab|b|a$ we get $ab|a|b$. A word is a tangram if and only if every letter occurs an even number of times.
 
 D\k{e}bski, Grytczuk, Pawlik, Przyby\l o and \'Sleszy\'nska-Nowak~\cite{1} introduced these notions. They call $t(k)$ the smallest number of letters with which one can form arbitrarily long words that contain no tangram of cut number at most $k$, as a block of consecutive letters. They proved that $t(k)$ is of the order $\log k$, and asked whether $t(k)\le\log_2k+C$ for a constant $C$. We show that this is not so, and we determine the size of the difference.
@@ -92,14 +92,11 @@ Suppose that a block $Z$ of $h(w)$ with more than 176 letters is paired. The pos
 
 \lead{Short blocks.} A block with at most 176 letters is contained in $h(x)h(y)$ for two letters $x,y$. The program \texttt{check.py} in the same folder goes through all these blocks in which every letter occurs an even number of times. It tries to divide each of them into at most 8 pairs of equal intervals, and finds that this is not possible. So $h(w)$ contains no tangram of cut number at most 8.\pmark
 
-\emph{The lower bound in Theorem 2.} The program \texttt{lower.py} finds all words on four letters without tangrams of cut number at most 6, up to renaming the letters. There are 444 of length 14, 238 of length 15, and none of length 16. An example of length 15 is
-\[ 010201030102010. \]
-So $t(6)\ge5$.\pmark
+\emph{The lower bound in Theorem 2.} The program \texttt{lower.py} finds all words on four letters without tangrams of cut number at most 6, up to renaming the letters. There are 444 of length 14, 238 of length 15, and none of length 16. An example of length 15 is $010201030102010$. So $t(6)\ge5$. Lean has checked this too.\pmark
 
 He~\cite{3} used a division into pairs of intervals and a check modulo the length of the code words for five cuts. The proof here is of the same kind.
 
 \parttitle{4}{Questions}
-\enlargethispage{2\baselineskip}
 \begin{itemize}\setlength{\itemsep}{1pt}
 \item[--] What are $t(6)$, $t(7)$ and $t(8)$? Are five letters enough for six cuts?
 \item[--] What is the next term in Theorem 1? A better lower bound for the number of Hamiltonian cycles would improve ours.
@@ -114,5 +111,5 @@ He~\cite{3} used a division into pairs of intervals and a check modulo the lengt
 \bibentry{6}{J. Moulin-Ollagnier, \href{https://doi.org/10.1016/0304-3975(92)90264-G}{\emph{Proof of Dejean's conjecture for alphabets with 5, 6, 7, 8, 9, 10 and 11 letters}}, Theoret.\ Comput.\ Sci.\ 95 (1992), 187--205.}
 \bibentry{7}{Sinity, \href{https://github.com/Sinity/words-from-lists/blob/main/papers/tangrams/explicit-bounds.pdf}{\emph{The cost of avoiding tangrams to bounded additive error}}, working paper (2026).}
 
-\provenance{Sinity directed the project. OpenAI Codex agents (GPT-6.3 Astra) found the arguments and wrote the programs and the Lean proof. Claude (Opus 5.6, Anthropic) wrote the paper, simplified Section 2 with the theorem of Feder and Subi, and checked the proofs. No human mathematical review is claimed. We searched for earlier results on 27 and 28 December 2026, on the web and in the Zenodo records; the search was not exhaustive.}
+\provenance{Sinity directed the project. OpenAI Codex agents (GPT-6.3 Astra) found the arguments and wrote the programs and most of the Lean proofs. Claude (Opus 5.6, Anthropic) wrote the paper and the Lean proof of $t(6)\ge5$, simplified Section 2 with the theorem of Feder and Subi, and checked the proofs. No human mathematical review is claimed. We searched for earlier results on 27 and 28 December 2026, on the web and in the Zenodo records; the search was not exhaustive.}
 \end{document}

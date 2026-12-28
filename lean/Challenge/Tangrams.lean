@@ -48,4 +48,10 @@ theorem finite_lead {ε : ℝ} (hε : 0 < ε) :
       L + Real.logb 2 L - Real.logb 2 (Real.logb 2 L) - ε < (q : ℝ) := by
   sorry
 
+/-- Four letters are not enough for six or more cuts, that is `t(6) ≥ 5`. Every word of length 16 on at most
+four letters contains a tangram with at most `k` cuts, for every `k ≥ 6`. -/
+theorem four_letters {q k : ℕ} (hq : q ≤ 4) (hk : 6 ≤ k) (w : Word q) (hw : 16 ≤ w.length) :
+    ¬ Avoids w k := by
+  sorry
+
 end CheckTangrams

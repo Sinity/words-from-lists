@@ -4,7 +4,8 @@
   "theorem_names": [
     "CheckTangrams.problem_one",
     "CheckTangrams.finite_gap",
-    "CheckTangrams.finite_lead"
+    "CheckTangrams.finite_lead",
+    "CheckTangrams.four_letters"
   ],
   "definition_names": [],
   "permitted_axioms": [
