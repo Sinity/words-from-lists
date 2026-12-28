@@ -1,0 +1,214 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\w}[1]{\texttt{#1}}
+\newcommand{\rev}{\operatorname{rev}}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{0pt}
+\raggedbottom
+\title{\vspace{-15mm}Many internal extensions can lead to a finite\\ nonchalant sequence}
+\author{Sinity}
+\date{Research preprint \quad 28 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A ternary square-free word can admit an insertion at every internal gap
+and still lead to termination under the rightmost, least-letter rule.
+The length-four example refutes Conjecture~11 of Grytczuk, Kordulewski
+and Pawlik. For every $n\ge1739$ we also construct a length-$n$ word
+with at least $(n-1738)/40$ distinct internal extensions for which the
+procedure terminates. The question starting from the empty word stays open.
+\end{abstract}
+
+\section{A shortest seed}
+
+Use the alphabet $0<1<2$. A square is a factor $XX$ with $X$ nonempty.
+At a gap $i$, insert a letter after the first $i$ letters. On a square-free
+word the nonchalant step takes the greatest gap admitting a square-free
+result, then the least such letter. A word with no move is \emph{extremal}.
+The internal potential $V$ counts distinct square-free extensions
+at gaps $0<i<|w|$. This equals the number of viable internal gaps.
+Their two neighbours force the third letter. Equal results at different
+gaps would make the earlier inserted letter equal its right neighbour.
+
+Grytczuk, Kordulewski and Pawlik~\cite[\S\S2.2, 3.1]{GKP} consider
+arbitrary initial words and conjecture that $V>2$ at the start implies
+infinitude. Their alphabet $1<2<3$ is obtained by adding one to each digit.
+
+\begin{theorem}\label{short}
+Starting at $\w{2012}$, the internal potential is three, then four.
+After 21 steps the sequence stops at
+\[
+  T=\w{2012021012010201202101201}.
+\]
+\end{theorem}
+
+\begin{proof}
+The three internal extensions are \w{21012}, \w{20212} and \w{20102}.
+The next word \w{20120} admits four internal extensions. They are \w{210120}, \w{202120},
+\w{201020} and \w{201210}. At the prefixes of $T$ of lengths 4 through 24,
+the legal append sets in order are
+\begin{center}\small
+\begin{tabular}{r|ccccccc}
+Prefix length & \multicolumn{7}{c}{Legal appends, in order} \\ \hline
+4--10 & \w{01} & \w{2} & \w{1} & \w{02} & \w{12} & \w{2} & \w{01} \\
+11--17 & \w{12} & \w{0} & \w{2} & \w{01} & \w{1} & \w{2} & \w{01} \\
+18--24 & \w{2} & \w{1} & \w{02} & \w{12} & \w{2} & \w{01} & \w{12} \\
+\end{tabular}
+\end{center}
+Their first digits give the remaining letters of $T$. Testing all 78
+insertions in $T$ gives no move. These finite checks compare the two
+blocks of length $p$ at each start $a$ with $p>0$ and $a+2p$ at most
+the trial length. Section~\ref{check} gives the verification.
+\end{proof}
+This is a shortest possible counterexample, since at most two internal
+gaps occur below length four. The word $T$ is a relabelling of the
+example in~\cite[p.~2]{GKP}. From empty the fourth word is $\w{0102}$.
+
+\newpage
+\section{Independently shortened blocks}
+
+\begin{theorem}\label{family}
+For every $r\ge1$ and $0\le t\le r-1$, at least $\binom{r-1}t$
+different square-free words of length $98+41r-t$, each with $V\ge t$,
+reach the same extremal word in exactly $t$ nonchalant steps.
+All those steps are internal.
+\end{theorem}
+
+Use Thue's infinite square-free ternary word (see~\cite{GKP}).
+Replace its letters, in order, by the three rows below. Each entry
+is one symbol. A superscript $*$ marks a distinct, reversed type.
+\[
+\begin{array}{cccccc}
+012&021&201^*&102&120&210^*\\
+012&102^*&201&210&120^*&021\\
+012&102^*&201&021^*&120&210^*
+\end{array}
+\]
+A square missing the marker $012$ is impossible inside a row of
+distinct symbols. A square containing it must have period divisible
+by six. The fourth-column symbols in its two halves would encode
+consecutive equal nonempty strings of source letters. Thus the
+result is square-free. Keep the first $r$ symbols, called body symbols,
+and add fresh symbols $L$ on the left and $R_x$ on the right, where
+$x$ is the last body symbol. The new symbols occur only once each.
+
+We adapt the substitution criterion and strings of Mol and Rampersad
+\cite[Theorem~2.3 and \S3]{MR}, relabelling $a,b,c$ as $0,1,2$.
+\begin{align*}
+ P &= \w{0102120121020102120121012021201210201021201210212},\\
+ Q &= \w{01021012021020102120210201210120102120121},\\
+ S &= \w{0201021012021020121021201021012021020121012021020}.
+\end{align*}
+The digits of $x$ specify the images of $0,1,2$ under a permutation
+$\pi_x$. The full image of an unstarred $x$ is $\pi_x(Q)$, that of
+a starred $x$ is $\pi_x(\rev Q)$, where $\rev$ reverses a word.
+The left cap is $P$. The right cap is $\pi_x(S)$ in the unstarred
+case and $\pi_x(\rev P)$ in the starred case. The caps have length 49.
+
+Allow a second image at each body symbol. Delete letter 38 from
+an unstarred full image, or letter 29 from a starred full image,
+\emph{numbering from zero}. The length drops from 41 to 40.
+For a shortened starred block also allow the results of inserting
+the forced third letter at gap 15 or gap 24, as two further images.
+
+\begin{lemma}\label{sync}
+Every independent choice of these images produces a square-free word.
+\end{lemma}
+\begin{proof}
+Use the adjacent pairs within the rows, their closing edges back
+to $012$, the edge $L\to012$, and $x\to R_x$ for every body symbol.
+These 26 edges and their 36 two-edge walks cover all pairs and triples
+needed. The finite checks below verify the following premises.
+\begin{enumerate}
+\item All images of singletons and permitted pairs and triples are square-free.
+\item For any labelled images $A,B,C$ of $a,b,c$, if $A$ occurs in $B$
+then $A=B$ and $a=b$. No occurrence of $C$ in $AB$ leaves letters
+on both sides. If $C$ is a prefix of $A$ followed by a suffix of $B$,
+then $c\in\{a,b\}$.
+\end{enumerate}
+These are precisely the hypotheses of~\cite[Theorem~2.3]{MR}.
+\end{proof}
+
+\newpage
+\section{The rightmost repair}
+
+\begin{proof}[Proof of Theorem~\ref{family}]
+Mark any $t$ of the first $r-1$ body symbols. Shorten just the marked
+blocks. The finite tests of Section~\ref{check} give the following local
+exclusions.
+\begin{itemize}
+\item Internal gaps of full body blocks are blocked. Every boundary
+between consecutive images is blocked within that pair. The left cap
+blocks every gap except possibly its last. The final full block with
+its cap blocks all gaps except possibly its first.
+\item An isolated shortened unstarred block admits precisely internal
+gaps 35 and 38. Gap 35 fails in the presence of the next body block in
+any allowed form. An isolated shortened starred block admits precisely
+internal gaps 15, 24 and 29.
+\end{itemize}
+A local square persists in the whole trial. Conversely the greatest
+listed gap of each shortened block restores the full image and is
+globally legal by Lemma~\ref{sync}. So are the two additional starred
+choices. With $f$ unstarred and $b$ starred marks remaining we obtain
+$V=f+3b$ exactly, and both endpoints are blocked. Each step therefore
+restores the rightmost remaining mark. Induction gives the stated
+terminal word of full images, independent of the marks. At the first
+block where two masks differ, the deleted letter differs from the
+following one by square-freeness. The seeds are distinct.
+\end{proof}
+
+For $n\ge1739$ write $n=99+40r+s$, $0\le s\le39$, and use
+$t=r-1-s$. Then $r\ge41$, $1\le t\le r-1$ and
+$40t=n-139-41s\ge n-1738$. Thus even a linear number of internal
+choices need not prevent termination. Taking $t$ near $(r-1)/2$
+instead gives exponentially many seeds with one common endpoint.
+
+\textbf{Arbitrary insertion orders.}
+Mark only unstarred positions. Now the only possible moves are the
+remaining restorations, regardless of the choice rule. The reachable
+words correspond bijectively to subsets of the original marks, with
+each edge removing one mark. All $t!$ maximal paths have the same end.
+Each row has at least as many unstarred as starred entries in every
+prefix, giving at least $\lfloor r/2\rfloor$ eligible positions. For
+$n\ge3379$ write $n=98+81a+s$, $0\le s\le80$. Take $(r,t)=(2a,a-s)$
+if $s\le40$, and $(2a+1,a+41-s)$ otherwise. In either case
+$n=98+41r-t$ and $a\ge t\ge(n-3378)/81>0$.
+
+\section{Verification and scope}\label{check}
+Run \w{python3 -I check.py} with assertions enabled. It tests the short
+orbit by direct block comparison. For the family it checks 44 images over
+23 symbols, 130 pairs and 462 triples after expansion, and all $44^3$
+unrestricted labelled triples for synchronization. At shift $p$ a run of
+$p$ matching letters detects a square. The gap tests try all three letters.
+
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+Claim & Verification in \w{Endpoint.lean} or in writing\\ \hline
+Seed potentials and first move & \w{Seed.start\_ok}\\
+Endpoint and failure & \w{Seed.reached}, \w{Seed.terminal\_blocked}\\
+Conjecture 11 and empty-start distinction & \w{Seed.refutation}, \w{Seed.different\_start}\\
+Family and synchronization & Written proof with finite Python checks
+\end{tabular}
+\end{center}
+The step follows the \href{https://lefttosolve.com/p/nonchalant-words-three-letters}{Left to Solve formalization}
+by \w{@winsid96}. A literature search on 28 December 2026 was
+nonexhaustive. No priority claim is made. AI systems developed the
+arguments, formal proofs and text under Sinity's direction. There has
+been no independent human review. The text is available under CC BY 4.0 and the code under Apache 2.0.
+
+\begin{thebibliography}{2}\small
+\bibitem{GKP} J. Grytczuk, H. Kordulewski and B. Pawlik,
+\href{https://cs.uwaterloo.ca/journals/JIS/VOL24/Grytczuk/grytczuk7.pdf}{Squarefree Extensions of Words},
+\emph{J. Integer Seq.} \textbf{24} (2021), 21.8.7.
+\bibitem{MR} L. Mol and N. Rampersad,
+\href{https://arxiv.org/abs/2001.11763}{Lengths of extremal square-free ternary words},
+arXiv:2001.11763 (2020).
+\end{thebibliography}
+\end{document}
