@@ -23,7 +23,7 @@ sources:
     type: paper
     relationship: formalizes
     id: "https://github.com/Sinity/words-from-lists/tree/main/papers/tangrams"
-    note: "Formalized are the weaker lower bound stated after Theorem 1 and t(6) >= 5 from Theorem 2."
+    note: "Second edition. Formalized are the Corollary and the lower bound in Theorem 3. In the first edition these were the weaker lower bound stated after Theorem 1 and t(6) >= 5 from Theorem 2."
   - title: "Words avoiding tangrams"
     authors: ["Michał Dębski", "Jarosław Grytczuk", "Bartłomiej Pawlik", "Jakub Przybyło", "Małgorzata Śleszyńska-Nowak"]
     type: paper

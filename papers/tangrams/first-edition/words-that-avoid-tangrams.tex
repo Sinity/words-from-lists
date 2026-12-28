@@ -1,0 +1,115 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{sinity-paper}
+\hypersetup{pdftitle={Words that avoid tangrams}}
+\field{COMBINATORICS ON WORDS}\version{Research preprint}\paperdate{28 December 2026}
+\shorttitle{Words that avoid tangrams}\footlinks{}
+\newcommand{\floor}[1]{\lfloor#1\rfloor}\newcommand{\ceil}[1]{\lceil#1\rceil}
+\begin{document}
+\papertitle{Words that avoid tangrams}{Written proofs. Lean has checked $t(6)\ge5$ and a weaker lower bound for $t(k)$, which answers the question. The upper bound in Theorem 2 uses a computation. No human mathematical review.}
+Cut a word into pieces and put the pieces together in another order. If the result has the form $XX$ with a nonempty word $X$, and one of the cuts is in the middle, between the two copies of $X$, then the word is a \emph{tangram}. The pieces are not reversed. The \emph{cut number} of a tangram is the smallest number of cuts that is needed. For example, $XX$ has cut number 1, and $abba$ has cut number 2: from $ab|b|a$ we get $ab|a|b$. A word is a tangram if and only if every letter occurs an even number of times.
+
+D\k{e}bski, Grytczuk, Pawlik, Przyby\l o and \'Sleszy\'nska-Nowak~\cite{1} introduced these notions. They call $t(k)$ the smallest number of letters with which one can form arbitrarily long words that contain no tangram of cut number at most $k$, as a block of consecutive letters. They proved that $t(k)$ is of the order $\log k$, and asked whether $t(k)\le\log_2k+C$ for a constant $C$. We show that this is not so, and we determine the size of the difference.
+
+All logarithms have base 2. Let $K(q)$ be the largest $k$ such that there are arbitrarily long words on $q$ letters without tangrams of cut number at most $k$. So $t(k)\le q$ if and only if $K(q)\ge k$.
+
+\wthm{1} As $q\to\infty$,
+\[ \frac{q\,K(q)}{2^q}=\Bigl(\frac12+o(1)\Bigr)\log q. \]
+Consequently
+\[ t(k)=\bigl\lceil\log k+\log\log k-\log\log\log k+1+o(1)\bigr\rceil\qquad(k\to\infty). \]
+
+Let $R=\log k+\log\log k-\log\log\log k$. Lean has checked a weaker bound with a simpler proof: $t(k)>R-\varepsilon$ for every $\varepsilon>0$ and all large $k$. So no constant $C$ exists. An explicit bound is in~\cite{7}: $R-4\le t(k)\le R+9$ if $\log k\ge2^{56}$.
+
+For small $k$ the known values are $t(1)=t(2)=3$~\cite{1} and $t(3)=t(4)=4$~\cite{2}, and $t(5)=5$ was reported in~\cite{3,4}. For $k=6,7,8$ the bound in~\cite{1} is $t(k)\le k+1$.
+
+\stmt[clay]{COMPUTER-ASSISTED THEOREM 2} $5\le t(6)\le t(7)\le t(8)\le6$.\upr
+
+\parttitle{1}{Long words contain tangrams with few cuts}
+We prove $K(q)\le\frac{2^q}q\bigl(\frac12\log q+O(\log^2q/q)\bigr)$. Let $N=2^q$ and take any word of length $N$ on $q$ letters. For each of its $N+1$ prefixes consider which letters occur an odd number of times. Two prefixes agree in this. So the word contains a tangram $W$ of some length $n$ with $1\le n\le N$; this is from~\cite{1}. We cut $W$.
+
+\lead{Blocks and pairs of blocks.} Let $b=\floor{q/\log q}-10$, with $q$ so large that $b\ge1$. Read $W$ as $M=\floor{n/b}$ blocks of $b$ letters and a rest of fewer than $b$ letters. There are $V=q^b\le N/q^{10}$ possible blocks. Divide the sequence of the $M$ blocks into $J=\ceil{M/q^3}$ consecutive runs of at most $q^3$ blocks. In each run we join neighbouring blocks to pairs in one of two ways: first with second, third with fourth and so on, or second with third, fourth with fifth and so on. At most two blocks in each run remain single.
+
+We regard a pair $uv$ as an arrow from $u$ to $v$, in a graph with the $V$ possible blocks as vertices. The \emph{excess} of a vertex is the number of arrows that begin there minus the number that end there. For one run let $\xi$ and $\xi'$ be the vectors of the excesses for the two ways of joining. The sum $\xi+\xi'$ is a telescoping sum: it is the unit vector of the first block minus that of the last. The vector $(\xi-\xi')/2$ has length at most $q^3$, since each of the two ways gives at most $q^3/2$ arrows. The choice of the way in the run is the choice of the sign in
+\[ \tfrac12(\xi+\xi')\pm\tfrac12(\xi-\xi'). \]
+Choose the signs for one run after the other, each time so that the scalar product of the new vector with the sum of the previous ones is not positive. Then the sum of all vectors $\pm\frac12(\xi-\xi')$ has length at most $q^3\sqrt J$. By the inequality of Cauchy and Schwarz, the sum $E$ of the absolute values of all excesses is at most
+\[ E\le J+q^3\sqrt{VJ}. \]
+
+\lead{Trails.} We divide the arrows into at most $V+E/2$ trails. In a trail each arrow begins where the one before it ends. This is possible: in each connected component of the graph add arrows from vertices with negative excess to vertices with positive excess until all excesses are 0. Then there is a closed trail through all arrows of the component. Delete the added arrows again. If there were $e>0$ of them, $e$ trails remain, and otherwise one. In all, $E/2$ arrows were added, and there are at most $V$ components.
+
+Let a trail lead through the blocks $v_0,v_1,\dots,v_l$. Its arrows are pieces $v_0v_1$, $v_1v_2$, \dots, $v_{l-1}v_l$ of $W$, at disjoint places. From the first piece split off the block $v_0$, and from the last piece the block $v_l$. Put the first, third, fifth, \dots\ of the pieces on one side and the others on the other side. Then both sides read
+\[ v_1v_2\cdots v_{l-1}. \]
+For example, the pieces $AB,BC,CD,DE$ give $B|CD$ and $BC|D$. (For $l=1$ nothing is left on either side.) So the pieces of all trails, except for the blocks that were split off, form two equal words if we take the trails in the same order on both sides.
+
+\lead{The rest.} What is left of $W$ are the blocks that were split off, at most $2V+E$ of them, the single blocks, at most $2J$ of them, and the rest of fewer than $b$ letters. Cut all of these into letters. In $W$ every letter occurs an even number of times, and so it does in what is left. So we can distribute these letters evenly to both sides, in the same order. The two sides are now equal, and they are not empty. The number of pieces is at most
+\[ \frac M2+b\,(2V+E+2J+1). \]
+Here $M/2\le N/(2b)$, $V\le N/q^{10}$ and $J\le N/q^3+1$. So $\sqrt{VJ}=O(N/q^{6.5})$ and $E=O(N/q^3)$, and the second term is $O(bN/q^3)=O(N/q^2)$. The first term is $\frac{N\log q}{2q}\bigl(1+O(\frac{\log q}q)\bigr)$. The cut number of $W$ is smaller than the number of pieces. Hence $K(q)\le\frac Nq\bigl(\frac12\log q+O(\frac{\log^2q}q)\bigr)$.\pmark
+
+If we only pair equal blocks with each other, as is natural, we lose a factor of 2: then the pieces have length $b$ instead of $2b$. This is the proof that Lean has checked.
+
+\parttitle{2}{Long words without tangrams with few cuts}
+Now we show $K(q)\ge(\frac12-o(1))\frac{2^q}q\log q$. We use the number of Hamiltonian cycles of the cube. Let $Q_d$ be the graph of the $d$-dimensional cube. Feder and Subi~\cite{5} proved that for large $d$ it has at least
+\begin{equation} \Bigl(\frac{c\,d}{\log\log d}\Bigr)^{2^d} \tag{1} \end{equation}
+Hamiltonian cycles, with a constant $c>0$.
+
+\lead{The words.} Let $a=\ceil{\log\log q}$, $T=2^a\ge\log q$, $d=q-a$, $B=2^d$ and $N=2^q=TB$. Name the $d$ directions of the cube $Q_d$ by $d$ of our letters. Go through a Hamiltonian cycle from a fixed vertex, in one of the two directions, and leave out the last step. The directions of the steps form a word of length $B-1$, and different cycles give different words. Let $A$ be the number of words that we get. By (1), and since $\log d=\log q-o(1)$,
+\begin{equation} \log A\ge B\,(\log q-\log\log\log q-c') \tag{2} \end{equation}
+with a constant $c'$. No such word contains a tangram, because the path does not return to a vertex.
+
+The other $a$ letters are \emph{markers}. They name the directions of $Q_a$. We consider sequences of \emph{chunks}. A chunk consists of one of the $A$ words and one marker, so it has $B$ letters. The markers of consecutive chunks follow a Hamiltonian cycle of $Q_a$ again and again. (For $a=1$ go to and fro on the only edge.) A tangram in such a word contains a marker, by the last remark. The markers in it form a word in which each marker occurs an even number of times. So the path in $Q_a$ returns to its starting point, and the number of markers is a positive multiple of $T$. So the tangram meets at least $T$ chunks.
+
+\lead{Counting.} Let $k=\floor{\bigl(\frac12\log q-\log\log\log q-c''\bigr)N/q}$ with a constant $c''$ that we choose later. We count the words of length $m\ge2$ on $q$ letters that are tangrams with cut number at most $k$. For $c$ cuts there are $\binom{m-1}c$ choices of the places and $(c+1)!$ orders, together at most $(c+1)m^c$. If these and one of the halves $X$ are given, the word is determined: write down $XX$, cut it into pieces of the known lengths, and put them back. Since $1\le c\le\min(k,m-1)$, there are at most
+\begin{equation} m^{k+2}q^{m/2} \tag{3} \end{equation}
+such words. Now consider $r\ge T$ consecutive chunks, with a given first marker. Let $F_r$ be the largest number, over all first markers, of ways to fill these chunks such that they contain a tangram of cut number at most $k$ that meets the first and the last of them. There are at most $B^2$ choices for its two ends, and at most $2B$ letters are outside the tangram. By (3)
+\[ F_r\le B^2(rB)^{k+2}q^{(rB-m)+m/2}\le(rB)^{k+4}q^{rB/2+B}, \]
+where $m$ is the length of the tangram. Since $rB\ge N$ and $\frac{\log u}u$ decreases, we get
+\[ \frac{\log F_r}{rB}\le\frac{(k+4)q}N+\Bigl(\frac12+\frac1T\Bigr)\log q\le\log q-\log\log\log q-c''+1+\frac{4q}N. \]
+Choose $c''=c'+3$. Then by (2) for large $q$
+\begin{equation} F_r\le A^r\,2^{-rB/2}. \tag{4} \end{equation}
+
+\lead{Growth.} Let $C_j$ be the number of sequences of $j$ chunks, with a fixed first marker, that contain no tangram of cut number at most $k$, and $C_0=1$. We show $C_j\ge\frac A2C_{j-1}$ for $j\ge1$. Take the $AC_{j-1}$ extensions of the good sequences of $j-1$ chunks. If an extension is not good, it contains a tangram of cut number at most $k$ that ends in the last chunk. Let it meet the last $r$ chunks. If we delete these, a good sequence of $j-r$ chunks remains. So
+\[ C_j\ge AC_{j-1}-\sum_{r=T}^jF_rC_{j-r}. \]
+By induction $C_{j-r}\le(2/A)^{r-1}C_{j-1}$. With (4) the sum is at most
+\[ \tfrac A2C_{j-1}\sum_{r\ge T}\bigl(2\cdot2^{-B/2}\bigr)^r\le\tfrac A2C_{j-1}. \]
+So there are arbitrarily long words on $q$ letters without tangrams of cut number at most $k$, and $K(q)\ge k$. This proves the first part of Theorem~1.\pmark
+
+\lead{The formula for $t(k)$.} Let $q=t(k)$. This is the smallest $q$ with $K(q)\ge k$. By the first part
+\[ \log K(q)=q-\log q+\log\log q-1+o(1). \]
+Let $S=\log k+\log\log k-\log\log\log k+1$. If $q=S+x$ with bounded $x$, then $\log q=\log\log k+o(1)$ and $\log\log q=\log\log\log k+o(1)$, so $\log K(q)=\log k+x+o(1)$. Hence $K(q)\ge k$ if $x\ge\eta$, and $K(q)<k$ if $x\le-\eta$, for every fixed $\eta>0$ and all large $k$. Since $K(q)$ does not decrease with $q$, the formula follows.\pmark
+
+So $t(k)-\log k$ tends to infinity, but very slowly. The term $o(1)$ matters only if $S$ is very close to an integer.
+
+\parttitle{3}{Six letters suffice for eight cuts}
+\emph{The upper bound in Theorem 2.} We start with arbitrarily long words on nine letters in which two equal blocks of length $r$ always have starting points at a distance of at least $8r$. They exist: this is Dejean's conjecture for nine letters, proved by Moulin-Ollagnier~\cite{6}. The file \texttt{computations/tangrams/eight.txt} in the repository of this paper contains words $h(0),\dots,h(8)$ of length 200 on six letters. In a word $w$ on nine letters we replace each letter $x$ by $h(x)$. We show that the result $h(w)$ contains no tangram of cut number at most 8.
+
+\lead{Pairs of intervals.} Suppose that $p\le9$ pieces of a tangram form $XX$. The $p-2$ ends of pieces inside the two copies of $X$ together divide $X$ into at most $p-1\le8$ parts. So the tangram is divided into $m\le8$ pairs of equal intervals, and all these intervals are disjoint. We call a word \emph{paired} if it has such a division.
+
+\emph{No block of $w$ is paired.} Let its length be $2l>0$, let the pairs have the lengths $r_1,\dots,r_m$ and the distances $s_1,\dots,s_m$. We have $\sum r_i=l$ and $s_i\ge8r_i$. The sum $\sum r_is_i$ is the sum, over the $l$ pairs of positions that belong together, of the later position minus the earlier one. It is at most $l^2$, which is its value if the first $l$ positions are paired with the last $l$. So
+\[ l^2\ge\sum_ir_is_i\ge8\sum_ir_i^2\ge\frac{8l^2}m\ge l^2. \]
+Hence equality holds everywhere. Then $m=8$, all $r_i$ are equal, and $s_i=8r_i=l$ for all $i$. So the block consists of two equal halves. But then two equal blocks of length $l$ have the distance $l<8l$, a contradiction.
+
+\lead{Long blocks of $h(w)$.} The words $h(x)$ have the following property, which is checked by computer. Let $x,y$ be any two letters, the same or not, and let $0\le i<200$. If $i$ is not one of the 16 numbers $0,1,\dots,13,198,199$, then the block of length 11 in $h(x)h(y)$ that starts at the place $i$ of $h(x)$ determines $x$ and $i$. That is, no other choice of $x$, $y$ and $i$, with any $i$ from 0 to 199, gives the same block unless $x$ and $i$ are the same.
+
+Suppose that a block $Z$ of $h(w)$ with more than 176 letters is paired. The positions in $Z$ have at least 177 different remainders modulo 200. Leave out the 16 remainders above, and the remainders of the last ten positions in each of the at most 16 intervals (of all positions, if there are fewer). At most $16+160=176$ are left out, so one remainder $\rho$ is left. Consider the positions in $Z$ with remainder $\rho$. Each of them lies in an interval of the division, together with the next ten positions. The interval with which it is paired has the same block of length 11 at the corresponding place. So the corresponding position also has the remainder $\rho$ and belongs to an image of the same letter of $w$. So the positions with remainder $\rho$ are paired with each other. Reading only these positions, we get from $Z$ a nonempty block of $w$, and from each interval a block of letters of $w$, which may be empty. So this block of $w$ is paired, a contradiction.
+
+\lead{Short blocks.} A block with at most 176 letters is contained in $h(x)h(y)$ for two letters $x,y$. The program \texttt{check.py} in the same folder goes through all these blocks in which every letter occurs an even number of times. It tries to divide each of them into at most 8 pairs of equal intervals, and finds that this is not possible. So $h(w)$ contains no tangram of cut number at most 8.\pmark
+
+\emph{The lower bound in Theorem 2.} The program \texttt{lower.py} finds all words on four letters without tangrams of cut number at most 6, up to renaming the letters. There are 444 of length 14, 238 of length 15, and none of length 16. An example of length 15 is $010201030102010$. So $t(6)\ge5$. Lean has checked this too.\pmark
+
+He~\cite{3} used a division into pairs of intervals and a check modulo the length of the code words for five cuts. The proof here is of the same kind.
+
+\parttitle{4}{Questions}
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item[--] What are $t(6)$, $t(7)$ and $t(8)$? Are five letters enough for six cuts?
+\item[--] What is the next term in Theorem 1? A better lower bound for the number of Hamiltonian cycles would improve ours.
+\end{itemize}
+
+\references
+\bibentry{1}{M. D\k{e}bski, J. Grytczuk, B. Pawlik, J. Przyby\l o, M. \'Sleszy\'nska-Nowak, \href{https://doi.org/10.1007/s00026-024-00736-9}{\emph{Words avoiding tangrams}}, Ann.\ Comb.\ 29 (2025), 905--920; \href{https://arxiv.org/abs/2407.03819}{arXiv:2407.03819}. The question is Problem~1.}
+\bibentry{2}{P. Ochem, T. Pierron, \href{https://arxiv.org/abs/2502.20774}{\emph{4-tangrams are 4-avoidable}}, arXiv:2502.20774 (2025).}
+\bibentry{3}{Z. He, \href{https://doi.org/10.5281/zenodo.24700560}{\emph{Five letters are necessary and sufficient to avoid five-cut tangrams}}, preprint, Zenodo (2026).}
+\bibentry{4}{N. Abdul-Hadi, \href{https://doi.org/10.5281/zenodo.25297251}{\emph{Five letters suffice and are necessary for five-cut tangram avoidance}}, preprint, Zenodo (2026).}
+\bibentry{5}{T. Feder, C. Subi, \href{https://eccc.weizmann.ac.il/report/2007/063}{\emph{Nearly tight bounds on the number of Hamiltonian circuits of the hypercube and generalizations}}, ECCC TR07-063 (2007); \href{https://doi.org/10.1016/j.ipl.2008.10.015}{Inform.\ Process.\ Lett.\ 109 (2009), 267--272}.}
+\bibentry{6}{J. Moulin-Ollagnier, \href{https://doi.org/10.1016/0304-3975(92)90264-G}{\emph{Proof of Dejean's conjecture for alphabets with 5, 6, 7, 8, 9, 10 and 11 letters}}, Theoret.\ Comput.\ Sci.\ 95 (1992), 187--205.}
+\bibentry{7}{Sinity, \href{https://github.com/Sinity/words-from-lists/blob/main/papers/tangrams/explicit-bounds.pdf}{\emph{The cost of avoiding tangrams to bounded additive error}}, working paper (2026).}
+
+\provenance{Sinity directed the project. OpenAI Codex agents (GPT-6.3 Astra) found the arguments and wrote the programs and most of the Lean proofs. Claude (Opus 5.6, Anthropic) wrote the paper and the Lean proof of $t(6)\ge5$, simplified Section 2 with the theorem of Feder and Subi, and checked the proofs. No human mathematical review is claimed. We searched for earlier results on 27 and 28 December 2026, on the web and in the Zenodo records; the search was not exhaustive.}
+\end{document}

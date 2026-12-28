@@ -1,5 +1,7 @@
 # Square-free words from adaptive lists
 
+> This paper is now part of [*Constant lists leave the fewest power-free words*](../lists/), which treats squares and higher powers together. This page, the PDF and the registered copies stay as they were.
+
 [Paper (PDF)](square-free-lists.pdf) · [LaTeX source](square-free-lists.tex) · [Lean theorems](../../lean-three-letters/SquareFree.lean) · [Statements only](../../lean-three-letters/Challenge.lean) · [Details](details.md)
 
 A square is a nonempty block repeated immediately, as in the last four letters of `012020`. A word without squares is *square-free*. Suppose that at each step someone offers three different letters, possibly depending on everything written so far, and the next letter must be one of them.

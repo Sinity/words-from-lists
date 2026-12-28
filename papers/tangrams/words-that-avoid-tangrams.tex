@@ -1,115 +1,432 @@
 \documentclass[11pt,a4paper]{article}
-\usepackage{sinity-paper}
-\hypersetup{pdftitle={Words that avoid tangrams}}
-\field{COMBINATORICS ON WORDS}\version{Research preprint}\paperdate{28 December 2026}
-\shorttitle{Words that avoid tangrams}\footlinks{}
-\newcommand{\floor}[1]{\lfloor#1\rfloor}\newcommand{\ceil}[1]{\lceil#1\rceil}
+\makeatletter
+% sinity-paper.sty: shared style of the Sinity mathematics papers. 2026-12-22.
+% Plain pdfLaTeX, two runs. Fonts: newpx (Pagella), Source Sans Pro, both in TeX Live.
+% Usage: \documentclass[11pt,a4paper]{article} \usepackage{sinity-paper}
+% --- reproducible PDF
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+% --- page and fonts
+\usepackage[T1]{fontenc}
+\usepackage[top=25.5mm,bottom=25mm,left=30mm,right=27mm,headheight=24pt,headsep=20pt,footskip=32pt]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{newpxtext,newpxmath}
+\newcommand*{\SourceSansPro@scale}{0.94}% select T1 directly, no LY1 encoding needed
+\renewcommand*{\sfdefault}{SourceSansPro-TLF}
+\usepackage{microtype}
+\usepackage{tikz,fancyhdr,needspace,booktabs,array}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{colorlinks=true,urlcolor=jade,linkcolor=jade,citecolor=jade,
+  hypertexnames=false,pdfauthor={Sinity},pdfdisplaydoctitle=true}
+\urlstyle{same}
+\DeclareUnicodeCharacter{2115}{\ensuremath{\mathbb{N}}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2200}{\ensuremath{\forall}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{27E8}{\ensuremath{\langle}}
+\DeclareUnicodeCharacter{27E9}{\ensuremath{\rangle}}
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+% --- colours. jade: links, labels, marked objects. clay: second kind, or "not in Lean".
+\definecolor{ink}{HTML}{152B38}
+\definecolor{bodyink}{HTML}{17232B}
+\definecolor{jade}{HTML}{006F68}
+\definecolor{clay}{HTML}{994925}
+\definecolor{plum}{HTML}{6A4C93}
+\definecolor{muted}{HTML}{4B626B}
+\definecolor{thinrule}{HTML}{B9CDCC}
+\definecolor{sea}{HTML}{D9EFEB}
+\definecolor{paper}{HTML}{F0F5F5}
+\definecolor{warm}{HTML}{F9E5D8}
+\definecolor{amber}{HTML}{FFF4DC}
+\colorlet{lacquer}{clay}\colorlet{wash}{paper}
+% --- paragraphs and displays
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.2pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{3em}
+\setlength{\jot}{4pt}
+\renewcommand{\baselinestretch}{1.04}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{7pt plus 1.5pt minus 1.5pt}%
+  \setlength{\belowdisplayskip}{7pt plus 1.5pt minus 1.5pt}%
+  \setlength{\abovedisplayshortskip}{4pt plus 1pt minus 1pt}%
+  \setlength{\belowdisplayshortskip}{7pt plus 1.5pt minus 1.5pt}%
+  \color{bodyink}}
+\clubpenalty=10000 \@clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000 \brokenpenalty=7500
+\raggedbottom
+% --- small building blocks
+\newcommand{\smallcapline}[1]{{\sffamily\bfseries\fontsize{8.4}{10}\selectfont\textls[120]{#1}}}
+\newcommand{\orient}[1]{\textcolor{jade}{\smallcapline{#1}}}
+\newcommand{\hairline}{\par\nointerlineskip{\color{thinrule}\hrule height .45pt}\nointerlineskip}
+\newcommand{\masthead}[1]{{\color{muted}\sffamily\fontsize{9.2}{11}\selectfont #1}}
+\newcommand{\slashsep}{\hspace{1.2em}\textcolor{thinrule}{/}\hspace{1.2em}}
+\newcommand{\bd}[1]{\textbf{\color{ink}#1}}
+\newcommand{\lead}[1]{\par\noindent\bd{#1}\enspace}
+\newcommand{\word}[1]{\textnormal{\texttt{#1}}}
+\newcommand{\lean}[1]{\leavevmode{\ttfamily\small\detokenize{#1}}}% Lean names, _ allowed
+% material at the end of the last line, or on a line of its own if it does not fit
+\newcommand{\flushend}[1]{\unskip\nobreak\hfil\penalty50\hskip1em\hbox{}\nobreak\hfil\hbox{#1}%
+  {\parfillskip=0pt\finalhyphendemerits=0\par}}
+\newcommand{\pmark}{\flushend{\textcolor{jade}{$\blacksquare$}}}
+\let\sq\pmark
+% --- opening block. \papertitle[size]{title, \\ allowed}{credit line}
+\newcommand{\@field}{}\newcommand{\field}[1]{\renewcommand{\@field}{#1}}
+\newcommand{\@short}{}\newcommand{\shorttitle}[1]{\renewcommand{\@short}{#1}}
+\newcommand{\@version}{}\newcommand{\version}[1]{\renewcommand{\@version}{#1}}
+\newcommand{\@pdate}{}\newcommand{\paperdate}[1]{\renewcommand{\@pdate}{#1}}
+\newcommand{\@flinks}{}\newcommand{\footlinks}[1]{\renewcommand{\@flinks}{#1}}
+\newcommand{\papertitle}[3][30]{\thispagestyle{opening}\pdfbookmark[0]{\@short}{title}%
+  {\fontsize{#1}{\fpeval{1.14*#1}}\selectfont\bfseries\color{ink}#2\par}\vspace{8pt}%
+  {\sffamily\color{ink}\large\bfseries Sinity\par}%
+  {\sffamily\small\color{muted}#3\par}\vspace{9pt}}
+\AtEndDocument{\label{lastpage}}
+% --- running heads
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{jade}\smallcapline{SINITY}}
+\fancyhead[R]{\masthead{\@short}}
+\fancyfoot[L]{\masthead{\ifx\@flinks\@empty\else\@flinks\slashsep\fi\@pdate}}
+\fancyfoot[R]{\masthead{\textbf{\textcolor{ink}{\thepage}}\hspace{.6em}/\hspace{.6em}\pageref*{lastpage}}}
+\renewcommand{\headrulewidth}{.4pt}\renewcommand{\footrulewidth}{0pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{thinrule}\leaders\hrule height .4pt\hfill}}
+\fancypagestyle{opening}{%
+  \fancyhead[L]{\color{jade}\smallcapline{\@field}}%
+  \fancyhead[R]{\masthead{\ifx\@version\@empty\else\@version\slashsep\fi\@pdate}}%
+  \fancyfoot[L]{\masthead{\@flinks}}}
+% --- headings. \parttitle{number}{title} sets the label sec:number
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{-10pt plus -3pt minus -2pt}{2.6pt}%
+  {\color{jade}\sffamily\bfseries\fontsize{12.6}{15.5}\selectfont}}
+\newcommand{\parttitle}[2]{\Needspace{7\baselineskip}\par\addvspace{16pt}%
+  \phantomsection\def\@currentlabel{#1}\label{sec:#1}\pdfbookmark[1]{#1\space\space#2}{sec:#1}%
+  {\color{ink}\fontsize{18}{22}\selectfont\bfseries
+  \noindent\llap{\textcolor{jade}{\fontsize{15}{18}\selectfont #1}\hspace{11pt}}#2\par}%
+  \nobreak\vspace{1.5pt}\@afterheading}
+\let\stitle\parttitle
+% --- statements. Headline results in a box; the others run in, with Lean names at the end
+\newcommand{\thmbox}[2]{\par\vspace{10pt}\hairline\vspace{7pt}\orient{#1}\par\nobreak{#2\par}\vspace{7pt}\hairline\vspace{7pt}}
+\newcommand{\@leansmall}[1]{{\ttfamily\detokenize{#1}}}
+\newcommand{\@endtag}{}
+\newcommand{\stmt}[2][jade]{\par\if@nobreak\vspace{2pt}\nobreak\else\Needspace{3\baselineskip}\addvspace{7pt}\fi\gdef\@endtag{}%
+  \noindent\textcolor{#1}{\smallcapline{#2}}\quad\ignorespaces}
+\newcommand{\thm}[2]{\stmt{THEOREM #1}\gdef\@endtag{\@leansmall{#2}}}
+\newcommand{\lem}[2]{\stmt{LEMMA #1}\gdef\@endtag{\@leansmall{#2}}}
+\newcommand{\cathm}[1]{\stmt[clay]{COMPUTER-ASSISTED THEOREM #1}}
+\newcommand{\wthm}[1]{\stmt[clay]{THEOREM #1}\gdef\@endtag{\textcolor{clay}{\sffamily written proof, not formalized}}}
+\newsavebox{\@tagbox}
+\newcommand{\upr}{\ifx\@endtag\@empty\par\else
+  \sbox{\@tagbox}{\footnotesize\color{muted}[\@endtag]}%
+  \ifdim\wd\@tagbox>\linewidth\par{\raggedleft\footnotesize\color{muted}[\@endtag]\par}%
+  \else\flushend{\usebox{\@tagbox}}\fi\fi\gdef\@endtag{}\addvspace{3pt}}
+\newcommand{\leanend}[1]{\flushend{\footnotesize\color{muted}[\@leansmall{#1}]}}% inside \thmbox
+\newcommand{\pf}{\par\noindent\textit{Proof.}\ \ignorespaces}
+\newcommand{\pfs}{\par\noindent\textit{Proof sketch.}\ \ignorespaces}
+\renewcommand{\tagform@}[1]{\maketag@@@{\color{jade}\sffamily\small(\ignorespaces#1\unskip\@@italiccorr)}}
+% --- captions, notes, lists
+\newcommand{\figcaption}[2]{\par\vspace{2pt}{\small\bd{Figure #1.}\enspace #2\par}\vspace{5pt}}
+% \fig{number}{picture}{caption}: picture and caption never part. Prefer it to \figcaption.
+\newcommand{\fig}[3]{\par\addvspace{9pt}\noindent\begin{minipage}{\linewidth}{\centering #2\par}\vspace{7pt}%
+  {\small\bd{Figure #1.}\enspace #3\par}\end{minipage}\par\addvspace{9pt}}
+\newcommand{\tabcap}[2]{\par\nobreak\vspace{2pt}{\small\bd{Table #1.}\enspace #2\par}\vspace{5pt}}
+% what Lean checked: rows  \lean{names} & Theorem 1.1 \\   The option replaces the first heading.
+\newenvironment{leantable}[1][Lean name]{\par\addvspace{6pt}\noindent\begin{minipage}{\linewidth}\centering\small
+  \renewcommand{\arraystretch}{1.12}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.77\linewidth}@{\hspace{4mm}}l@{}}\toprule
+  {\sffamily\bfseries #1}&{\sffamily\bfseries In this paper}\\\midrule}{\bottomrule\end{tabular}\end{minipage}\par\addvspace{8pt}}
+% what was checked: rows  statement & where or how \\   Both columns wrap.
+\newenvironment{scopetable}[2]{\par\addvspace{6pt}\noindent\begin{minipage}{\linewidth}\centering\small
+  \renewcommand{\arraystretch}{1.14}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.49\linewidth}@{\hspace{4mm}}>{\raggedright\arraybackslash}p{.46\linewidth}@{}}\toprule
+  {\sffamily\bfseries #1}&{\sffamily\bfseries #2}\\\midrule}{\bottomrule\end{tabular}\end{minipage}\par\addvspace{8pt}}
+\newcommand{\notebox}[2]{\par\addvspace{4pt}\begingroup\setlength{\fboxsep}{6pt}\noindent
+  \colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep}{\small #2}}\endgroup\par\addvspace{4pt}}
+\newcommand{\entry}[2]{\par\noindent\hangindent=1.7em\hangafter=1%
+  \makebox[1.7em][l]{\textcolor{jade}{\sffamily\bfseries #1}}#2\par}
+% --- references. \bibentry{key}{text}; \cite{key}, \cite{a,b} (no spaces), \cite[Section 3]{key} link to it
+\newlength{\bibwidth}\setlength{\bibwidth}{1.7em}
+\newcommand{\references}{\par\addvspace{14pt}\Needspace{6\baselineskip}\hairline\vspace{7pt}%
+  \phantomsection\pdfbookmark[1]{References}{refs}\orient{REFERENCES}\par\nobreak}
+\newcommand{\bibentry}[2]{{\small\emergencystretch=3em\par\noindent\hangindent=\bibwidth\hangafter=1%
+  \hypertarget{bib:#1}{\makebox[\bibwidth][l]{\textcolor{jade}{\sffamily\bfseries #1}}}#2\par}}
+\renewcommand{\cite}[2][]{\textcolor{jade}{[\def\@sep{}\@for\@k:=#2\do{\@sep\def\@sep{,\,}%
+  \hyperlink{bib:\@k}{\@k}}%
+  \if\relax\detokenize{#1}\relax\else, #1\fi]}}
+\newcommand{\provenance}[1]{\par\addvspace{12pt}\Needspace{4\baselineskip}\hairline\vspace{7pt}{\sffamily\small\color{muted}\bd{Provenance.} #1\par}}
+% --- tiles. \pinwheel{x}{y}{cell side}{centre side}
+\newcommand{\pinwheel}[4]{%
+  \pgfmathsetmacro{\ga}{(#3-#4)/2}\pgfmathsetmacro{\gb}{\ga+#4}
+  \draw[white,line width=.9pt] (#1+\gb,#2)--++(0,\ga) (#1+#3,#2+\gb)--++(-\ga,0) (#1+\ga,#2+#3)--++(0,-\ga) (#1,#2+\ga)--++(\ga,0);
+  \fill[ink] (#1+\ga,#2+\ga) rectangle ++(#4,#4);}
+% --- words. \offer{history}{0/x,1/x,2/o}: letters offered after a word; o continues, x completes a forbidden power
+\newcommand{\offer}[2]{\begin{tikzpicture}[x=9mm,y=1mm,baseline=0]
+  \foreach \l/\k [count=\i] in {#2} {\global\let\offern\i}
+  \coordinate (r) at ({(\offern+1)/2},15);
+  \foreach \l/\k [count=\i] in {#2} {\if x\k
+      \draw[clay,line width=.7pt,densely dashed] (r)--(\i,3.2);\draw[clay,line width=.7pt,fill=white] (\i,0) circle[radius=2.5mm];
+      \node[inner sep=0pt,text=clay] at (\i,0) {\small\word{\l}};
+    \else\draw[jade,line width=.8pt] (r)--(\i,3.2);\fill[jade] (\i,0) circle[radius=2.6mm];
+      \node[inner sep=0pt,text=white] at (\i,0) {\small\word{\l}};\fi}
+  \fill[ink] (r) circle[radius=.8mm];\node[anchor=south,inner sep=5pt] at (r) {\word{#1}};
+\end{tikzpicture}}
+\makeatother
+\hypersetup{pdftitle={Words that avoid tangrams},pdfsubject={Alphabet size needed to avoid tangrams of bounded cut number},pdfkeywords={combinatorics on words, tangrams, cut number, avoidability, hypercube, Hamilton cycles, Lean}}
+\field{WORDS}\shorttitle{Words that avoid tangrams}\version{Version 2}\paperdate{28 December 2026}
+\footlinks{\hyperref[sec:6]{Six letters}\slashsep\hyperref[sec:7]{Four letters}\slashsep\hyperref[sec:9]{What is verified}}
+\newcommand{\fl}[1]{\lfloor#1\rfloor}\newcommand{\ce}[1]{\lceil#1\rceil}\newcommand{\eps}{\varepsilon}
+\newcommand{\handend}[1]{\flushend{\footnotesize\textcolor{clay}{\sffamily [#1]}}}
 \begin{document}
-\papertitle{Words that avoid tangrams}{Written proofs. Lean has checked $t(6)\ge5$ and a weaker lower bound for $t(k)$, which answers the question. The upper bound in Theorem 2 uses a computation. No human mathematical review.}
-Cut a word into pieces and put the pieces together in another order. If the result has the form $XX$ with a nonempty word $X$, and one of the cuts is in the middle, between the two copies of $X$, then the word is a \emph{tangram}. The pieces are not reversed. The \emph{cut number} of a tangram is the smallest number of cuts that is needed. For example, $XX$ has cut number 1, and $abba$ has cut number 2: from $ab|b|a$ we get $ab|a|b$. A word is a tangram if and only if every letter occurs an even number of times.
+\papertitle{Words that avoid tangrams}{Directed by Sinity. Proofs, programs, Lean code and text by AI systems. No human mathematical review.}
 
-D\k{e}bski, Grytczuk, Pawlik, Przyby\l o and \'Sleszy\'nska-Nowak~\cite{1} introduced these notions. They call $t(k)$ the smallest number of letters with which one can form arbitrarily long words that contain no tangram of cut number at most $k$, as a block of consecutive letters. They proved that $t(k)$ is of the order $\log k$, and asked whether $t(k)\le\log_2k+C$ for a constant $C$. We show that this is not so, and we determine the size of the difference.
+Cut a word into pieces and put the pieces together in another order, without reversing them. If the result has the form $XX$ with a nonempty word $X$, and one of the cuts is in the middle, between the two copies of $X$, then the word is a \emph{tangram}. Its \emph{cut number} is the smallest number of cuts that is needed. A square $XX$ has cut number 1, and \word{abba} has cut number~2 (Figure~1). A word is a tangram if and only if it is not empty and every letter occurs an even number of times.
 
-All logarithms have base 2. Let $K(q)$ be the largest $k$ such that there are arbitrarily long words on $q$ letters without tangrams of cut number at most $k$. So $t(k)\le q$ if and only if $K(q)\ge k$.
+\fig{1}{\begin{tikzpicture}[x=5.6mm,y=5.6mm,every node/.style={font=\ttfamily\large,inner sep=0pt}]
+\newcommand{\pc}[5]{\filldraw[draw=white,line width=1.2pt,fill=#5,rounded corners=2.5pt] (#1,#2) rectangle ++(#3,1.1);
+  \foreach \c [count=\i from 0] in {#4} {\node[text=ink] at (#1+.5+\i,#2+.52) {\c};}}
+\pc{0}{2.6}{2}{a,b}{jade!32}\pc{2}{2.6}{1}{b}{clay!30}\pc{3}{2.6}{1}{a}{clay!30}
+\pc{0}{0}{2}{a,b}{jade!32}\pc{2.6}{0}{1}{a}{clay!30}\pc{3.6}{0}{1}{b}{clay!30}
+\foreach \a/\b in {1/1,2.5/4.1,3.5/3.1} \draw[muted,line width=.6pt] (\a,2.52) -- (\b,1.18);
+\begin{scope}[xshift=48mm]
+\pc{0}{2.6}{4}{a,b,c,d}{jade!32}\pc{4}{2.6}{1}{a}{clay!30}\pc{5}{2.6}{2}{c,d}{clay!30}\pc{7}{2.6}{1}{b}{clay!30}
+\pc{0}{0}{4}{a,b,c,d}{jade!32}\pc{4.6}{0}{1}{a}{clay!30}\pc{5.6}{0}{1}{b}{clay!30}\pc{6.6}{0}{2}{c,d}{clay!30}
+\foreach \a/\b in {2/2,4.5/5.1,6/7.6,7.5/6.1} \draw[muted,line width=.6pt] (\a,2.52) -- (\b,1.18);
+\end{scope}
+\end{tikzpicture}}{Two tangrams with cut numbers 2 and 3. The pieces above, in another order, give the same word twice.}
 
-\wthm{1} As $q\to\infty$,
-\[ \frac{q\,K(q)}{2^q}=\Bigl(\frac12+o(1)\Bigr)\log q. \]
-Consequently
-\[ t(k)=\bigl\lceil\log k+\log\log k-\log\log\log k+1+o(1)\bigr\rceil\qquad(k\to\infty). \]
+D\k{e}bski, Grytczuk, Pawlik, Przyby\l o and \'Sleszy\'nska-Nowak~\cite{1} introduced these notions. For a word, a \emph{block} is a word that stands in it in consecutive places. They call $t(k)$ the smallest number of letters with which one can form arbitrarily long words in which no block is a tangram of cut number at most~$k$. They proved that $t(k)$ is of the order $\log k$, and asked whether $t(k)\le\log_2k+C$ for a constant~$C$ \cite[Problem~1]{1}. We show that this is not so, and we determine the size of the difference.
 
-Let $R=\log k+\log\log k-\log\log\log k$. Lean has checked a weaker bound with a simpler proof: $t(k)>R-\varepsilon$ for every $\varepsilon>0$ and all large $k$. So no constant $C$ exists. An explicit bound is in~\cite{7}: $R-4\le t(k)\le R+9$ if $\log k\ge2^{56}$.
+All logarithms have base 2. Let $K(q)$ be the largest $k$ such that there are arbitrarily long words on $q$ letters without tangrams of cut number at most $k$. So $t(k)\le q$ if and only if $K(q)\ge k$. Put
+\[ R(k)=\log k+\log\log k-\log\log\log k. \]
+
+\thmbox{THEOREM 1}{As $q\to\infty$,
+\[ \tfrac12\log q-\log e-o(1)\;\le\;\frac{q\,K(q)}{2^q}\;\le\;\tfrac12\log q+o(1). \]
+Consequently $t(k)=\bigl\lceil R(k)+1+\eps(k)\bigr\rceil$ with $\eps(k)=O(1/\log\log k)$, as $k\to\infty$.
+\handend{written proof, uses a count of Hamilton cycles}}
+
+\stmt{COROLLARY}There is no constant $C$ with $t(k)\le\log k+C$ for all $k\ge1$. For every $\eps>0$ and all large $k$, already one word of length $2^q$ on $q$ letters without tangrams of cut number at most $k$ requires $q>R(k)-\eps$.\flushend{\footnotesize\color{muted}[\lean{CheckTangrams.problem_one, finite_lead}]}
+
+So $t(k)-\log k$ tends to infinity, but very slowly. The term $\eps(k)$ matters only if $R(k)$ is very close to an integer. The next bounds hold for given numbers~$k$.
+
+\Needspace{7\baselineskip}\wthm{2} \entry{a}{If $\log k\ge16$, then $R(k)-4\le t(k)\le\ce{\log k+\log\log k}+10$.}
+\entry{b}{If $\log k\ge2^{56}$, then $t(k)\le R(k)+9$.}\upr
 
 For small $k$ the known values are $t(1)=t(2)=3$~\cite{1} and $t(3)=t(4)=4$~\cite{2}, and $t(5)=5$ was reported in~\cite{3,4}. For $k=6,7,8$ the bound in~\cite{1} is $t(k)\le k+1$.
 
-\stmt[clay]{COMPUTER-ASSISTED THEOREM 2} $5\le t(6)\le t(7)\le t(8)\le6$.\upr
+\stmt[clay]{COMPUTER-ASSISTED THEOREM 3}$5\le t(6)\le t(7)\le t(8)\le6$.\flushend{\footnotesize\color{muted}[\lean{CheckTangrams.four_letters} for the lower bound]}
 
-\parttitle{1}{Long words contain tangrams with few cuts}
-We prove $K(q)\le\frac{2^q}q\bigl(\frac12\log q+O(\log^2q/q)\bigr)$. Let $N=2^q$ and take any word of length $N$ on $q$ letters. For each of its $N+1$ prefixes consider which letters occur an odd number of times. Two prefixes agree in this. So the word contains a tangram $W$ of some length $n$ with $1\le n\le N$; this is from~\cite{1}. We cut $W$.
+The lower bound also follows from $t(5)=5$ in~\cite{3,4}. Theorem~4(a) gives a second proof, which is checked in Lean.
 
-\lead{Blocks and pairs of blocks.} Let $b=\floor{q/\log q}-10$, with $q$ so large that $b\ge1$. Read $W$ as $M=\floor{n/b}$ blocks of $b$ letters and a rest of fewer than $b$ letters. There are $V=q^b\le N/q^{10}$ possible blocks. Divide the sequence of the $M$ blocks into $J=\ceil{M/q^3}$ consecutive runs of at most $q^3$ blocks. In each run we join neighbouring blocks to pairs in one of two ways: first with second, third with fourth and so on, or second with third, fourth with fifth and so on. At most two blocks in each run remain single.
+The case of four letters can be settled completely. From six cuts on, a word that avoids the cheap tangrams avoids all of them.
 
-We regard a pair $uv$ as an arrow from $u$ to $v$, in a graph with the $V$ possible blocks as vertices. The \emph{excess} of a vertex is the number of arrows that begin there minus the number that end there. For one run let $\xi$ and $\xi'$ be the vectors of the excesses for the two ways of joining. The sum $\xi+\xi'$ is a telescoping sum: it is the unit vector of the first block minus that of the last. The vector $(\xi-\xi')/2$ has length at most $q^3$, since each of the two ways gives at most $q^3/2$ arrows. The choice of the way in the run is the choice of the sign in
+\stmt[clay]{COMPUTER-ASSISTED THEOREM 4 (FOUR LETTERS)}
+\entry{a}{Every word on four letters that contains a tangram contains one of cut number at most~$6$. So for $k\ge6$ the words on four letters without tangrams of cut number at most $k$ are those without any tangram. The longest of them have $15$ letters. There are $238$ of these up to renaming the letters, for example \word{010201030102010}.}
+\entry{b}{The number $6$ cannot be replaced by~$5$. The longest words on four letters without tangrams of cut number at most $5$ have $31$ letters. There are $16$ of them up to renaming, and each has the form $u\,u$ without the last letter, where $u$ has $16$ letters.\flushend{\footnotesize\color{muted}[\lean{FourLetters.cheap, avoids_iff, longest} for (a) without the number 238]}}
+The greatest length 31 in (b) and the number 16 are due to He~\cite{3}; the length 32 is also in~\cite{4}.
+
+\begin{center}\small\renewcommand{\arraystretch}{1.12}\begin{tabular}{@{}l@{\hspace{2.2em}}l@{\hspace{2.2em}}l@{\hspace{2.2em}}l@{\hspace{2.2em}}l@{\hspace{2.2em}}l@{}}\toprule
+{\sffamily\bfseries letters} & $k=1,2$ & $k=3$ & $k=4$ & $k=5$ & $k\ge6$\\\midrule
+2 & 3 & 3 & 3 & 3 & 3\\
+3 & $\infty$ & 7 & 7 & 7 & 7\\
+4 & $\infty$ & $\infty$ & $\infty$ & 31 & 15\\\bottomrule
+\end{tabular}\end{center}
+\tabcap{1}{The greatest length of a word without tangrams of cut number at most $k$. The entries $\infty$ are theorems of \cite{1,2}. The entry 31 is from~\cite{3}. The last number in each row is $2^q-1$ (Lemma~1).}
+
+\lead{Plan.} Sections 1 to 3 cut long words cheaply, first by matching equal blocks and then by joining neighbouring blocks into pairs. Section~4 counts words without tangrams and proves the other half of Theorem~1. Section~5 makes the bounds explicit. Sections 6 and 7 treat six and four letters.
+
+\parttitle{1}{Tangrams and closed walks}
+Let $Q_q$ be the graph of the $q$-dimensional cube: its vertices are the $2^q$ words of $q$ bits, and edges join words that differ in one bit. We name the bits by our $q$ letters. A word then describes a walk in $Q_q$ from the vertex $0$: at each letter we change the bit of that name.
+
+\stmt[clay]{LEMMA 1} \entry{a}{A nonempty word of $n$ letters in which every letter occurs an even number of times is a tangram of cut number at most $n-1$.}
+\entry{b}{A word contains no tangram if and only if its walk never returns to a vertex. So the longest words on $q$ letters without tangrams have $2^q-1$ letters.}
+\entry{c}{Every word of length $2^q$ on $q$ letters contains a tangram, and every tangram of cut number more than $k$ has at least $k+2$ letters. So $2^{t(k)}\ge k+2$ and $t(k)>\log k$.\flushend{\footnotesize\color{muted}[\lean{FourLetters.tangram_iff, Even.cut} for (a)]}}\upr
+\pf (a) Cut the word into its letters, and give half of the copies of each letter to either side, in the same order. (b) A walk is closed if and only if every letter occurs an even number of times. If this holds for a block, then the walk is at the same vertex before and after the block. The greatest length belongs to walks through all $2^q$ vertices, and they exist: the reflected Gray code gives one. (c) A walk with $2^q$ steps returns to a vertex. The rest follows from~(a). \pmark
+
+Part (c) is from~\cite{1}. For $q=4$ the reflected Gray code gives the example in Theorem~4(a).
+
+\parttitle{2}{Equal blocks}
+\stmt[clay]{LEMMA 2} Let $b\ge1$. Every tangram with at most $N$ letters, of $q$ different ones, can be cut as required into at most $\fl{N/b}+b\,q^b+b$ pieces. So if there is a word of length $2^q$ on $q$ letters without tangrams of cut number at most $k$, then for every $b\ge1$
+\begin{equation}\label{blocks} k+2\le\fl{2^q/b}+b\,q^b+b. \end{equation}\upr
+\pf Read the tangram as blocks of $b$ letters and a rest of fewer than $b$. Match equal blocks with each other as long as possible. At most $q^b$ blocks remain, one of each kind. Cut these and the rest into letters. Every letter occurs an even number of times among them, because it does in the tangram and in the matched blocks. So we can match the letters, too. Now take one piece from each pair, and then the partners in the same order. Finally, $p$ pieces need $p-1$ cuts, and the word contains a tangram by Lemma~1(c). \pmark
+
+\textit{Proof of the Corollary.}\ Fix $C$, choose an integer $b>2^{C}$, and suppose that $q=t(k)\le\log k+C$. Divide \eqref{blocks} by $k$. The right side tends to $2^C/b<1$ at most, as $k\to\infty$, since $q^b$ is only a power of $\log k$. This is a contradiction for large~$k$. For the second statement let $b=\fl{q/\log q}-3$. Then $q^{b+3}\le2^q$, so \eqref{blocks} gives $bk\le(1+o(1))\,2^q$, that is $k\,q/\log q\le(1+o(1))\,2^q$. Since $q\ge\log k$ and $u/\log u$ increases for $u>e$, we get $k\log k/\log\log k\le(1+o(1))\,2^q$. \pmark
+
+\textit{Proof of the lower bound in Theorem 2(a).}\ Let $L=\log k\ge16$ and $q=t(k)$, so $q\ge L$ by Lemma~1. Take $b=\fl{q/(2\log q)}$. The number $q/(2\log q)$ is $2$ for $q=16$ and increases, so $b\ge q/(4\log q)$. Also $q^b\le2^{q/2}$, and $q^2\le2^{q/2}$ for $q\ge16$. So $b\,q^b+b\le2\cdot2^q/q$, and \eqref{blocks} gives $k\le5\cdot2^q(\log q)/q$, that is
+\[ q\ge L+\log q-\log\log q-\log5. \]
+If $q<2L$, then $\log q\ge\log L$ and $\log\log q\le1+\log\log L$, so $q\ge R(k)-1-\log5>R(k)-4$. If $q\ge2L$, then $q\ge R(k)$ anyway. \pmark
+
+\parttitle{3}{Pairs of blocks}
+If we match only equal blocks, we lose a factor of 2 for large $q$. Pieces of two blocks are twice as long, but there are too many kinds of them to be matched. We can still use them if they form chains.
+
+\stmt[clay]{LEMMA 3} For large $q$ every tangram $W$ with at most $N=2^q$ letters, of $q$ different ones, has cut number at most
+\[ \frac Nq\Bigl(\frac12\log q+O\Bigl(\frac{\log^2q}q\Bigr)\Bigr). \]\upr
+With Lemma~1(c) this proves the upper bound for $K(q)$ in Theorem~1.
+
+\pf Let $n\le N$ be the length of $W$ and $b=\fl{q/\log q}-10$, with $q$ so large that $b\ge1$. Read $W$ as $M=\fl{n/b}$ blocks of $b$ letters and a rest of fewer than $b$ letters. There are $V=q^b\le N/q^{10}$ possible blocks. Divide the sequence of the $M$ blocks into $J=\ce{M/q^3}$ consecutive runs of at most $q^3$ blocks. In each run we join neighbouring blocks to pairs in one of two ways: first with second, third with fourth and so on, or second with third, fourth with fifth and so on. At most two blocks in each run remain single.
+
+\lead{Balance.} We regard a pair $uv$ as an arrow from $u$ to $v$, in a graph with the $V$ possible blocks as vertices. The \emph{excess} of a vertex is the number of arrows that begin there minus the number that end there. For one run let $\xi$ and $\xi'$ be the vectors of the excesses for the two ways of joining. The sum $\xi+\xi'$ telescopes: it is the unit vector of the first block minus that of the last. The vector $\frac12(\xi-\xi')$ has length at most $q^3$, since there are fewer than $q^3$ arrows in both ways together. The choice of the way in the run is the choice of the sign in
 \[ \tfrac12(\xi+\xi')\pm\tfrac12(\xi-\xi'). \]
-Choose the signs for one run after the other, each time so that the scalar product of the new vector with the sum of the previous ones is not positive. Then the sum of all vectors $\pm\frac12(\xi-\xi')$ has length at most $q^3\sqrt J$. By the inequality of Cauchy and Schwarz, the sum $E$ of the absolute values of all excesses is at most
+Choose the signs for one run after the other, each time so that the scalar product of the new vector $\pm\frac12(\xi-\xi')$ with the sum of the previous ones is not positive. Then the sum of all these vectors has length at most $q^3\sqrt J$. By the inequality of Cauchy and Schwarz, the sum $E$ of the absolute values of all excesses is at most
 \[ E\le J+q^3\sqrt{VJ}. \]
 
-\lead{Trails.} We divide the arrows into at most $V+E/2$ trails. In a trail each arrow begins where the one before it ends. This is possible: in each connected component of the graph add arrows from vertices with negative excess to vertices with positive excess until all excesses are 0. Then there is a closed trail through all arrows of the component. Delete the added arrows again. If there were $e>0$ of them, $e$ trails remain, and otherwise one. In all, $E/2$ arrows were added, and there are at most $V$ components.
+\lead{Trails.} We divide the arrows into at most $V+E/2$ trails. In a trail each arrow begins where the one before it ends. This is possible: in each connected component of the graph add arrows from vertices with negative excess to vertices with positive excess until all excesses are 0. Then there is a closed trail through all arrows of the component. Delete the added arrows again. If there were $m>0$ of them, at most $m$ trails remain, and otherwise one. In all, $E/2$ arrows were added, and there are at most $V$ components.
+
+\fig{2}{\begin{tikzpicture}[x=7mm,y=7mm,every node/.style={inner sep=0pt}]
+\newcommand{\blk}[4]{\filldraw[draw=white,line width=1.2pt,fill=#4] (#1,#2) rectangle ++(1,.8);\node[text=ink,font=\itshape] at (#1+.5,#2+.4) {$#3$};}
+\foreach \v [count=\i from 0] in {A,B,C,D,E} \node[circle,draw=ink,line width=.6pt,minimum size=6.4mm,font=\itshape] (n\i) at (2.2*\i,3.2) {$\v$};
+\foreach \i/\j/\c/\l in {0/1/jade/1,1/2/clay/2,2/3/jade/3,3/4/clay/4} \draw[-{Stealth[length=2.2mm]},\c,line width=1.1pt] (n\i) -- node[above=2pt,font=\sffamily\footnotesize,text=\c]{\l} (n\j);
+\node[anchor=west,font=\sffamily\footnotesize,text=jade] at (0,1.55) {pieces 1, 3};
+\blk{2.2}{1.15}{A}{thinrule!45}\blk{3.4}{1.15}{B}{jade!30}\blk{4.6}{1.15}{C}{jade!30}\blk{5.6}{1.15}{D}{jade!30}
+\node[anchor=west,font=\sffamily\footnotesize,text=clay] at (0,.4) {pieces 2, 4};
+\blk{3.4}{0}{B}{clay!28}\blk{4.4}{0}{C}{clay!28}\blk{5.6}{0}{D}{clay!28}\blk{6.8}{0}{E}{thinrule!45}
+\end{tikzpicture}}{A trail with four arrows. Its pieces $AB$, $BC$, $CD$, $DE$ stand at disjoint places of $W$. If $A$ and $E$ are split off, the odd and the even pieces both give $BCD$.}
 
 Let a trail lead through the blocks $v_0,v_1,\dots,v_l$. Its arrows are pieces $v_0v_1$, $v_1v_2$, \dots, $v_{l-1}v_l$ of $W$, at disjoint places. From the first piece split off the block $v_0$, and from the last piece the block $v_l$. Put the first, third, fifth, \dots\ of the pieces on one side and the others on the other side. Then both sides read
-\[ v_1v_2\cdots v_{l-1}. \]
-For example, the pieces $AB,BC,CD,DE$ give $B|CD$ and $BC|D$. (For $l=1$ nothing is left on either side.) So the pieces of all trails, except for the blocks that were split off, form two equal words if we take the trails in the same order on both sides.
+\[ v_1v_2\cdots v_{l-1} \]
+(Figure~2). For $l=1$ nothing is left on either side. So the pieces of all trails, except for the blocks that were split off, form two equal words if we take the trails in the same order on both sides.
 
 \lead{The rest.} What is left of $W$ are the blocks that were split off, at most $2V+E$ of them, the single blocks, at most $2J$ of them, and the rest of fewer than $b$ letters. Cut all of these into letters. In $W$ every letter occurs an even number of times, and so it does in what is left. So we can distribute these letters evenly to both sides, in the same order. The two sides are now equal, and they are not empty. The number of pieces is at most
-\[ \frac M2+b\,(2V+E+2J+1). \]
-Here $M/2\le N/(2b)$, $V\le N/q^{10}$ and $J\le N/q^3+1$. So $\sqrt{VJ}=O(N/q^{6.5})$ and $E=O(N/q^3)$, and the second term is $O(bN/q^3)=O(N/q^2)$. The first term is $\frac{N\log q}{2q}\bigl(1+O(\frac{\log q}q)\bigr)$. The cut number of $W$ is smaller than the number of pieces. Hence $K(q)\le\frac Nq\bigl(\frac12\log q+O(\frac{\log^2q}q)\bigr)$.\pmark
+\begin{equation}\label{pieces} \frac M2+b\,(2V+E+2J+1). \end{equation}
+Here $M/2\le N/(2b)$, $V\le N/q^{10}$ and $J\le N/q^3+1$. So $\sqrt{VJ}=O(N/q^{6.5})$ and $E=O(N/q^3)$, and the second term is $O(bN/q^3)=O(N/q^2)$. The first term is $\frac{N\log q}{2q}\bigl(1+O(\frac{\log q}q)\bigr)$. \pmark
 
-If we only pair equal blocks with each other, as is natural, we lose a factor of 2: then the pieces have length $b$ instead of $2b$. This is the proof that Lean has checked.
+\parttitle{4}{Many words without tangrams}
+\stmt[clay]{LEMMA 4} For $m\ge2$ and $k\ge1$ at most $m^{k+2}q^{m/2}$ words of length $m$ on $q$ letters are tangrams of cut number at most~$k$.\upr
+\pf For $c$ cuts there are $\binom{m-1}c$ choices of the places and $(c+1)!$ orders, together at most $(c+1)m^c$. If these and the half $X$ are given, the word is determined: write down $XX$, cut it into pieces of the known lengths, and put them back. Add over $1\le c\le\min(k,m-1)$. \pmark
 
-\parttitle{2}{Long words without tangrams with few cuts}
-Now we show $K(q)\ge(\frac12-o(1))\frac{2^q}q\log q$. We use the number of Hamiltonian cycles of the cube. Let $Q_d$ be the graph of the $d$-dimensional cube. Feder and Subi~\cite{5} proved that for large $d$ it has at least
-\begin{equation} \Bigl(\frac{c\,d}{\log\log d}\Bigr)^{2^d} \tag{1} \end{equation}
-Hamiltonian cycles, with a constant $c>0$.
+\stmt[clay]{LEMMA 5 (GROWTH)} Let $\alpha>x>0$, $C_0>0$, and let $F_r\ge0$ for $r\ge1$, with $\sum_{r\ge1}F_rx^{1-r}\le\alpha-x$. If
+\[ C_j\ge\alpha\,C_{j-1}-\sum_{r=1}^jF_r\,C_{j-r}\qquad\text{for all }j\ge1, \]
+then $C_j\ge x\,C_{j-1}$ for all $j\ge1$.\upr
+\pf By induction $C_{j-r}\le x^{1-r}C_{j-1}$ for $1\le r\le j$. So $C_j\ge\alpha C_{j-1}-(\alpha-x)C_{j-1}$. \pmark
 
-\lead{The words.} Let $a=\ceil{\log\log q}$, $T=2^a\ge\log q$, $d=q-a$, $B=2^d$ and $N=2^q=TB$. Name the $d$ directions of the cube $Q_d$ by $d$ of our letters. Go through a Hamiltonian cycle from a fixed vertex, in one of the two directions, and leave out the last step. The directions of the steps form a word of length $B-1$, and different cycles give different words. Let $A$ be the number of words that we get. By (1), and since $\log d=\log q-o(1)$,
-\begin{equation} \log A\ge B\,(\log q-\log\log\log q-c') \tag{2} \end{equation}
-with a constant $c'$. No such word contains a tangram, because the path does not return to a vertex.
+Lemma 5 is the usual way to count words that avoid rare long patterns. We need it for single letters and for the following larger units.
 
-The other $a$ letters are \emph{markers}. They name the directions of $Q_a$. We consider sequences of \emph{chunks}. A chunk consists of one of the $A$ words and one marker, so it has $B$ letters. The markers of consecutive chunks follow a Hamiltonian cycle of $Q_a$ again and again. (For $a=1$ go to and fro on the only edge.) A tangram in such a word contains a marker, by the last remark. The markers in it form a word in which each marker occurs an even number of times. So the path in $Q_a$ returns to its starting point, and the number of markers is a positive multiple of $T$. So the tangram meets at least $T$ chunks.
+\lead{Chunks.} Let $\mathcal P$ be a set of $A$ words of length $B-1$ on $p$ letters, without tangrams. Take $a\ge1$ further letters, the \emph{markers}, and put $T=2^a$ and $q=p+a$. A \emph{chunk} consists of a word in $\mathcal P$ and one marker after it, so it has $B$ letters. We consider sequences of chunks in which the markers follow a Hamilton cycle of $Q_a$ again and again. (For $a=1$ go to and fro on the only edge.)
 
-\lead{Counting.} Let $k=\floor{\bigl(\frac12\log q-\log\log\log q-c''\bigr)N/q}$ with a constant $c''$ that we choose later. We count the words of length $m\ge2$ on $q$ letters that are tangrams with cut number at most $k$. For $c$ cuts there are $\binom{m-1}c$ choices of the places and $(c+1)!$ orders, together at most $(c+1)m^c$. If these and one of the halves $X$ are given, the word is determined: write down $XX$, cut it into pieces of the known lengths, and put them back. Since $1\le c\le\min(k,m-1)$, there are at most
-\begin{equation} m^{k+2}q^{m/2} \tag{3} \end{equation}
-such words. Now consider $r\ge T$ consecutive chunks, with a given first marker. Let $F_r$ be the largest number, over all first markers, of ways to fill these chunks such that they contain a tangram of cut number at most $k$ that meets the first and the last of them. There are at most $B^2$ choices for its two ends, and at most $2B$ letters are outside the tangram. By (3)
-\[ F_r\le B^2(rB)^{k+2}q^{(rB-m)+m/2}\le(rB)^{k+4}q^{rB/2+B}, \]
-where $m$ is the length of the tangram. Since $rB\ge N$ and $\frac{\log u}u$ decreases, we get
-\[ \frac{\log F_r}{rB}\le\frac{(k+4)q}N+\Bigl(\frac12+\frac1T\Bigr)\log q\le\log q-\log\log\log q-c''+1+\frac{4q}N. \]
-Choose $c''=c'+3$. Then by (2) for large $q$
-\begin{equation} F_r\le A^r\,2^{-rB/2}. \tag{4} \end{equation}
+A tangram in such a sequence contains a marker, since the words in $\mathcal P$ contain no tangram. The walk of the markers in it is closed, so their number is a positive multiple of~$T$. \emph{So the tangram meets at least $T$ chunks.}
 
-\lead{Growth.} Let $C_j$ be the number of sequences of $j$ chunks, with a fixed first marker, that contain no tangram of cut number at most $k$, and $C_0=1$. We show $C_j\ge\frac A2C_{j-1}$ for $j\ge1$. Take the $AC_{j-1}$ extensions of the good sequences of $j-1$ chunks. If an extension is not good, it contains a tangram of cut number at most $k$ that ends in the last chunk. Let it meet the last $r$ chunks. If we delete these, a good sequence of $j-r$ chunks remains. So
-\[ C_j\ge AC_{j-1}-\sum_{r=T}^jF_rC_{j-r}. \]
-By induction $C_{j-r}\le(2/A)^{r-1}C_{j-1}$. With (4) the sum is at most
-\[ \tfrac A2C_{j-1}\sum_{r\ge T}\bigl(2\cdot2^{-B/2}\bigr)^r\le\tfrac A2C_{j-1}. \]
-So there are arbitrarily long words on $q$ letters without tangrams of cut number at most $k$, and $K(q)\ge k$. This proves the first part of Theorem~1.\pmark
+\stmt[clay]{LEMMA 6} Let $B\ge2$ and $k\ge1$. If
+\begin{equation}\label{cond} \frac{(k+4)\log(TB)}{TB}+\Bigl(\frac12+\frac1T\Bigr)\log q+\frac3B\;\le\;\frac{\log A}B, \end{equation}
+then $K(q)\ge k$.\upr
+\pf Consider $r\ge T$ consecutive chunks. Let $F_r$ be the largest number, over all first markers, of ways to fill them such that they contain a tangram of cut number at most $k$ that meets the first and the last of them. There are at most $B^2$ choices for its two ends. If it has $m$ letters, then $rB-m\le2B$ letters are outside. By Lemma~4
+\[ F_r\le B^2(rB)^{k+2}q^{(rB-m)+m/2}\le(rB)^{k+4}q^{rB/2+B}. \]
+Since $rB\ge TB\ge4$ and $(\log u)/u$ decreases for $u\ge e$, \eqref{cond} gives $\log F_r\le r\log A-3r$, that is $F_r\le A^r8^{-r}$.
 
-\lead{The formula for $t(k)$.} Let $q=t(k)$. This is the smallest $q$ with $K(q)\ge k$. By the first part
-\[ \log K(q)=q-\log q+\log\log q-1+o(1). \]
-Let $S=\log k+\log\log k-\log\log\log k+1$. If $q=S+x$ with bounded $x$, then $\log q=\log\log k+o(1)$ and $\log\log q=\log\log\log k+o(1)$, so $\log K(q)=\log k+x+o(1)$. Hence $K(q)\ge k$ if $x\ge\eta$, and $K(q)<k$ if $x\le-\eta$, for every fixed $\eta>0$ and all large $k$. Since $K(q)$ does not decrease with $q$, the formula follows.\pmark
+Let $C_j$ be the number of sequences of $j$ chunks, with a fixed first marker, that contain no tangram of cut number at most~$k$. Take the $AC_{j-1}$ extensions of the good sequences of $j-1$ chunks. If an extension is not good, it contains a tangram of cut number at most $k$ that ends in the last chunk. Let it meet the last $r$ chunks. If we delete these, a good sequence of $j-r$ chunks remains. So the condition of Lemma~5 holds with $\alpha=A$ and $F_r=0$ for $r<T$. Take $x=A/2$. Then $\sum F_rx^{1-r}\le\frac A2\sum_{r\ge1}4^{-r}<\frac A2$. So $C_j\ge(A/2)^j>0$ for all~$j$. \pmark
 
-So $t(k)-\log k$ tends to infinity, but very slowly. The term $o(1)$ matters only if $S$ is very close to an integer.
+\textit{Proof of the lower bound for $K(q)$ in Theorem 1.}\ Let $a=\ce{\log q}$, so $q\le T<2q$. Let $p=q-a$ and $B=2^p$. Go through a Hamilton cycle of $Q_p$ from the vertex~$0$, in one of the two directions, and leave out the last step. This is a walk with $B-1$ steps that does not return to a vertex, so its word contains no tangram by Lemma~1. Different cycles give different words. Let $H(p)$ be the number of Hamilton cycles of $Q_p$, as sets of edges. By~\cite{5}
+\begin{equation}\label{ham} H(p)^{1/2^p}\ge\frac{p-0.2105}e\qquad\text{for all large }p. \end{equation}
+So we have $A=H(p)$ words with $(\log A)/B\ge\log p-\log e-o(1)=\log q-\log e-o(1)$. Moreover $TB=2^q$. So \eqref{cond} becomes
+\[ \frac{(k+4)\,q}{2^q}+\tfrac12\log q+o(1)\le\log q-\log e-o(1), \]
+and it holds for some $k\ge(\frac12\log q-\log e-o(1))\,2^q/q$. \pmark
 
-\parttitle{3}{Six letters suffice for eight cuts}
-\emph{The upper bound in Theorem 2.} We start with arbitrarily long words on nine letters in which two equal blocks of length $r$ always have starting points at a distance of at least $8r$. They exist: this is Dejean's conjecture for nine letters, proved by Moulin-Ollagnier~\cite{6}. The file \texttt{computations/tangrams/eight.txt} in the repository of this paper contains words $h(0),\dots,h(8)$ of length 200 on six letters. In a word $w$ on nine letters we replace each letter $x$ by $h(x)$. We show that the result $h(w)$ contains no tangram of cut number at most 8.
+\lead{Which count is needed.} The number of Hamilton cycles enters only through~\eqref{ham}, a written proof by AI systems like the one here. Older bounds suffice for almost the same. M\"utze's survey \cite[\S3.11]{6} credits Knuth with $H(p)^{1/2^p}\ge(\frac14-o(1))\,p/e$. This gives Theorem~1 with $\log4e$ in place of $\log e$, and the formula for $t(k)$ does not change. The bound $(c\,p/\log\log p)^{2^p}$ of Feder and Subi~\cite{7} gives $\frac12\log q-\log\log\log q-O(1)$ on the left, and still $\eps(k)=o(1)$. Since $H(p)^{1/2^p}\le(1+o(1))\,p/e$, no better count of Hamilton cycles can improve the constant $\log e$ in this proof.
 
-\lead{Pairs of intervals.} Suppose that $p\le9$ pieces of a tangram form $XX$. The $p-2$ ends of pieces inside the two copies of $X$ together divide $X$ into at most $p-1\le8$ parts. So the tangram is divided into $m\le8$ pairs of equal intervals, and all these intervals are disjoint. We call a word \emph{paired} if it has such a division.
+\textit{Proof of the formula for $t(k)$.}\ Let $q=t(k)$. This is the smallest $q$ with $K(q)\ge k$, and $K(q)$ does not decrease with~$q$. By the first part
+\[ \log K(q)=q-\log q+\log\log q-1+O(1/\log q). \]
+If $q=R(k)+1+x$ with bounded $x$, then $\log q=\log\log k+O(\frac{\log\log k}{\log k})$ and $\log\log q=\log\log\log k+O(\frac1{\log k})$, so $\log K(q)=\log k+x+O(1/\log\log k)$. Hence there is a constant $c$ such that for large $k$ we have $K(q)\ge k$ if $x\ge c/\log\log k$, and $K(q)<k$ if $x\le-c/\log\log k$. \pmark
 
-\emph{No block of $w$ is paired.} Let its length be $2l>0$, let the pairs have the lengths $r_1,\dots,r_m$ and the distances $s_1,\dots,s_m$. We have $\sum r_i=l$ and $s_i\ge8r_i$. The sum $\sum r_is_i$ is the sum, over the $l$ pairs of positions that belong together, of the later position minus the earlier one. It is at most $l^2$, which is its value if the first $l$ positions are paired with the last $l$. So
+\parttitle{5}{Explicit bounds}
+\textit{Proof of the upper bound in Theorem 2(a).}\ Let $L=\log k\ge16$, $M=\ce{64\,kL}$ and $r=\ce{\log M}=\ce{L+\log L}+6$. We first look for words on \emph{four} letters that contain no tangram of cut number at most $k$ with $M$ or more letters. By Lemma~4 there are at most $m^{k+2}2^m$ such tangrams of length~$m$. As $(\log m)/m$ decreases, $k+2\le2k$ and $\log(64kL)\le5L$, we have $(k+2)\log m\le m/4$ for $m\ge M$. So there are at most $2^{5m/4}$. Let $C_j$ be the number of words of length $j$ that we look for. The condition of Lemma~5 holds with $\alpha=4$, $F_m=2^{5m/4}$ for $m\ge M$ and $F_m=0$ else. Take $x=3$. Then
+\[ \sum F_m3^{1-m}=3\sum_{m\ge M}(2^{5/4}/3)^m<1, \]
+since $2^{5/4}/3<\frac45$ and $M\ge16$. So there are such words $w_1w_2\cdots w_j$ of every length.
+
+Take $r$ new letters and let $g_1g_2\cdots$ follow a Hamilton cycle of $Q_r$ again and again. The word $w_1g_1w_2g_2\cdots w_jg_j$ has $r+4=\ce{L+\log L}+10$ letters. Suppose that a block of it is a tangram of cut number at most~$k$. It has even length, so half of its letters belong to each of the two words. If we erase the letters of one kind in all pieces, the two halves $X$ remain equal. So we get tangrams of cut number at most $k$ in both words. The one in $g_1g_2\cdots$ is a closed walk, so it has at least $2^r\ge M$ letters. The one in $w_1w_2\cdots$ has the same length, a contradiction. \pmark
+
+For Theorem 2(b) we need an explicit bound for the number of long words without tangrams. We can afford four more letters.
+
+\stmt[clay]{LEMMA 7} Let $d\ge40$ and $B=5\cdot2^d$. There are at least $\bigl(\frac{d+8}{16}\bigr)^{0.7B}$ words of length $B-1$ on $d+4$ letters without tangrams.\upr
+\pf Let $N=2^d$. In $Q_{d+4}$ we use five copies of $Q_d$, the \emph{layers}: a central one, where the four extra bits are~0, and four outer ones, where exactly one of them is~1. We construct Hamilton cycles of the graph that the five layers induce. It has $B$ vertices.
+
+\emph{The central cycle.} Let $x$ be one of the $d$ directions. In the central layer go through a Gray cycle of the other $d-1$ bits, and at each of its vertices cross the edge in direction $x$ before moving on. The number $2^{d-1}$ of crossings is even, so this is a Hamilton cycle of the layer. It contains all edges in direction~$x$.
+
+\emph{Outer layers.} Divide the other $d-1$ directions into four groups, as equal as possible. A vertex of $Q_d$ gets a \emph{label} of five bits: $x$ is the bit with value~4, and the parities of the vertex in the four groups are the other bits, in a fixed order. Each of the 32 labels occurs $s=N/32$ times in a layer. Arrange the labels in the cyclic order $g(0),g(1),\dots,g(31)$ of the reflected Gray code. From $g(i-1)$ to $g(i)$ one bit changes. This is $x$ exactly in the four steps
+\begin{equation}\label{steps}\begin{array}{c|cccc} i&4&12&20&28\\\hline \{g(i-1),g(i)\}&\{2,6\}&\{14,10\}&\{26,30\}&\{22,18\}\end{array}\end{equation}
+There we join each vertex to its neighbour in direction~$x$. For each of the other 28 steps we choose any perfect matching between the vertices with label $g(i-1)$ and those with label $g(i)$, along edges in directions of the group that changes. If the group has $h$ directions, each vertex has $h$ such neighbours on the other side. By van der Waerden's conjecture for permanents, proved by Egorychev and Falikman (see~\cite{8}), there are at least $s!\,(h/s)^s\ge(h/e)^s$ matchings. The matchings of all 32 steps together cover the layer with disjoint cycles, and each of these passes through all labels.
+
+\emph{Splicing.} Give the four outer layers different columns of~\eqref{steps}. On each cycle of an outer layer choose one edge of the step in the column of its layer. It has direction~$x$, so its copy in the central layer is an edge of the central cycle. These copies have no common vertices: within a layer the cycles are disjoint, and different columns have different labels. In the central cycle replace each of these edges by a step to the outer layer, the whole outer cycle without the chosen edge, and a step back. Now all $B$ vertices lie on one cycle.
+
+\emph{Counting.} Go through the cycle from the vertex $0$ in one of its two directions and leave out the last step. The word that we get has $B-1$ letters and contains no tangram, by Lemma~1. It determines the cycle. The chosen matchings of the 28 free steps are still contained in it, and they are recognized by their layers and labels. So different choices give different words. There are four outer layers with 28 free steps, and $4\cdot28\,s=0.7B$. Each group has $h\ge(d-4)/4$ directions, and $\frac he\ge\frac{d-4}{12}\ge\frac{d+8}{16}$ for $d\ge40$. \pmark
+
+\textit{Proof of Theorem 2(b).}\ Let $L=\log k\ge2^{56}$ and $d=\ce{R(k)}$. Use Lemma~6 with the $A$ words of Lemma~7 and four markers, so $T=16$. Then $q=d+8<R(k)+9$, $q\ge L$ and $\log q\ge56$. We have to check~\eqref{cond}. First,
+\[ \frac{\log A}B\ge0.7\,(\log q-4)\ge0.65\log q. \]
+Next, $TB=80\cdot2^d\ge80\,kL/\log L$, because $2^{R(k)}=kL/\log L$. The logarithm of the last number is $R(k)+\log80\le1.1L$. As $(\log u)/u$ decreases and $k+4\le2k$,
+\[ \frac{(k+4)\log(TB)}{TB}\le\frac{2k\cdot1.1L\cdot\log L}{80\,kL}\le0.0275\log q. \]
+So the left side of \eqref{cond} is at most $(0.0275+0.5625)\log q+\frac3B<0.65\log q$. \pmark
+
+\parttitle{6}{Six letters suffice for eight cuts}
+\emph{The upper bound in Theorem 3.} We start with arbitrarily long words on nine letters in which two equal blocks of length $r$ always have starting points at a distance of at least $8r$. They exist: this is Dejean's conjecture for nine letters, proved by Moulin-Ollagnier~\cite{9}. The file \lean{eight.txt} contains words $h(0),\dots,h(8)$ of length 200 on six letters. In a word $w$ on nine letters we replace each letter $x$ by $h(x)$. We show that the result $h(w)$ contains no tangram of cut number at most 8.
+
+\lead{Pairs of intervals.} Suppose that $p\le9$ pieces of a tangram form $XX$. The $p-2$ ends of pieces inside the two copies of $X$ together divide $X$ into at most $p-1\le8$ parts. So the tangram is divided into $m\le8$ pairs of equal intervals, and all these intervals are disjoint. We call a word \emph{paired} if it is not empty and has such a division.
+
+\stmt[clay]{LEMMA 8} If two equal blocks of length $r$ in a word $w$ always have a distance of at least $8r$, then no block of $w$ is paired.\upr
+\pf Let the length of the block be $2l>0$, and let the pairs have the lengths $r_1,\dots,r_m$ and the distances $s_1,\dots,s_m$. We have $\sum r_i=l$ and $s_i\ge8r_i$. The sum $\sum r_is_i$ is the sum, over the $l$ pairs of positions that belong together, of the later position minus the earlier one. It is at most $l^2$, which is its value if the first $l$ positions are paired with the last~$l$. So
 \[ l^2\ge\sum_ir_is_i\ge8\sum_ir_i^2\ge\frac{8l^2}m\ge l^2. \]
-Hence equality holds everywhere. Then $m=8$, all $r_i$ are equal, and $s_i=8r_i=l$ for all $i$. So the block consists of two equal halves. But then two equal blocks of length $l$ have the distance $l<8l$, a contradiction.
+Hence equality holds everywhere. Then $m=8$, all $r_i$ are equal, and $s_i=8r_i=l$ for all $i$. So the block consists of two equal halves. But then two equal blocks of length $l$ have the distance $l<8l$, a contradiction. \pmark
 
 \lead{Long blocks of $h(w)$.} The words $h(x)$ have the following property, which is checked by computer. Let $x,y$ be any two letters, the same or not, and let $0\le i<200$. If $i$ is not one of the 16 numbers $0,1,\dots,13,198,199$, then the block of length 11 in $h(x)h(y)$ that starts at the place $i$ of $h(x)$ determines $x$ and $i$. That is, no other choice of $x$, $y$ and $i$, with any $i$ from 0 to 199, gives the same block unless $x$ and $i$ are the same.
 
-Suppose that a block $Z$ of $h(w)$ with more than 176 letters is paired. The positions in $Z$ have at least 177 different remainders modulo 200. Leave out the 16 remainders above, and the remainders of the last ten positions in each of the at most 16 intervals (of all positions, if there are fewer). At most $16+160=176$ are left out, so one remainder $\rho$ is left. Consider the positions in $Z$ with remainder $\rho$. Each of them lies in an interval of the division, together with the next ten positions. The interval with which it is paired has the same block of length 11 at the corresponding place. So the corresponding position also has the remainder $\rho$ and belongs to an image of the same letter of $w$. So the positions with remainder $\rho$ are paired with each other. Reading only these positions, we get from $Z$ a nonempty block of $w$, and from each interval a block of letters of $w$, which may be empty. So this block of $w$ is paired, a contradiction.
+Suppose that a block $Z$ of $h(w)$ with more than 176 letters is paired. The positions in $Z$ have at least 177 different remainders modulo 200. Leave out the 16 remainders above, and the remainders of the last ten positions in each of the at most 16 intervals (of all positions, if there are fewer). At most $16+160=176$ are left out, so one remainder $\rho$ is left. Consider the positions in $Z$ with remainder~$\rho$. Each of them lies in an interval of the division, together with the next ten positions. The interval with which it is paired has the same block of length 11 at the corresponding place. So the corresponding position also has the remainder $\rho$ and belongs to an image of the same letter of $w$. So the positions with remainder $\rho$ are paired with each other. Reading only these positions, we get from $Z$ a nonempty block of $w$, and from each interval a block of letters of $w$, which may be empty. So this block of $w$ is paired, against Lemma~8.
 
-\lead{Short blocks.} A block with at most 176 letters is contained in $h(x)h(y)$ for two letters $x,y$. The program \texttt{check.py} in the same folder goes through all these blocks in which every letter occurs an even number of times. It tries to divide each of them into at most 8 pairs of equal intervals, and finds that this is not possible. So $h(w)$ contains no tangram of cut number at most 8.\pmark
-
-\emph{The lower bound in Theorem 2.} The program \texttt{lower.py} finds all words on four letters without tangrams of cut number at most 6, up to renaming the letters. There are 444 of length 14, 238 of length 15, and none of length 16. An example of length 15 is $010201030102010$. So $t(6)\ge5$. Lean has checked this too.\pmark
+\lead{Short blocks.} A block with at most 176 letters is contained in $h(x)h(y)$ for two letters $x,y$. The program \lean{check.py} goes through all these blocks in which every letter occurs an even number of times. There are 17\,440 different ones. It tries to divide each of them into at most 8 pairs of equal intervals, and finds that this is not possible. So $h(w)$ contains no tangram of cut number at most 8.\pmark
 
 He~\cite{3} used a division into pairs of intervals and a check modulo the length of the code words for five cuts. The proof here is of the same kind.
 
-\parttitle{4}{Questions}
+\parttitle{7}{Four letters}
+\textit{Proof of Theorem 4.}\ By Lemma~1 a word contains a tangram if and only if its walk returns to a vertex. Take the shortest closed part of the walk. It is a cycle in $Q_4$ or a step to and fro, so it has at most 16 letters. We call these blocks the \emph{shortest} tangrams: tangrams that contain no smaller one. Up to renaming there are 963 on four letters. The file \lean{cycles.txt} lists them, each with a division into at most seven pieces that shows that its cut number is at most~6. The program \lean{verify.py} lets words without tangrams grow letter by letter and confirms that the list is complete and that every division is correct. This proves the first two sentences of~(a). The Lean file \lean{FourLetters.lean} proves them again: it contains a division for each of the 11\,337 ways to complete a tangram by adding a letter to one of the 3780 words without tangrams, and Lean's kernel checks this list. The longest words correspond to walks through all 16 vertices, so they have 15 letters. The same program finds 238 of them up to renaming. All of them use all four letters, so there are $24\cdot238=5712$ in all, the number of Hamilton paths of $Q_4$ from a given vertex.
+
+For (b) the program \lean{merged.py} computes the exact cut numbers of the 963 words (Table~2). There are 24 of cut number 6. Then it lets words without tangrams of cut number at most 5 grow. Up to renaming there are 238 of length 15, 20 of length 16, and 16 of each length from 17 to 31. Those of length 31 have the period 16. None can be continued, since a word with period 16 and 32 letters is a square. The first one is
+\begin{center}\word{0102032123031213}\kern1pt\word{010203212303121}.\end{center}
+Every block of 16 letters in such a word is a walk around a Hamilton cycle of $Q_4$, and has cut number exactly~6. In particular, $t(5)\ge5$. \pmark
+
+\begin{center}\small\renewcommand{\arraystretch}{1.1}\begin{tabular}{@{}l@{\hspace{2em}}r@{\hspace{1.5em}}r@{\hspace{1.5em}}r@{\hspace{1.5em}}r@{\hspace{1.5em}}r@{\hspace{1.5em}}r@{\hspace{1.5em}}r@{\hspace{1.5em}}r@{\hspace{2em}}r@{}}\toprule
+{\sffamily\bfseries cut number} & 2 & 4 & 6 & 8 & 10 & 12 & 14 & 16 & {\sffamily all}\\\midrule
+1 & 1 & 1 & 1 & 3 & 5 & 14 & 14 & 16 & 55\\
+3 &  &  & 3 & 9 & 45 & 90 & 60 &  & 207\\
+4 &  &  &  & 17 & 60 & 124 & 112 & 36 & 349\\
+5 &  &  &  &  &  & 86 & 202 & 40 & 328\\
+6 &  &  &  &  &  &  & 4 & 20 & 24\\\bottomrule
+\end{tabular}\end{center}
+\tabcap{2}{The 963 shortest tangrams on four letters, up to renaming, by length and cut number. None has cut number 2: a tangram that needs only two cuts has the form $AABB$, $ABAB$ or $ABBA$, so it is a square or contains a smaller one.}
+
+The lower bound $t(6)\ge5$ in Theorem~3 follows from Theorem~4(a).
+
+The same thing happens for every $q$. Let $k_0(q)$ be the greatest cut number of a shortest tangram on $q$ letters. For $k\ge k_0(q)$ the words without tangrams of cut number at most $k$ are those without any tangram, and the longest have $2^q-1$ letters. By the programs $k_0(2)=1$, $k_0(3)=3$ and $k_0(4)=6$. In general $K(q)<k_0(q)\le2^q-1$: words without any tangram are not arbitrarily long, and the shortest tangrams have at most $2^q$ letters.
+
+\parttitle{8}{Questions}
 \begin{itemize}\setlength{\itemsep}{1pt}
 \item[--] What are $t(6)$, $t(7)$ and $t(8)$? Are five letters enough for six cuts?
-\item[--] What is the next term in Theorem 1? A better lower bound for the number of Hamiltonian cycles would improve ours.
+\item[--] What is the next term in Theorem~1? Does $q\,K(q)/2^q-\frac12\log q$ tend to~$0$, or to another limit between $-\log e$ and $0$?
+\item[--] How large is $k_0(q)$, the number of cuts that suffices for every shortest tangram on $q$ letters?
 \end{itemize}
 
+\parttitle{9}{What is verified}
+\textbf{In Lean.} The proofs use Lean~4.37.1 and only the axioms \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}. The first five are in the folder \lean{lean} of the repository \href{https://github.com/Sinity/words-from-lists}{words-from-lists} and need Mathlib. The file \lean{Check/Tangrams.lean} has all definitions and the first four statements and can be read alone. The file \lean{FourLetters.lean} comes with this paper, uses the same definitions and needs only Lean itself.
+\begin{center}\small\renewcommand{\arraystretch}{1.12}\begin{tabular}{@{}l@{\hspace{2em}}l@{}}\toprule
+{\sffamily\bfseries Lean name} & {\sffamily\bfseries In this paper}\\\midrule
+\lean{CheckTangrams.problem_one} & Corollary, first sentence\\
+\lean{CheckTangrams.finite_gap} & one word of length $2^q$ needs $q>\log k+C$, for large $k$\\
+\lean{CheckTangrams.finite_lead} & Corollary, second sentence\\
+\lean{CheckTangrams.four_letters} & no word of length 16 on four letters for $k\ge6$\\
+\lean{Tangram.Four.sharp} & an example with 15 letters for every $k$\\
+\lean{FourLetters.cheap} & Theorem~4(a), first sentence\\
+\lean{FourLetters.avoids_iff} & Theorem~4(a), second sentence\\
+\lean{FourLetters.longest} & Theorem~4(a), greatest length 15 for each $k\ge6$\\
+\lean{FourLetters.tangram_iff}, \lean{Even.cut} & Lemma~1(a)\\\bottomrule
+\end{tabular}\end{center}
+The tool Comparator compared the first four statements with a file without proofs and checked the proofs with Lean's own kernel and with the independent checker NanoDa. For \lean{FourLetters.lean} this has not been done.
+
+\textbf{Written proofs.} Theorem~1, which is stronger than \lean{finite_lead} by 1 for the lower bound, and Theorem~2. Theorem~1 uses~\eqref{ham}, Lemma~7 the theorem on permanents.
+
+\textbf{Computation.} Theorem~3, upper bound, uses Dejean's conjecture for nine letters (a theorem) and \lean{check.py}. A second program, \lean{nine.py}, without common code, confirms the 16 exceptional places and that none of the 17\,440 blocks can be divided. The number 238 in Theorem~4(a) and all of~(b) are computed by \lean{merged.py}, as are the exact cut numbers; \lean{verify.py} checks \lean{cycles.txt}; \lean{orders.cc}, which tries all cuts and orders, finds the same numbers of words for five cuts. The program \lean{lower.py} searches the words for six cuts directly, and \lean{certificate.py} writes the tree for Lean. Finally, \lean{merged.py} carries out the division of Lemma~3 on 400 random words, tests Lemma~4 on all short words, builds the cycles of Lemma~7 for $5\le d\le9$ and recovers all choices from the words, and checks the explicit inequalities. All programs are in the folder \lean{programs} and run in about three minutes together.
+
+\textbf{What this paper replaces.} The first edition with the same title, which had $(\frac12+o(1))\log q$ in Theorem~1, and the working paper \emph{The cost of avoiding tangrams to bounded additive error}, which is now Theorem~2. New are the additive constant in Theorem~1, Theorem~4 except for the numbers 15 and 238 in~(a), which are in the first edition, and the numbers 31 and 16 in~(b), which are from~\cite{3}, the other entries of Table~1, and Table~2. No statement was withdrawn.
+
 \references
-\bibentry{1}{M. D\k{e}bski, J. Grytczuk, B. Pawlik, J. Przyby\l o, M. \'Sleszy\'nska-Nowak, \href{https://doi.org/10.1007/s00026-024-00736-9}{\emph{Words avoiding tangrams}}, Ann.\ Comb.\ 29 (2025), 905--920; \href{https://arxiv.org/abs/2407.03819}{arXiv:2407.03819}. The question is Problem~1.}
+\bibentry{1}{M. D\k{e}bski, J. Grytczuk, B. Pawlik, J. Przyby\l o, M. \'Sleszy\'nska-Nowak, \href{https://doi.org/10.1007/s00026-024-00736-9}{\emph{Words avoiding tangrams}}, Ann.\ Comb.\ 29 (2025), 905--920; \href{https://arxiv.org/abs/2407.03819}{arXiv:2407.03819}.}
 \bibentry{2}{P. Ochem, T. Pierron, \href{https://arxiv.org/abs/2502.20774}{\emph{4-tangrams are 4-avoidable}}, arXiv:2502.20774 (2025).}
 \bibentry{3}{Z. He, \href{https://doi.org/10.5281/zenodo.24700560}{\emph{Five letters are necessary and sufficient to avoid five-cut tangrams}}, preprint, Zenodo (2026).}
 \bibentry{4}{N. Abdul-Hadi, \href{https://doi.org/10.5281/zenodo.25297251}{\emph{Five letters suffice and are necessary for five-cut tangram avoidance}}, preprint, Zenodo (2026).}
-\bibentry{5}{T. Feder, C. Subi, \href{https://eccc.weizmann.ac.il/report/2007/063}{\emph{Nearly tight bounds on the number of Hamiltonian circuits of the hypercube and generalizations}}, ECCC TR07-063 (2007); \href{https://doi.org/10.1016/j.ipl.2008.10.015}{Inform.\ Process.\ Lett.\ 109 (2009), 267--272}.}
-\bibentry{6}{J. Moulin-Ollagnier, \href{https://doi.org/10.1016/0304-3975(92)90264-G}{\emph{Proof of Dejean's conjecture for alphabets with 5, 6, 7, 8, 9, 10 and 11 letters}}, Theoret.\ Comput.\ Sci.\ 95 (1992), 187--205.}
-\bibentry{7}{Sinity, \href{https://github.com/Sinity/words-from-lists/blob/main/papers/tangrams/explicit-bounds.pdf}{\emph{The cost of avoiding tangrams to bounded additive error}}, working paper (2026).}
+\bibentry{5}{Sinity, \href{https://sinity.github.io/math/preprints/hypercube/hamilton-cubes.pdf}{\emph{Counting Hamilton cycles in the hypercube up to a bounded additive term}}, preprint (2026).}
+\bibentry{6}{T. M\"utze, \href{https://www.combinatorics.org/ojs/index.php/eljc/article/view/ds26}{\emph{Combinatorial Gray codes -- an updated survey}}, Electron.\ J.\ Combin., Dynamic Survey DS26. Knuth's bound is from \emph{The Art of Computer Programming}, Volume 4A, Section 7.2.1.1, Exercise~47.}
+\bibentry{7}{T. Feder, C. Subi, \href{https://eccc.weizmann.ac.il/report/2007/063}{\emph{Nearly tight bounds on the number of Hamiltonian circuits of the hypercube and generalizations}}, ECCC TR07-063 (2007); \href{https://doi.org/10.1016/j.ipl.2008.10.015}{Inform.\ Process.\ Lett.\ 109 (2009), 267--272}.}
+\bibentry{8}{L. Gurvits, \href{https://arxiv.org/abs/math/0504397}{\emph{A proof of hyperbolic van der Waerden conjecture: the right generalization is the ultimate simplification}}, arXiv:math/0504397 (2005). See (12) in version 3.}
+\bibentry{9}{J. Moulin-Ollagnier, \href{https://doi.org/10.1016/0304-3975(92)90264-G}{\emph{Proof of Dejean's conjecture for alphabets with 5, 6, 7, 8, 9, 10 and 11 letters}}, Theoret.\ Comput.\ Sci.\ 95 (1992), 187--205.}
 
-\provenance{Sinity directed the project. OpenAI Codex agents (GPT-6.3 Astra) found the arguments and wrote the programs and most of the Lean proofs. Claude (Opus 5.6, Anthropic) wrote the paper and the Lean proof of $t(6)\ge5$, simplified Section 2 with the theorem of Feder and Subi, and checked the proofs. No human mathematical review is claimed. We searched for earlier results on 27 and 28 December 2026, on the web and in the Zenodo records; the search was not exhaustive.}
+\provenance{Sinity directed the project. OpenAI Codex agents found the arguments and wrote most of the programs and most of the Lean proofs, among them those of the first two papers. Anthropic Claude wrote the first edition and the Lean proof of $t(6)\ge5$, merged the papers, joined the two counting arguments in Lemmas 5 and~6, and added Theorem~4(b), Table~2 and the programs \lean{merged.py} and \lean{FourLetters.lean}. No human mathematical review is claimed. We searched for earlier results on 27 and 28 December 2026, on the web and in the Zenodo records; the search was not exhaustive.}
 \end{document}

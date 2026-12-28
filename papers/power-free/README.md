@@ -1,5 +1,7 @@
 # Power-free words from lists
 
+> This paper is now part of [*Constant lists leave the fewest power-free words*](../lists/), which treats squares and higher powers together. This page, the PDF and the registered copies stay as they were.
+
 [Paper (PDF)](power-free-lists.pdf) · [Statements and definitions with proofs](../../lean/Check/PowerFree.lean) · [Statements only](../../lean/Challenge/PowerFree.lean) · [Hexagon 2612.06314](https://hexagonmath.org/2612.06314) · [Diderot](https://projectdiderot.com/papers/ed498157-008e-40bb-b010-58fc57a5d281)
 
 A word is *cube-free* if no block stands three times in a row: `0010011` is cube-free, `01000` is not. Suppose that at every step someone offers a list of *q* letters, which may depend on everything written so far, and the next letter must come from the list. Which lists leave the fewest cube-free words?

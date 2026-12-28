@@ -1,5 +1,7 @@
 # The price of the first change
 
+> This note is now Theorem 3 of [*Constant lists leave the fewest power-free words*](../lists/).
+
 The [paper](square-free-large-lists.pdf) shows that among all lists of *q* letters constant lists leave the fewest square-free words. How many more words are there if the lists are constant for some time and then change?
 
 **Theorem.** Let *q* ≥ 4 and 1 ≤ *s* < *n*. Before each of the first *s* letters the same list *B* is offered. The next list is *L*, whatever has been written so far, and *r* letters of *B* are missing in it. The lists after that are arbitrary and may depend on the word. All lists have *q* letters. Then the number of square-free words of length *n* is at least

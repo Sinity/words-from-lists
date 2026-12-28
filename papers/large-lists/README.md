@@ -1,5 +1,7 @@
 # Square-free words from large lists
 
+> This paper is now part of [*Constant lists leave the fewest power-free words*](../lists/), which treats squares and higher powers together. This page, the PDF and the registered copies stay as they were.
+
 [Paper (PDF)](square-free-large-lists.pdf) · [Statements and definitions with proofs](../../lean/Check/LargeLists.lean) · [Statements only](../../lean/Challenge/LargeLists.lean) · [Provenance](formalization.yaml)
 
 [Hexagon 2612.06026](https://hexagonmath.org/2612.06026) · [Diderot](https://projectdiderot.com/papers/bc0f4e9c-521e-4098-82bb-c8727959b9c5) · [Palomar registry entry](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000019&version=1)
