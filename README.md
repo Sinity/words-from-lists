@@ -18,7 +18,7 @@ Words of length two; dashed branches end in a square. Left: always the letters 0
 | [**Square-free words that survive deletions**](papers/deletions/) ([PDF](papers/deletions/words-with-deletions.pdf)) | How many letters must be offered at every step, so that no square appears even after any *k* letters are deleted: five for *k* = 1, *k* + 14 for every *k*, and never as few as *k* + 2. | seven theorems: [`Check/Deletions`](lean/Check/Deletions.lean) | |
 | [**Words that avoid tangrams**](papers/tangrams/) ([PDF](papers/tangrams/words-that-avoid-tangrams.pdf)) | A different question about words: how many letters are needed to avoid every block that at most *k* cuts turn into a square *XX*. Asymptotically log *k* + log log *k* − log log log *k* + 1, rounded up; so log *k* + *C* is not enough. | *t*(6) ≥ 5, and a weaker lower bound that answers the question: [`Check/Tangrams`](lean/Check/Tangrams.lean) | |
 | [**Many internal extensions can lead to a finite nonchalant sequence**](papers/nonchalant-seeds/) ([PDF](papers/nonchalant-seeds/nonchalant-seeds.pdf)) | Every internal gap of `2012` admits a letter, yet the rightmost insertion rule stops after 21 steps. The empty start remains open. | [Short counterexample](papers/nonchalant-seeds/Endpoint.lean), written proof and [finite checks](papers/nonchalant-seeds/check.py) for the families | Research preprint |
-| [**Rotation at every stopping time in permutation Penney games**](papers/rotation/) ([PDF](papers/rotation/rotation-race.pdf)) | Moving the last rank to the front wins more often at every stopping time after the first window. Answers Choudhury’s Question 7.1. | Written proof, [exact Python checks](papers/rotation/check.py) and [Lean for early times and an overlap criterion](papers/rotation/Rotation.lean) | Research preprint |
+| [**Races between order patterns**](papers/races/) ([PDF](papers/races/races.pdf)) | Two players wait for order patterns in a stream of random numbers. The paper finds the best reply to every pattern. Moving the last entry to the front wins more often than it loses at every stopping time after the first window. Answers Problem 6.2 of Elizalde and Lin and Choudhury’s Question 7.1. | Written proofs and [exact Python checks](papers/races/programs/). Lean checks [steps of both proofs](papers/races/README.md#what-is-verified) | Research preprint. Replaces [the best reply](papers/best-reply/) and [the rotation race](papers/rotation/) |
 
 Each folder in [`papers`](papers/) has the paper and a page that explains the result, the proof and any Lean statements.
 
@@ -64,11 +64,3 @@ Each paper had a repository of its own until December 2026: `square-free-lists`,
 Sinity directed the projects. OpenAI Codex and Anthropic Claude agents found the arguments and wrote the Lean proofs, the programs and the papers; the page of each paper says who did what, and names the sources. No human mathematical review is claimed.
 
 The repository is licensed under [Apache-2.0](LICENSE). The papers are also available under CC BY 4.0. [NOTICE](NOTICE) names the material by others. To cite a paper, see [CITATION.cff](CITATION.cff).
-
-## The best reply in the permutation Penney game
-
-[Paper](papers/best-reply/best-reply.pdf) · [LaTeX](papers/best-reply/best-reply.tex) · [Certificate](papers/best-reply/check.py)
-
-For each opening permutation of length at least three, the paper gives the unique reply maximizing the unconditional chance of winning under independent, identically distributed continuous observations. The exceptional families are in Section 1. The earlier rotation paper compares two fixed patterns at each stopping time.
-
-This is a computer-assisted proof developed and checked by AI systems under Sinity’s direction. No Lean verification or human peer review. Run `python3 -IB check.py` from `papers/best-reply` with CPython 3.14 for the finite cases and boundary inequalities. The proof for unbounded lengths also uses the written overlap arguments. Build the paper with three pdfLaTeX runs using TeX Live 2025.
