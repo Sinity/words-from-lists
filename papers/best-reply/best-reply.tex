@@ -1,0 +1,288 @@
+\documentclass[11pt,a4paper]{article}
+\makeatletter
+% sinity-paper.sty: shared style of the Sinity mathematics papers. 2026-12-22.
+% Plain pdfLaTeX, two runs. Fonts: newpx (Pagella), Source Sans Pro, both in TeX Live.
+% Usage: \documentclass[11pt,a4paper]{article} \usepackage{sinity-paper}
+% See README.md beside this file for the commands. `inline.py` makes one self-contained .tex file.
+% --- reproducible PDF
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+% --- page and fonts
+\usepackage[T1]{fontenc}
+\usepackage[top=25.5mm,bottom=25mm,left=30mm,right=27mm,headheight=24pt,headsep=20pt,footskip=32pt]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{newpxtext,newpxmath}
+\newcommand*{\SourceSansPro@scale}{0.94}% select T1 directly, no LY1 encoding needed
+\renewcommand*{\sfdefault}{SourceSansPro-TLF}
+\usepackage{microtype}
+\usepackage{tikz,fancyhdr,needspace,booktabs,array}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{colorlinks=true,urlcolor=jade,linkcolor=jade,citecolor=jade,
+  hypertexnames=false,pdfauthor={Sinity},pdfdisplaydoctitle=true}
+\urlstyle{same}
+\DeclareUnicodeCharacter{2115}{\ensuremath{\mathbb{N}}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2200}{\ensuremath{\forall}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{27E8}{\ensuremath{\langle}}
+\DeclareUnicodeCharacter{27E9}{\ensuremath{\rangle}}
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+% --- colours. jade: links, labels, marked objects. clay: second kind, or "not in Lean".
+\definecolor{ink}{HTML}{152B38}
+\definecolor{bodyink}{HTML}{17232B}
+\definecolor{jade}{HTML}{006F68}
+\definecolor{clay}{HTML}{994925}
+\definecolor{plum}{HTML}{6A4C93}
+\definecolor{muted}{HTML}{4B626B}
+\definecolor{thinrule}{HTML}{B9CDCC}
+\definecolor{sea}{HTML}{D9EFEB}
+\definecolor{paper}{HTML}{F0F5F5}
+\definecolor{warm}{HTML}{F9E5D8}
+\definecolor{amber}{HTML}{FFF4DC}
+\colorlet{lacquer}{clay}\colorlet{wash}{paper}
+% --- paragraphs and displays
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.2pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{3em}
+\setlength{\jot}{4pt}
+\renewcommand{\baselinestretch}{1.04}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{7pt plus 1.5pt minus 1.5pt}%
+  \setlength{\belowdisplayskip}{7pt plus 1.5pt minus 1.5pt}%
+  \setlength{\abovedisplayshortskip}{4pt plus 1pt minus 1pt}%
+  \setlength{\belowdisplayshortskip}{7pt plus 1.5pt minus 1.5pt}%
+  \color{bodyink}}
+\clubpenalty=10000 \@clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000 \brokenpenalty=7500
+\raggedbottom
+% --- small building blocks
+\newcommand{\smallcapline}[1]{{\sffamily\bfseries\fontsize{8.4}{10}\selectfont\textls[120]{#1}}}
+\newcommand{\orient}[1]{\textcolor{jade}{\smallcapline{#1}}}
+\newcommand{\hairline}{\par\nointerlineskip{\color{thinrule}\hrule height .45pt}\nointerlineskip}
+\newcommand{\masthead}[1]{{\color{muted}\sffamily\fontsize{9.2}{11}\selectfont #1}}
+\newcommand{\slashsep}{\hspace{1.2em}\textcolor{thinrule}{/}\hspace{1.2em}}
+\newcommand{\bd}[1]{\textbf{\color{ink}#1}}
+\newcommand{\lead}[1]{\par\noindent\bd{#1}\enspace}
+\newcommand{\word}[1]{\textnormal{\texttt{#1}}}
+\newcommand{\lean}[1]{\leavevmode{\ttfamily\small\detokenize{#1}}}% Lean names, _ allowed
+% material at the end of the last line, or on a line of its own if it does not fit
+\newcommand{\flushend}[1]{\unskip\nobreak\hfil\penalty50\hskip1em\hbox{}\nobreak\hfil\hbox{#1}%
+  {\parfillskip=0pt\finalhyphendemerits=0\par}}
+\newcommand{\pmark}{\flushend{\textcolor{jade}{$\blacksquare$}}}
+\let\sq\pmark
+% --- opening block. \papertitle[size]{title, \\ allowed}{credit line}
+\newcommand{\@field}{}\newcommand{\field}[1]{\renewcommand{\@field}{#1}}
+\newcommand{\@short}{}\newcommand{\shorttitle}[1]{\renewcommand{\@short}{#1}}
+\newcommand{\@version}{}\newcommand{\version}[1]{\renewcommand{\@version}{#1}}
+\newcommand{\@pdate}{}\newcommand{\paperdate}[1]{\renewcommand{\@pdate}{#1}}
+\newcommand{\@flinks}{}\newcommand{\footlinks}[1]{\renewcommand{\@flinks}{#1}}
+\newcommand{\papertitle}[3][30]{\thispagestyle{opening}\pdfbookmark[0]{\@short}{title}%
+  {\fontsize{#1}{\fpeval{1.14*#1}}\selectfont\bfseries\color{ink}#2\par}\vspace{8pt}%
+  {\sffamily\color{ink}\large\bfseries Sinity\par}%
+  {\sffamily\small\color{muted}#3\par}\vspace{9pt}}
+\AtEndDocument{\label{lastpage}}
+% --- running heads
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{jade}\smallcapline{SINITY}}
+\fancyhead[R]{\masthead{\@short}}
+\fancyfoot[L]{\masthead{\ifx\@flinks\@empty\else\@flinks\slashsep\fi\@pdate}}
+\fancyfoot[R]{\masthead{\textbf{\textcolor{ink}{\thepage}}\hspace{.6em}/\hspace{.6em}\pageref*{lastpage}}}
+\renewcommand{\headrulewidth}{.4pt}\renewcommand{\footrulewidth}{0pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{thinrule}\leaders\hrule height .4pt\hfill}}
+\fancypagestyle{opening}{%
+  \fancyhead[L]{\color{jade}\smallcapline{\@field}}%
+  \fancyhead[R]{\masthead{\ifx\@version\@empty\else\@version\slashsep\fi\@pdate}}%
+  \fancyfoot[L]{\masthead{\@flinks}}}
+% --- headings. \parttitle{number}{title} sets the label sec:number
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{-10pt plus -3pt minus -2pt}{2.6pt}%
+  {\color{jade}\sffamily\bfseries\fontsize{12.6}{15.5}\selectfont}}
+\newcommand{\parttitle}[2]{\Needspace{7\baselineskip}\par\addvspace{16pt}%
+  \phantomsection\def\@currentlabel{#1}\label{sec:#1}\pdfbookmark[1]{#1\space\space#2}{sec:#1}%
+  {\color{ink}\fontsize{18}{22}\selectfont\bfseries
+  \noindent\llap{\textcolor{jade}{\fontsize{15}{18}\selectfont #1}\hspace{11pt}}#2\par}%
+  \nobreak\vspace{1.5pt}\@afterheading}
+\let\stitle\parttitle
+% --- statements. Headline results in a box; the others run in, with Lean names at the end
+\newcommand{\thmbox}[2]{\par\vspace{10pt}\hairline\vspace{7pt}\orient{#1}\par\nobreak{#2\par}\vspace{7pt}\hairline\vspace{7pt}}
+\newcommand{\@leansmall}[1]{{\ttfamily\detokenize{#1}}}
+\newcommand{\@endtag}{}
+\newcommand{\stmt}[2][jade]{\par\if@nobreak\vspace{2pt}\nobreak\else\Needspace{3\baselineskip}\addvspace{7pt}\fi\gdef\@endtag{}%
+  \noindent\textcolor{#1}{\smallcapline{#2}}\quad\ignorespaces}
+\newcommand{\thm}[2]{\stmt{THEOREM #1}\gdef\@endtag{\@leansmall{#2}}}
+\newcommand{\lem}[2]{\stmt{LEMMA #1}\gdef\@endtag{\@leansmall{#2}}}
+\newcommand{\cathm}[1]{\stmt[clay]{COMPUTER-ASSISTED THEOREM #1}}
+\newcommand{\wthm}[1]{\stmt[clay]{THEOREM #1}\gdef\@endtag{\textcolor{clay}{\sffamily written proof, not formalized}}}
+\newsavebox{\@tagbox}
+\newcommand{\upr}{\ifx\@endtag\@empty\par\else
+  \sbox{\@tagbox}{\footnotesize\color{muted}[\@endtag]}%
+  \ifdim\wd\@tagbox>\linewidth\par{\raggedleft\footnotesize\color{muted}[\@endtag]\par}%
+  \else\flushend{\usebox{\@tagbox}}\fi\fi\gdef\@endtag{}\addvspace{3pt}}
+\newcommand{\leanend}[1]{\flushend{\footnotesize\color{muted}[\@leansmall{#1}]}}% inside \thmbox
+\newcommand{\pf}{\par\noindent\textit{Proof.}\ \ignorespaces}
+\newcommand{\pfs}{\par\noindent\textit{Proof sketch.}\ \ignorespaces}
+\renewcommand{\tagform@}[1]{\maketag@@@{\color{jade}\sffamily\small(\ignorespaces#1\unskip\@@italiccorr)}}
+% --- captions, notes, lists
+\newcommand{\figcaption}[2]{\par\vspace{2pt}{\small\bd{Figure #1.}\enspace #2\par}\vspace{5pt}}
+% \fig{number}{picture}{caption}: picture and caption never part. Prefer it to \figcaption.
+\newcommand{\fig}[3]{\par\addvspace{9pt}\noindent\begin{minipage}{\linewidth}{\centering #2\par}\vspace{7pt}%
+  {\small\bd{Figure #1.}\enspace #3\par}\end{minipage}\par\addvspace{9pt}}
+\newcommand{\tabcap}[2]{\par\nobreak\vspace{2pt}{\small\bd{Table #1.}\enspace #2\par}\vspace{5pt}}
+% what Lean checked: rows  \lean{names} & Theorem 1.1 \\   The option replaces the first heading.
+\newenvironment{leantable}[1][Lean name]{\par\addvspace{6pt}\noindent\begin{minipage}{\linewidth}\centering\small
+  \renewcommand{\arraystretch}{1.12}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.77\linewidth}@{\hspace{4mm}}l@{}}\toprule
+  {\sffamily\bfseries #1}&{\sffamily\bfseries In this paper}\\\midrule}{\bottomrule\end{tabular}\end{minipage}\par\addvspace{8pt}}
+\newcommand{\notebox}[2]{\par\addvspace{4pt}\begingroup\setlength{\fboxsep}{6pt}\noindent
+  \colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep}{\small #2}}\endgroup\par\addvspace{4pt}}
+\newcommand{\entry}[2]{\par\noindent\hangindent=1.7em\hangafter=1%
+  \makebox[1.7em][l]{\textcolor{jade}{\sffamily\bfseries #1}}#2\par}
+% --- references. \bibentry{key}{text}; \cite{key}, \cite{a,b} (no spaces), \cite[Section 3]{key} link to it
+\newlength{\bibwidth}\setlength{\bibwidth}{1.7em}
+\newcommand{\references}{\par\addvspace{14pt}\Needspace{6\baselineskip}\hairline\vspace{7pt}%
+  \phantomsection\pdfbookmark[1]{References}{refs}\orient{REFERENCES}\par\nobreak}
+\newcommand{\bibentry}[2]{{\small\emergencystretch=3em\par\noindent\hangindent=\bibwidth\hangafter=1%
+  \hypertarget{bib:#1}{\makebox[\bibwidth][l]{\textcolor{jade}{\sffamily\bfseries #1}}}#2\par}}
+\renewcommand{\cite}[2][]{\textcolor{jade}{[\def\@sep{}\@for\@k:=#2\do{\@sep\def\@sep{,\,}%
+  \hyperlink{bib:\@k}{\@k}}%
+  \if\relax\detokenize{#1}\relax\else, #1\fi]}}
+\newcommand{\provenance}[1]{\par\addvspace{12pt}\Needspace{4\baselineskip}\hairline\vspace{7pt}{\sffamily\small\color{muted}\bd{Provenance.} #1\par}}
+% --- tiles. \pinwheel{x}{y}{cell side}{centre side}
+\newcommand{\pinwheel}[4]{%
+  \pgfmathsetmacro{\ga}{(#3-#4)/2}\pgfmathsetmacro{\gb}{\ga+#4}
+  \draw[white,line width=.9pt] (#1+\gb,#2)--++(0,\ga) (#1+#3,#2+\gb)--++(-\ga,0) (#1+\ga,#2+#3)--++(0,-\ga) (#1,#2+\ga)--++(\ga,0);
+  \fill[ink] (#1+\ga,#2+\ga) rectangle ++(#4,#4);}
+% --- words. \offer{history}{0/x,1/x,2/o}: letters offered after a word; o continues, x completes a forbidden power
+\newcommand{\offer}[2]{\begin{tikzpicture}[x=9mm,y=1mm,baseline=0]
+  \foreach \l/\k [count=\i] in {#2} {\global\let\offern\i}
+  \coordinate (r) at ({(\offern+1)/2},15);
+  \foreach \l/\k [count=\i] in {#2} {\if x\k
+      \draw[clay,line width=.7pt,densely dashed] (r)--(\i,3.2);\draw[clay,line width=.7pt,fill=white] (\i,0) circle[radius=2.5mm];
+      \node[inner sep=0pt,text=clay] at (\i,0) {\small\word{\l}};
+    \else\draw[jade,line width=.8pt] (r)--(\i,3.2);\fill[jade] (\i,0) circle[radius=2.6mm];
+      \node[inner sep=0pt,text=white] at (\i,0) {\small\word{\l}};\fi}
+  \fill[ink] (r) circle[radius=.8mm];\node[anchor=south,inner sep=5pt] at (r) {\word{#1}};
+\end{tikzpicture}}
+\makeatother
+\hypersetup{pdftitle={The best reply in the permutation Penney game}}
+\shorttitle{The best reply in the permutation Penney game}
+\field{PROBABILITY}\version{Research preprint}\paperdate{28 December 2026}
+\begin{document}
+\papertitle[25]{The best reply in the\\permutation Penney game}{AI systems developed the proofs and text under Sinity's direction.}
+{\small\lead{Abstract.} Two players wait for competing order patterns in independent continuous observations. For every opening pattern we determine the unique reply maximizing the probability of winning. Beyond length five, moving the last rank to the front is optimal except for two starts at even lengths and four at odd lengths. We compare renewal rates using short overlaps and certify the remaining finite cases by integer arithmetic.\par}
+\parttitle{1}{The question and the rule}
+
+\href{https://dmtcs.episciences.org/articles/18715/download#page=23}{Elizalde and Lin, Problem 6.2, p. 23} ask for an optimal response to every starting permutation. Read iid observations from a common continuous law. Each player names a different order pattern of length k $\ge$ 3. The first matching consecutive window wins. We maximize the second player's \textbf{unconditional} win probability.
+
+Write A for the first pattern, R for its last-to-front rotation, and C(b) for the permutation with first rank b whose suffix has the order of the first k$-$1 entries of A. Thus R = C($a_k$). Complement means replacing every rank i by k+1$-$i, leaving positions fixed.
+
+\textbf{Theorem.} The optimum is unique. Play R except for the following inputs and their complements. For a complemented input, complement the indicated output.
+
+\begin{center}\small\begin{tabular}{lll}\toprule
+ Length  &  A  &  Best reply \\\midrule
+ 4  &  2341  &  2134 \\
+ 5  &  23451  &  21345 \\
+ 5  &  14253  &  12435 \\
+ k $\ge$ 6  &  M = (2,3,$\ldots$,k,1)  &  C(k) \\
+ k = 2m+1 $\ge$ 7  &  Z = (1,m+2,2,m+3,$\ldots$,m,2m+1,m+1)  &  C(m+2) \\
+\bottomrule\end{tabular}\end{center}
+
+At k = 3 always rotate. In particular for k $\ge$ 6 just two inputs at even lengths and four at odd lengths have a better reply than rotation. For instance 12435 answers 14253 by prepending rank 1 to an order of type 1324. At k = 3 the best reply 321 to 213 has suffix 21 as required. Every optimal reply is a predecessor C(b).
+
+\parttitle{2}{Comparing games of different duration}
+
+The cut before the final window and the gap counts in \href{https://github.com/Sinity/words-from-lists/blob/f0d4217acac63ef7760892e527b3a28936297c57/papers/rotation/rotation-race.tex#L49-L100}{Rotation at every stopping time, §§2–3} motivate this proof. \href{https://arxiv.org/pdf/2611.28063}{Choudhury, §§3–4} develops signed clusters and proves that rotation beats A. We need to compare two different pairs of targets. The normalizing constants need not agree.
+
+Fix a race A,B. Start at the first possible window. On a miss advance one start. On a hit accept that window and advance k starts. The successive accepted hits are independent races, as each reads fresh observations. Their cycle lengths have the law of the first hitting time T measured in observations. Its mean is finite by disjoint windows. Conditional on a prescribed final window V $\in$ \{A,B\}, let the scan begin d starts before that window. The acceptance probabilities, averaged over d = 0,$\ldots$,N$-$1, tend to
+
+\[p_V=k!\,\Pr(V\text{ wins})/\mathbb E T.\]
+
+Indeed the expected number of accepted V starts among the first N, divided by N, is exactly this average divided by k!. By the strong law applied to the cycle lengths and the winner indicators the frequency tends almost surely to P(V wins)/E T. The counts using starts or completed windows differ by at most one. Bounded convergence gives the assertion. Consequently $p_B$/$p_A$ is the winning odds and can be compared across games.
+
+Use $w_j$ = k!/(k+j)!, u = $w_1$. Count orders on k+j positions with U first and V last by $N_j$(U,V). The shared k$-$j positions must have the same order. Their increasing order gives gaps, including the ends. For $\alpha_i$ left-only and $\beta_i$ right-only entries in gap i the count is $\prod_i\binom{\alpha_i+\beta_i}{\alpha_i}$. It is at most $H_j$ = $\binom{2j}{j}$, and at most $H_j$/2 when the vectors differ, by also counting choices with $\alpha$ and $\beta$ swapped. The vectors determine the exclusive rank sets. Thus every self-overlap has the half bound at 1 $\le$ j $<$ k, as does A$\to$R until j = k$-$1 since its exclusive sets are A[1..j] and A[k$-$j..k$-$1].
+
+Let $D_j$(U,V) count only those orders with \textbf{no} A or B strictly between the two hits. Write $d_j$(V) = $D_j$(A,V)+$D_j$(B,V). For 1 $\le$ t $<$ k,
+
+\[1-\sum_{j=1}^{k-1} d_j(V)w_j\le p_V\le 1-\sum_{j=1}^t d_j(V)w_j+2t/k!.\tag{1}\]
+
+Condition on V. The sum through t is the probability of some hit in the preceding t starts, partitioned by nearest hit. No hit in the preceding k$-$1 guarantees acceptance. A hit within distance t guarantees rejection unless some hit at distance k through k+t$-$1 blocked the earliest hit among the preceding t and still allowed V. In detail, if V is accepted, \emph{every} hit within distance t had to be skipped by an accepted hit at distance at least k, at most t+k$-$1. Those k-window tests are disjoint from V in observations, so the union bound gives the error. This works at every sufficiently late start, hence in the average. One may replace D by N in any lower bound for p.
+
+\parttitle{3}{Which patterns lose the first-order advantage?}
+
+At shift one U$\to$A is possible precisely for U = C(b). The count is two at b = $a_k$, one otherwise. A self-overlap at one means monotonicity. There are exactly two ways R can have an incoming overlap at one.
+
+\par\noindent\textbullet\quad R monotone gives M or its complement.
+\par\noindent\textbullet\quad A$\to$R at one says that the order of R[1..k$-$1] agrees with R[3..k] followed by $R_1$. In the extended list X = ($R_1$,$\ldots$,$R_k$,$R_1$) this is order period two, meaning comparisons are preserved on shifting both indices by two whenever possible. Each parity subsequence is strictly monotone. Even k would repeat $R_1$ in one such subsequence. For odd k complement if needed so the odds increase. Then $X_k$ $>$ $X_{k+1}$, hence $X_1$ $>$ $X_2$ by period two. The evens therefore increase to $X_1$. Ordering these two chains gives exactly Z. Conversely these orders give the overlap.
+
+For the next argument, an order period j implies period j of the string of successive up/down signs. Periods 1 and 2, 2 and 3, or 3 and 4 together force constant signs on strings of lengths at least 2, 4 or 6 respectively. This follows by connecting indices differing by either period on the initial segment of the indicated length, then extending. A$\to$R at j implies order period j+1 of R, by dropping the final $R_1$. If C = C(b), then C$\to$A at j $\ge$ 2 implies order period j$-$1 of A[1..k$-$1], by dropping the first letter of C before reading the overlap.
+
+\parttitle{4}{Ordinary starts, k $\ge$ 7}
+
+Exclude M, Z and complements. Compare R against any other C $\ne$ A. Put s = $N_1$(A,A) and c = $N_1$(C,A) $\in$ \{0,1\}. In the rotation race (1) gives $p_A$ $\le$ 1$-$(2+s)u+2/k!. Bound $p_R$ from below by 1$-$L where L counts incoming overlaps AR, RR at shifts $\ge$ 2 with weights $w_j$. In the challenger race bound $p_A$ from below by 1$-$(s+c)u$-$J with J counting incoming overlaps AA, CA at shifts $\ge$ 2. Use $p_C$ $\le$ 1. It suffices that
+
+\[L+J+2/k!<(2-c)u.\tag{2}\]
+
+Indeed multiplying the two lower bounds gives at least 1$-$L$-$(s+c)u$-$J, strictly above the rotation denominator. All lower bounds used this way are positive by (2). Two letters like AR indicate the ordered overlap A$\to$R.
+
+\textbf{Shift two.} At most one of AA, RR, AR is possible. AR forces period 3 of R, incompatible with RR or with period 2 on the tail R[2..k] from AA, since either makes R monotone. If both AA and RR hold, order period 2 holds on X except possibly the comparison of the two ends of its length k$-$1 prefix after shifting. Consecutive comparisons and comparisons at distance two nevertheless repeat with period two, because each such comparison and its shift lie in one of the two windows. The two-chain argument above uses only those comparisons. It forces Z or its complement, excluded.
+
+For c = 0 add at most 6 from CA, giving at most 9 in total. For c = 1, if CA is possible then A[1..k$-$1] is monotone. This makes AR and RR impossible as R has a monotone tail, and AA is possible only for monotone A, when $D_2$(A,A) = 0 by the intervening hit. Orient the prefix increasingly. Since A is not M its last value is not 1. Both exclusive right entries are above the least shared entry. At least one exclusive left entry is below it, since the tail of C is increasing. So CA contributes at most 3. This proves a combined bound of 3 for c = 1.
+
+\textbf{Shift three.} AR and RR cannot both occur, by periods 4 and 3 of R. They contribute at most 10 together. For c = 1 simultaneous AA and CA would give periods 3 and 2 of the prefix of A, forcing A monotone by extension using period 3. Again the direct AA count is zero. Thus the total for c = 1 is at most 30. For c = 0 use 40.
+
+\textbf{Remaining shifts.} AA and RR each cost half and the two other terms at most one $H_j$ each. Starting at j = 4 the ratio of successive $H_j$$w_j$ is at most 4/(k+5). Dividing (2) by u, the left side for c = 1 is at most
+
+\[\frac39+\frac{30}{9\cdot10}+\frac{210}{9\cdot10\cdot11}\frac{1}{1-4/12}+\frac{16}{7!}<1.\]
+
+For c = 0 replace 3 and 30 by 9 and 40, giving less than 2. All bounds decrease with k.
+
+\parttitle{5}{Exceptional starts, k $\ge$ 32}
+
+Orient M or Z as displayed in the table. Write B for the proposed best reply. These starts and B are nonmonotone. In both cases B$\to$A contributes one at shift one. There is no incoming overlap to B through shift four. For M the prefix of B starts with a descent followed by ascents, whereas long proper suffixes of A end with the only descent and those of B increase. For Z the prefix of B starts high, low, high, with the first high \textbf{larger} than the second. In every proper suffix of A or B of length at least three, a high start has its next high larger still.
+
+A challenger C with no shift-one overlap into A loses immediately by (2) with right side u, using the same product argument with B in place of R. The sum of all four weighted tails starting at two divided by u is at most 24/34 divided by (1$-$4/35), leaving room for 2/k!. Consider only C(b) now.
+
+\textbf{M.} The shared increasing segment at shift two from B into A has one exclusive entry from each side below it and one from each above. All four merges work. The middle window increases, so none is spoiled. For b $\ne$ 1,k both left-only entries are below the largest shared entry, giving at most three merges. For b = 1 the response is R. At shift two the intervening window is R, so the direct count vanishes. AA is impossible at shifts two and three.
+
+\textbf{Z.} The two-step AA overlap has two merges. The exclusive entries occupy the bottom and middle on the left and the middle and top on the right. Every middle window is R, so both count unless b = m+1, in which case neither counts. No C(b)$\to$A is possible at two, since the shared parts begin with opposite comparisons. At three AA is impossible for the same reason.
+
+Here is the decisive third coefficient. In C(b) write the tail in the order $L_1$,$H_1$,$\ldots$,$L_m$,$H_m$ with the L's increasing below all increasing H's. At shift three the shared string is $L_2$,$H_2$,$\ldots$,$L_m$,$H_m$. The three new entries are l,h,l${}^\prime$ with $L_m$ $<$ l $<$ l${}^\prime$ $<$ $H_2$ and h $>$ $H_m$. The missing $L_1$ is below all shared entries and $H_1$ lies in the middle gap. The intermediate window starting at $L_1$ is A exactly when l $<$ $H_1$. Hence a direct merge requires $H_1$ $<$ l $<$ l${}^\prime$. That window cannot be C(b) because its second entry exceeds its third. The other intermediate window starts at $H_1$ and cannot be A. Under the required inequality its first entry has rank m, so it cannot be B.
+
+When b = m+2 the initial entry of B lies between $H_1$ and $H_2$. It has exactly three positions relative to l,l${}^\prime$. All work. For b = m+1 the initial entry is below $H_1$, giving at most one possibility. For b = k the initial entry competes with h, giving two. In all other cases it is outside the available insertion intervals for l,l${}^\prime$,h, giving at most one. Thus B gains at least one unit of $w_3$ against every nonrotated alternative. At shift four CA is impossible by the first comparison and AA costs at most six, by interleaving two left and two right entries in the middle gap.
+
+\textbf{Comparison with errors.} Let L bound the loss of B from later shifts and J the remaining incoming loss into A in the challenger race. Put e = 8/k!, an upper bound on the total corrections when using (1) through at most three shifts on one side and one on the other. The following bounds hold at 32 and improve thereafter. The two self-overlaps permit the common cap 3$H_j$, and 3.5$H_j$ also suffices.
+
+\par\noindent\textbullet\quad Against nonrotations for M use $p_A$ $\le$ 1$-$u$-$4$w_2$+4/k! in the B race, and $p_A$ $\ge$ 1$-$u$-$3$w_2${}$-$J against C. Thus L+J+e $<$ $w_2$ suffices. At three use 20 for CA, then 3.5$H_j$. In units $w_2$ the bound is at most 20/35 + 245/(35$\cdot$36)/(1$-$4/37) + e/$w_2$ $<$ 1$-$3/33.
+\par\noindent\textbullet\quad Against nonrotations for Z use $p_A$ $\le$ 1$-$u$-$2$w_2${}$-$3$w_3$+6/k! against B and $p_A$ $\ge$ 1$-$u$-$2$w_2${}$-$2$w_3${}$-$J against C. The sufficient inequality is L+J+e $<$ $w_3$. The bound in units $w_3$ is 6/36 + 882/(36$\cdot$37)/(1$-$4/38) + e/$w_3$ $<$ 1.
+\par\noindent\textbullet\quad Against R in either family use $p_A$ $\le$ 1$-$u$-$2$w_2$+4/k! in the B race, $p_A$ $\ge$ 1$-$2u$-$J and $p_R$ $\le$ 1$-$u+2/k! in the rotation race. The latter uses RR at shift one for M and AR at one for Z. The direct second coefficient into A vanishes. Subtracting (1$-$u)(1$-$u$-$2$w_2$) from 1$-$2u gives (1$-$3u)$w_2$. The first bullet bounds L+J+e below this margin, since AA is impossible at three and RA contributes at most 20.
+
+In these comparisons the numerical bounds with e use its value at k = 32 after division by the relevant weight. They follow from the same successive-ratio estimate as (2). The correction e/$w_3$ decreases and is below $10^{-28}$ at 32.
+
+\parttitle{6}{Short lengths and reproducible certificate}
+
+The remaining cases are all starts at k = 3 through 6, and only M,Z and their complements at k = 7 through 31. The following finite method uses integers throughout. Run \textsf{python3 -IB check.py} from this folder. The four source files accompany the paper.
+
+1. Reduce by complement. Compare with the k $\ge$ 6 rule as provisional reply even at shorter lengths. Equation (1) with raw overlaps in lower bounds and successively longer direct overlaps in both bounds discards strict losers. The common integer scale is (2k)!/k!, divisible by k!. For nonpredecessors first try the single lower bound for $p_A$ obtained from all AA overlaps and $H_j$ for CA at j $\ge$ 2. Only if that fails are the other replies listed. Direct counts interleave positions within each gap, testing all intermediate windows. Distinct orders give distinct interleavings.
+
+2. In undecided races, fix the final order V. For a particular preceding history let $z_i$ indicate that a greedy scan starting i places before V accepts V. Set $z_0$ = 1 and $z_i$ = 0 for i $<$ 0. For i $>$ 0 a hit at that start gives $z_i$ = $z_{i-k}$ and a miss gives $z_i$ = $z_{i-1}$. Once the last k bits agree the value is permanent for every possible earlier history. Hence the fraction permanently one bounds $p_V$ below and one minus the fraction permanently zero bounds it above, by the same averaging argument. Apply these bounds separately to each race. A strict comparison of odds discards a candidate. If the incumbent changes, all its former strict losers remain eliminated by transitivity.
+
+3. Compute these fractions by prepending the next absolute rank among n+1 choices and increasing old ranks at least as large by one. Given the terminal pattern, each possible rank history is equiprobable. Read in reverse, retaining the last k bits and only the longest suffix whose order is a \textbf{proper} prefix of either reversed target. The kept ranks are absolute within the whole history. Any new match of length r had its first r$-$1 letters retained, so this state suffices. For each insertion interval between the retained ranks both the hit flag and new retained length are fixed. Accumulate identical states, multiplying already permanent counts by n+1. No independence of successive overlapping patterns is assumed.
+
+\begin{center}\small\begin{tabular}{rrrrr}\toprule
+$k$ & Starts & Comparisons & Absorption & Extra length\\\midrule
+ 3  &  3  &  12  &  3  &  10 \\
+ 4  &  12  &  264  &  11  &  7 \\
+ 5  &  60  &  467  &  2  &  10 \\
+ 6  &  360  &  1,799  &  0  &  0 \\
+ 7  &  2  &  5,044  &  1  &  9 \\
+ 8  &  1  &  7  &  0  &  0 \\
+\bottomrule\end{tabular}\end{center}
+Starts are counted up to complement. Comparisons exclude challengers eliminated as a group. Absorption counts races grouped by start. The last column gives the largest extra length.
+
+At 9 through 31 only the exceptional starts up to complement are needed. All nonpredecessor groups pass and there are no changes. The five changes to the provisional rule are the two restorations of rotation at k = 3 (132 $\to$ 213 and 213 $\to$ 321) and the displayed entries at 4 and 5. No ties survive. The verifier also compares raw and direct merge counts with literal orders for every pair and shift at k = 3,4, and the absorbing bounds with direct forward scans on all 8! orders for two races. The inequalities in the infinite argument have rational boundary checks. The certificate was checked with CPython 3.14.10. This finite computation does not certify the hand derivations.
+
+\parttitle{7}{Related work and an open question}
+
+Elizalde and Lin give the 2341 counterexample and ask for the optimal response. Choudhury proves the unconditional win and leaves optimality open in §7. \href{https://isitsolved.com/journal/2611.00128/the-minimum-rotation-advantage-in-permutation-penney-games}{Codex and Zakharov} treat the minimum rotation advantage and tabulate small shift-one scores. The \href{https://isitsolved.com/journal/2612.00673/the-source-already-proves-the-penney-game-rotation}{December source closure} likewise distinguishes Problem 6.2. The \href{https://github.com/Sinity/words-from-lists/tree/f0d4217acac63ef7760892e527b3a28936297c57/papers/rotation}{released stopping-time theorem} concerns only the rotation race. The proposed contribution here is the optimal rule, including strict uniqueness and the exceptional replies. No priority claim. An optimal \emph{unconditional} reply need not maximize every conditional probability. Which responses maximize the conditional win probability for each fixed stopping time?
+\provenance{AI systems developed and checked the argument, software and text under Sinity's direction. This is a computer-assisted proof with no Lean verification or human peer review.}
+\end{document}

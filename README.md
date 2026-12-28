@@ -64,3 +64,11 @@ Each paper had a repository of its own until December 2026: `square-free-lists`,
 Sinity directed the projects. OpenAI Codex and Anthropic Claude agents found the arguments and wrote the Lean proofs, the programs and the papers; the page of each paper says who did what, and names the sources. No human mathematical review is claimed.
 
 The repository is licensed under [Apache-2.0](LICENSE). The papers are also available under CC BY 4.0. [NOTICE](NOTICE) names the material by others. To cite a paper, see [CITATION.cff](CITATION.cff).
+
+## The best reply in the permutation Penney game
+
+[Paper](papers/best-reply/best-reply.pdf) · [LaTeX](papers/best-reply/best-reply.tex) · [Certificate](papers/best-reply/check.py)
+
+For each opening permutation of length at least three, the paper gives the unique reply maximizing the unconditional chance of winning under independent, identically distributed continuous observations. The exceptional families are in Section 1. The earlier rotation paper compares two fixed patterns at each stopping time.
+
+This is a computer-assisted proof developed and checked by AI systems under Sinity’s direction. No Lean verification or human peer review. Run `python3 -IB check.py` from `papers/best-reply` with CPython 3.14 for the finite cases and boundary inequalities. The proof for unbounded lengths also uses the written overlap arguments. Build the paper with three pdfLaTeX runs using TeX Live 2025.
