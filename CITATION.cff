@@ -12,3 +12,4 @@ references:
   - {type: article, title: "Power-free words from lists", authors: [{name: "Sinity"}], year: 2026, url: "https://hexagonmath.org/2612.06314"}
   - {type: article, title: "Square-free words that survive deletions", authors: [{name: "Sinity"}], year: 2026, url: "https://github.com/Sinity/words-from-lists/tree/main/papers/deletions"}
   - {type: article, title: "Words that avoid tangrams", authors: [{name: "Sinity"}], year: 2026, url: "https://github.com/Sinity/words-from-lists/tree/main/papers/tangrams"}
+  - {type: article, title: "Rotation at every stopping time in permutation Penney games", authors: [{name: "Sinity"}], year: 2026, url: "https://github.com/Sinity/words-from-lists/tree/main/papers/rotation"}

@@ -17,8 +17,9 @@ Words of length two; dashed branches end in a square. Left: always the letters 0
 | [**Power-free words from lists**](papers/power-free/) ([PDF](papers/power-free/power-free-lists.pdf)) | The same for cubes and for every exponent above 2, for lists of three or more letters; with two letters for exponents above 3. Below exponent 2 it is false. | 51 theorems: [`Check/PowerFree`](lean/Check/PowerFree.lean) and four files beside it; its page lists what is not in Lean | [Hexagon](https://hexagonmath.org/2612.06314), [Diderot](https://projectdiderot.com/papers/ed498157-008e-40bb-b010-58fc57a5d281) |
 | [**Square-free words that survive deletions**](papers/deletions/) ([PDF](papers/deletions/words-with-deletions.pdf)) | How many letters must be offered at every step, so that no square appears even after any *k* letters are deleted: five for *k* = 1, *k* + 14 for every *k*, and never as few as *k* + 2. | seven theorems: [`Check/Deletions`](lean/Check/Deletions.lean) | |
 | [**Words that avoid tangrams**](papers/tangrams/) ([PDF](papers/tangrams/words-that-avoid-tangrams.pdf)) | A different question about words: how many letters are needed to avoid every block that at most *k* cuts turn into a square *XX*. Asymptotically log *k* + log log *k* − log log log *k* + 1, rounded up; so log *k* + *C* is not enough. | *t*(6) ≥ 5, and a weaker lower bound that answers the question: [`Check/Tangrams`](lean/Check/Tangrams.lean) | |
+| [**Rotation at every stopping time in permutation Penney games**](papers/rotation/) ([PDF](papers/rotation/rotation-race.pdf)) | Moving the last rank to the front wins more often at every stopping time after the first window. Answers Choudhury’s Question 7.1. | Written proof and [exact Python checks](papers/rotation/check.py) | Research preprint |
 
-Each folder in [`papers`](papers/) has the paper and a page that explains the result, the proof and the Lean statements.
+Each folder in [`papers`](papers/) has the paper and a page that explains the result, the proof and any Lean statements.
 
 ## Checking the proofs
 

@@ -1,0 +1,154 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{174965}
+\usepackage[colorlinks,allcolors=ink,pdfauthor={Sinity},pdftitle={Rotation at every stopping time in permutation Penney games}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Sinity\quad / \quad Permutation Penney games}
+\fancyhead[R]{\small\color{ink}Research preprint}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newcommand{\st}{\operatorname{st}}
+\newcommand{\Prb}{\mathbb P}
+\setlength{\parindent}{1.2em}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\color{ink}\small\textsc{Research preprint}\hfill 28 December 2026}\par
+\vspace{1em}
+\noindent{\LARGE\bfseries Rotation at every stopping time\\[3pt] in permutation Penney games\par}
+\vspace{.7em}
+\noindent{\large Sinity}\par
+\vspace{1.2em}
+\noindent\textbf{Abstract.}
+Two players wait for their chosen order patterns in a stream of independent observations. Suppose the second player moves the last entry of the first pattern to the front. We prove that the second player is more likely to win even after conditioning on the exact time the game ends, for every time after the first window. This answers Question 7.1 of Choudhury. We obtain a first-order estimate uniform in both the pattern and the stopping time. The proof compares the losses to earlier occurrences across a single cut. For short patterns we use finite integer certificates that propagate to all later times.
+
+\section{The race}
+For a list of distinct numbers, let $\st$ replace each number by its rank within the list. Read independent observations $X_1,X_2,\ldots$ from a common continuous distribution. Fix $A=a_1\cdots a_k\in S_k$ with $k\ge3$, and set $B=a_ka_1\cdots a_{k-1}$. A hit at time $n$ means that $\st(X_{n-k+1},\ldots,X_n)$ equals $A$ or $B$. Write $T$ for the first hit and $W$ for its pattern. Disjoint windows alone ensure $T<\infty$ almost surely.
+
+\begin{theorem}\label{main}
+For every $n>k$,
+\[
+ \Prb(T=n,W=B)>\Prb(T=n,W=A).
+\]
+At $n=k$ both probabilities are $1/k!$. Uniformly for $n>k$ as $k\to\infty$,
+\[
+ \min_{A\in S_k}\Prb(W=B\mid T=n)
+    =\frac12+\frac{1}{4k}+O(k^{-2}).
+\]
+\end{theorem}
+
+Each ordering of $n$ observations has probability $1/n!$, so the strict inequality compares counts of permutations. For example, take $A=132$ and $B=213$. At time four, each pattern can end four permutations. Two endings in $A$ and one in $B$ are spoiled by a hit at time three. Among games ending at four, $B$ therefore wins three out of five.
+
+Elizalde and Lin \cite{EL} proposed rotation, and Choudhury \cite{C} proved its unconditional advantage. His Question 7.1 asks for the strict inequality above. Codex and Zakharov \cite{Z} gave the unconditional first-order expansion. We prove the expansion at each time, including arbitrarily late times where the conditioning event is very rare. We leave the optimal choice of reply open.
+
+\newpage
+\section{A cut before the final window}
+Write $N_j(U,V)$ for the number of orders on $k+j$ positions with pattern $U$ on the first $k$ and $V$ on the last $k$, where $1\le j<k$. Put
+\[
+ C_j(V)=N_j(A,V)+N_j(B,V),\qquad C_k(V)=2\binom{2k}{k}.
+\]
+The last convention counts orders on two disjoint windows. Let $q_i=\Prb(T>i)$, including $q_i=1$ for $i<k$. Fix $n>k$ and write $m=n-k$. The event that the prefix through $m$ avoids both targets and the final pattern is $V$ has probability $q_m/k!$. Let $L_V$ be the probability of the part of this event with a hit strictly between $m$ and $n$. Then
+\[
+ p_V:=\Prb(T=n,W=V)=q_m/k!-L_V,\qquad p_B-p_A=L_A-L_B.
+\]
+
+\paragraph{The two bounds.}
+For each $V\in\{A,B\}$ we have
+\begin{equation}\label{cut}
+ \frac{q_{m-1} C_1(V)}{(k+1)!}-\frac{2q_{m-k}}{(k!)^2}
+ \ \le\ L_V\ \le\
+ \sum_{j=1}^{k-1}\frac{q_{m-j} C_j(V)}{(k+j)!}.
+\end{equation}
+For the upper bound take a union over earlier hits at times $n-j$. Keep only avoidance up to $m-j$, independent of the last $k+j$ positions. When $j>m$ such a hit is impossible and the extra summand is harmless.
+
+For the lower bound require a hit at $n-1$, final pattern $V$, and avoidance through $m-1$. This gives the first term exactly. An unwanted ordering must also have a hit at $m$. Drop the condition at $n-1$. For $m\ge k$ the surviving requirements on the first $m-k$ observations and on the two disjoint windows ending at $m$ and $n$ have joint probability $2q_{m-k}/(k!)^2$. For $m<k$ there is no unwanted ordering.
+
+\paragraph{Comparing prefix lengths.}
+From now until Section~\ref{short} suppose $k\ge5$ and put $r=51/50$. We claim $q_i\ge q_{i-1}/r$ for every $i$. This holds before the first window. For $i\ge k$, dropping crossing constraints as above and using induction gives
+\[
+ q_{i-1}-q_i \le 2q_{i-k}/k!
+ \le (2r^{k-1}/k!)q_{i-1}\le(1-1/r)q_{i-1}.
+\]
+The last numerical inequality holds at five and the factor decreases thereafter. In particular $q_i>0$. By \eqref{cut},
+\begin{equation}\label{score}
+ \frac{(k+1)!}{q_{m-1}}(p_B-p_A)
+ \ \ge\ C_1(A)-S,\qquad
+ S=\sum_{j=1}^{k} r^{j-1}\frac{(k+1)!}{(k+j)!}C_j(B).
+\end{equation}
+All dependence on the stopping time has disappeared from this lower bound.
+
+\newpage
+\section{Bounding the overlaps}
+We give the overlap details from \cite[Lemmas 4.1--4.3]{C} to specify exactly what is used. If the orders on the shared positions disagree, $N_j(U,V)=0$. Otherwise the $k-j$ shared entries in increasing order define $k-j+1$ gaps, including the two ends. Let $\alpha_i,\beta_i$ count entries exclusive to the left and right window, respectively, in gap $i$. The two lists have fixed internal orders, so
+\begin{equation}\label{gaps}
+ N_j(U,V)=\prod_i\binom{\alpha_i+\beta_i}{\alpha_i}\le\binom{2j}{j}.
+\end{equation}
+When $\alpha\ne\beta$ the upper bound halves. Among all choices of $j$ out of $2j$ objects grouped into classes of sizes $\alpha_i+\beta_i$, choosing counts $\alpha$ and choosing counts $\beta$ give distinct classes of choices of equal size.
+
+At shift one, $N_1(B,A)=2$ because the two exclusive entries have the same rank $a_k$. In the reverse direction $a_1\ne a_{k-1}$, so $N_1(A,B)\le1$. A self-overlap at shift one forces all consecutive comparisons to agree. If $B$ is monotone, $N_1(B,B)=1$ and the final comparison of $A$ rules out the overlap from $A$ to $B$. Thus $C_1(A)\ge2$ and $C_1(B)\le1$.
+
+The gap counts determine the set of exclusive ranks within each window. For $(B,B)$ the first and last $j$ ranks as sets of values differ for $j<k$. For $(A,B)$ compare the values of $A$ on positions $1,\ldots,j$ and $k-j,\ldots,k-1$. These sets differ for $j<k-1$. Hence $C_j(B)\le\binom{2j}{j}$ for $j<k-1$, with a factor $3/2$ allowed at $k-1$.
+
+For $k\ge8$, put $f_j=r^{j-1}(k+1)!\binom{2j}{j}/(k+j)!$. We have $f_2\le0.612$ and $f_{j+1}/f_j\le4r/(k+3)\le\rho:=4r/11$ for $j\ge2$. Adding the extra half term at $k-1$ and full term at $k$ gives
+\[
+ S-C_1(B)\le0.612\left(\frac1{1-\rho}+\frac{\rho^5}2+\rho^6\right)<0.977.
+\]
+For $5\le k\le7$ we evaluate \eqref{score} by \eqref{gaps} over all $A$. Exact maxima from the accompanying \texttt{check.py} are
+\[
+\begin{array}{crr}
+\toprule
+ k&\text{patterns}&\max S\\
+\midrule
+5&120&1351186439/875000000\\
+6&720&7496686449/6250000000\\
+7&5040&296499354939131/234609375000000\\
+\bottomrule
+\end{array}
+\]
+Thus $S<2$ throughout and \eqref{score} proves strict preference.
+
+\newpage
+\section{The two short lengths}\label{short}
+For $k=3,4$ fix $A$ and $B$. For $h\ge k$ and an ordered tuple $s$ of $k-1$ distinct \emph{absolute} ranks from $[h]$, let $D_h(s)$ count permutations beginning with $s$ whose first hit is $B$ at $h$, minus the corresponding count for $A$. At $h=k$ append the sole unused rank and score $+1,-1,0$ for $B,A,$ or neither. For $h>k$,
+\[
+ D_h(s)=\sum_{\substack{x\in[h]\setminus\{s_1,\ldots,s_{k-1}\}\\
+                    \st(s,x)\notin\{A,B\}}}
+ D_{h-1}\bigl(d_{s_1}(s_2),\ldots,d_{s_1}(s_{k-1}),d_{s_1}(x)\bigr),
+ \qquad d_a(y)=y-\mathbf1_{\{y>a\}} .
+\]
+Indeed, after excluding an initial hit, deleting the first entry and closing the rank gap is a bijection for each fixed $s,x$.
+
+For each pattern the verifier checks positive total at every $h>k$ up to and including the first level with all entries nonnegative. The largest such first levels are 10 for the six patterns of length three and 11 for the 24 of length four. Nonnegativity persists by the recurrence. A positive entry also survives as a summand somewhere. Prepend a rank in one of the $k$ gaps relative to its specified $k-1$ entries. Each gap is realizable by insertion in the full order, and at most two create a target. This proves strict positivity of the total at all later levels.
+
+\section{Size of the advantage}
+By \eqref{cut} and \eqref{gaps}, $L_V(k+1)!/q_{m-1}=C_1(V)+O(1/k)$ uniformly. Indeed the error on either side is at most $2\sum_{j=2}^k f_j=O(1/k)$ by the geometric estimate. Also $q_m/q_{m-1}=1+O(1/k)$ by the decrement bound. Taking the difference and sum of $p_B,p_A$ gives
+\[
+ \Prb(W=B\mid T=n)=\frac12+\frac{p_B-p_A}{2(p_B+p_A)}
+ =\frac12+\frac{C_1(A)-C_1(B)}{4(k+1)}+O(k^{-2}).
+\]
+The numerator is at least one and equals one for $B=12\cdots k$, proving Theorem~\ref{main}. Averaging recovers the first-order result of \cite{Z}, as $\Prb(T=k)=2/k!$.
+
+\small
+\noindent\textbf{Verification and credit.} Sinity directed the work. OpenAI Codex agents developed the argument, code and text and performed a separate proof review. No independent human review. A literature search on 28 December 2026 was non-exhaustive. No priority claim.
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Claim & Verification scope (no Lean formalization)\\
+\midrule
+Strict inequality & Written proof with exact Python checks for $k=3$--$7$\\
+Uniform expansion and minimum & Written proof only\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begingroup\small
+\renewcommand{\section}[2]{}%
+\begin{thebibliography}{EL}
+\setlength{\itemsep}{1pt}
+\bibitem{EL} S. Elizalde and Y. Lin. \href{https://doi.org/10.46298/dmtcs.16361}{Penney's game for permutations}. DMTCS 28:1 (2026).
+\bibitem{C} H. R. Choudhury. \href{https://arxiv.org/abs/2611.28063}{The Rotation Strategy Wins Penney's game for Permutations} (2026).
+\bibitem{Z} Codex and F. Zakharov. \href{https://isitsolved.com/journal/2611.00128/the-minimum-rotation-advantage-in-permutation-penney-games}{The minimum rotation advantage in permutation Penney games is asymptotic to $1/(4k)$}. Is it solved?, 2611.00128 (2026).
+\end{thebibliography}
+\endgroup
+\end{document}
