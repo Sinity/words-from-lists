@@ -71,7 +71,9 @@ status:
     The six theorems in comparator/large-lists.json, trees, fixed_lists and
     below for q >= 5 and three theorems on equality, and the five in
     comparator/four-letters.json: trees and fixed_lists for q >= 4, and
-    Theorems 2 and 3 of the paper for q >= 4. Not covered: some numbers in
+    Theorems 2 and 3 of the paper for q >= 4. The two in
+    comparator/first-change.json belong to papers/large-lists/first-change.md
+    and are not in the paper. Not covered: some numbers in
     Section 1, which come from the programs in computations/large-lists and
     are not used in the proof.
   sorry_count: 0
@@ -89,6 +91,8 @@ automation:
       prompting_notes: "Prove that constant lists minimize the number of square-free words for lists of at least four letters, and formalize the proof."
   spend_usd: "Subscription usage, cost not separately measured."
   notes: >-
+    OpenAI Codex agents (GPT-6.3 Astra) found the argument for the price of the
+    first change; Claude wrote its Lean proof and the page.
     Sinity directed the project. The idea of fees comes from the paper on
     q = 3, whose repository names the models that worked on it.
 fidelity:
@@ -145,5 +149,13 @@ alignment:
     - source: "paper, Theorem 2, in the statement file for four letters"
       lean: "Check.fixed_lists_unique"
       module: "Check.FourLetters"
+      status: proved
+    - source: "first-change.md, theorem"
+      lean: "CheckFirstChange.first_change"
+      module: "Check.FirstChange"
+      status: proved
+    - source: "first-change.md, equality for n = 2"
+      lean: "CheckFirstChange.first_change_sharp"
+      module: "Check.FirstChange"
       status: proved
 acknowledgements: "Matthieu Rosenfeld, whose questions started this work, and the Lean and Mathlib communities."

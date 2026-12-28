@@ -36,6 +36,8 @@ The files in [`lean/Check`](../../lean/Check/) restate the definitions from scra
 | [`UniqueFour.lean`](../../lean/Check/UniqueFour.lean) | `CheckUnique.fixed_lists_unique`: Theorem 2 for all *q* ≥ 4. |
 | [`RandomLetters.lean`](../../lean/Check/RandomLetters.lean) | `CheckSquareFree.square_free`: if *q* ≥ 4 and none of the first *n* letters ever has conditional probability above 1/*q*, whatever was written before with positive probability, the word of length *n* is square-free with probability at least T/*q*ⁿ, where T is the number of square-free words of length *n* over *q* letters.<br>`CheckSquareFree.square_free_eq`: if the letters are independent and *n* ≥ 2, equality holds if and only if all are uniform on one set of *q* letters. |
 
+**The price of the first change.** If the lists are constant at first and then *r* of the letters are replaced, there are at least 1 + *r*/(*q*(*q* − 1)) times as many words. [This page](first-change.md) has the proof, which is not in the paper, and the Lean statement.
+
 Section 6 of the paper lists which lemma is which Lean theorem, and what is not in Lean (a few numbers and examples).
 
 In the folder [`lean`](../../lean/):

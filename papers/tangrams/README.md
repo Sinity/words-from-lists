@@ -8,7 +8,7 @@ A *tangram* is a word that can be cut into pieces which, put together in another
 
 **Theorem 2** (computer-assisted). 5 ≤ *t*(6) ≤ *t*(7) ≤ *t*(8) ≤ 6.
 
-**Lean** has checked that *t*(6) ≥ 5, and a lower bound for *t*(*k*) that is weaker than Theorem 1 and answers the question (below). Theorem 1 and the upper bound in Theorem 2 have written proofs. The proof of Theorem 1 it uses a lower bound of Feder and Subi for the number of Hamiltonian cycles of the cube. Theorem 2 has a written proof and two finite checks, and uses Dejean's conjecture for nine letters, proved by Moulin-Ollagnier. The value *t*(5) = 5 was reported by Zixuan He and by Nazeeh Abdul-Hadi; for five cuts He already used the method of Theorem 2.
+**Lean** has checked that *t*(6) ≥ 5, and a lower bound for *t*(*k*) that is weaker than Theorem 1 and answers the question (below). Theorem 1 and the upper bound in Theorem 2 have written proofs. The proof of Theorem 1 uses a lower bound of Feder and Subi for the number of Hamiltonian cycles of the cube. Theorem 2 has a written proof and two finite checks, and uses Dejean's conjecture for nine letters, proved by Moulin-Ollagnier. The value *t*(5) = 5 was reported by Zixuan He and by Nazeeh Abdul-Hadi; for five cuts He already used the method of Theorem 2.
 
 ## What Lean checks
 
