@@ -1,0 +1,267 @@
+\documentclass[11pt,a4paper]{article}
+\makeatletter
+% sinity-paper.sty: shared style of the Sinity mathematics papers. 2026-12-22.
+% Plain pdfLaTeX, two runs. Fonts: newpx (Pagella), Source Sans Pro, both in TeX Live.
+% Usage: \documentclass[11pt,a4paper]{article} \usepackage{sinity-paper}
+% See README.md beside this file for the commands. `inline.py` makes one self-contained .tex file.
+% --- reproducible PDF
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+% --- page and fonts
+\usepackage[T1]{fontenc}
+\usepackage[top=25.5mm,bottom=25mm,left=30mm,right=27mm,headheight=24pt,headsep=20pt,footskip=32pt]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{newpxtext,newpxmath}
+\newcommand*{\SourceSansPro@scale}{0.94}% select T1 directly, no LY1 encoding needed
+\renewcommand*{\sfdefault}{SourceSansPro-TLF}
+\usepackage{microtype}
+\usepackage{tikz,fancyhdr,needspace,booktabs,array}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{colorlinks=true,urlcolor=jade,linkcolor=jade,citecolor=jade,
+  hypertexnames=false,pdfauthor={Sinity},pdfdisplaydoctitle=true}
+\urlstyle{same}
+\DeclareUnicodeCharacter{2115}{\ensuremath{\mathbb{N}}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2200}{\ensuremath{\forall}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{27E8}{\ensuremath{\langle}}
+\DeclareUnicodeCharacter{27E9}{\ensuremath{\rangle}}
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+% --- colours. jade: links, labels, marked objects. clay: second kind, or "not in Lean".
+\definecolor{ink}{HTML}{152B38}
+\definecolor{bodyink}{HTML}{17232B}
+\definecolor{jade}{HTML}{006F68}
+\definecolor{clay}{HTML}{994925}
+\definecolor{plum}{HTML}{6A4C93}
+\definecolor{muted}{HTML}{4B626B}
+\definecolor{thinrule}{HTML}{B9CDCC}
+\definecolor{sea}{HTML}{D9EFEB}
+\definecolor{paper}{HTML}{F0F5F5}
+\definecolor{warm}{HTML}{F9E5D8}
+\definecolor{amber}{HTML}{FFF4DC}
+\colorlet{lacquer}{clay}\colorlet{wash}{paper}
+% --- paragraphs and displays
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.2pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{3em}
+\setlength{\jot}{4pt}
+\renewcommand{\baselinestretch}{1.04}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{7pt plus 1.5pt minus 1.5pt}%
+  \setlength{\belowdisplayskip}{7pt plus 1.5pt minus 1.5pt}%
+  \setlength{\abovedisplayshortskip}{4pt plus 1pt minus 1pt}%
+  \setlength{\belowdisplayshortskip}{7pt plus 1.5pt minus 1.5pt}%
+  \color{bodyink}}
+\clubpenalty=10000 \@clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000 \brokenpenalty=7500
+\raggedbottom
+% --- small building blocks
+\newcommand{\smallcapline}[1]{{\sffamily\bfseries\fontsize{8.4}{10}\selectfont\textls[120]{#1}}}
+\newcommand{\orient}[1]{\textcolor{jade}{\smallcapline{#1}}}
+\newcommand{\hairline}{\par\nointerlineskip{\color{thinrule}\hrule height .45pt}\nointerlineskip}
+\newcommand{\masthead}[1]{{\color{muted}\sffamily\fontsize{9.2}{11}\selectfont #1}}
+\newcommand{\slashsep}{\hspace{1.2em}\textcolor{thinrule}{/}\hspace{1.2em}}
+\newcommand{\bd}[1]{\textbf{\color{ink}#1}}
+\newcommand{\lead}[1]{\par\noindent\bd{#1}\enspace}
+\newcommand{\word}[1]{\textnormal{\texttt{#1}}}
+\newcommand{\lean}[1]{\leavevmode{\ttfamily\small\detokenize{#1}}}% Lean names, _ allowed
+% material at the end of the last line, or on a line of its own if it does not fit
+\newcommand{\flushend}[1]{\unskip\nobreak\hfil\penalty50\hskip1em\hbox{}\nobreak\hfil\hbox{#1}%
+  {\parfillskip=0pt\finalhyphendemerits=0\par}}
+\newcommand{\pmark}{\flushend{\textcolor{jade}{$\blacksquare$}}}
+\let\sq\pmark
+% --- opening block. \papertitle[size]{title, \\ allowed}{credit line}
+\newcommand{\@field}{}\newcommand{\field}[1]{\renewcommand{\@field}{#1}}
+\newcommand{\@short}{}\newcommand{\shorttitle}[1]{\renewcommand{\@short}{#1}}
+\newcommand{\@version}{}\newcommand{\version}[1]{\renewcommand{\@version}{#1}}
+\newcommand{\@pdate}{}\newcommand{\paperdate}[1]{\renewcommand{\@pdate}{#1}}
+\newcommand{\@flinks}{}\newcommand{\footlinks}[1]{\renewcommand{\@flinks}{#1}}
+\newcommand{\papertitle}[3][30]{\thispagestyle{opening}\pdfbookmark[0]{\@short}{title}%
+  {\fontsize{#1}{\fpeval{1.14*#1}}\selectfont\bfseries\color{ink}#2\par}\vspace{8pt}%
+  {\sffamily\color{ink}\large\bfseries Sinity\par}%
+  {\sffamily\small\color{muted}#3\par}\vspace{9pt}}
+\AtEndDocument{\label{lastpage}}
+% --- running heads
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{jade}\smallcapline{SINITY}}
+\fancyhead[R]{\masthead{\@short}}
+\fancyfoot[L]{\masthead{\ifx\@flinks\@empty\else\@flinks\slashsep\fi\@pdate}}
+\fancyfoot[R]{\masthead{\textbf{\textcolor{ink}{\thepage}}\hspace{.6em}/\hspace{.6em}\pageref*{lastpage}}}
+\renewcommand{\headrulewidth}{.4pt}\renewcommand{\footrulewidth}{0pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{thinrule}\leaders\hrule height .4pt\hfill}}
+\fancypagestyle{opening}{%
+  \fancyhead[L]{\color{jade}\smallcapline{\@field}}%
+  \fancyhead[R]{\masthead{\ifx\@version\@empty\else\@version\slashsep\fi\@pdate}}%
+  \fancyfoot[L]{\masthead{\@flinks}}}
+% --- headings. \parttitle{number}{title} sets the label sec:number
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{-10pt plus -3pt minus -2pt}{2.6pt}%
+  {\color{jade}\sffamily\bfseries\fontsize{12.6}{15.5}\selectfont}}
+\newcommand{\parttitle}[2]{\Needspace{7\baselineskip}\par\addvspace{16pt}%
+  \phantomsection\def\@currentlabel{#1}\label{sec:#1}\pdfbookmark[1]{#1\space\space#2}{sec:#1}%
+  {\color{ink}\fontsize{18}{22}\selectfont\bfseries
+  \noindent\llap{\textcolor{jade}{\fontsize{15}{18}\selectfont #1}\hspace{11pt}}#2\par}%
+  \nobreak\vspace{1.5pt}\@afterheading}
+\let\stitle\parttitle
+% --- statements. Headline results in a box; the others run in, with Lean names at the end
+\newcommand{\thmbox}[2]{\par\vspace{10pt}\hairline\vspace{7pt}\orient{#1}\par\nobreak{#2\par}\vspace{7pt}\hairline\vspace{7pt}}
+\newcommand{\@leansmall}[1]{{\ttfamily\detokenize{#1}}}
+\newcommand{\@endtag}{}
+\newcommand{\stmt}[2][jade]{\par\if@nobreak\vspace{2pt}\nobreak\else\Needspace{3\baselineskip}\addvspace{7pt}\fi\gdef\@endtag{}%
+  \noindent\textcolor{#1}{\smallcapline{#2}}\quad\ignorespaces}
+\newcommand{\thm}[2]{\stmt{THEOREM #1}\gdef\@endtag{\@leansmall{#2}}}
+\newcommand{\lem}[2]{\stmt{LEMMA #1}\gdef\@endtag{\@leansmall{#2}}}
+\newcommand{\cathm}[1]{\stmt[clay]{COMPUTER-ASSISTED THEOREM #1}}
+\newcommand{\wthm}[1]{\stmt[clay]{THEOREM #1}\gdef\@endtag{\textcolor{clay}{\sffamily written proof, not formalized}}}
+\newsavebox{\@tagbox}
+\newcommand{\upr}{\ifx\@endtag\@empty\par\else
+  \sbox{\@tagbox}{\footnotesize\color{muted}[\@endtag]}%
+  \ifdim\wd\@tagbox>\linewidth\par{\raggedleft\footnotesize\color{muted}[\@endtag]\par}%
+  \else\flushend{\usebox{\@tagbox}}\fi\fi\gdef\@endtag{}\addvspace{3pt}}
+\newcommand{\leanend}[1]{\flushend{\footnotesize\color{muted}[\@leansmall{#1}]}}% inside \thmbox
+\newcommand{\pf}{\par\noindent\textit{Proof.}\ \ignorespaces}
+\newcommand{\pfs}{\par\noindent\textit{Proof sketch.}\ \ignorespaces}
+\renewcommand{\tagform@}[1]{\maketag@@@{\color{jade}\sffamily\small(\ignorespaces#1\unskip\@@italiccorr)}}
+% --- captions, notes, lists
+\newcommand{\figcaption}[2]{\par\vspace{2pt}{\small\bd{Figure #1.}\enspace #2\par}\vspace{5pt}}
+% \fig{number}{picture}{caption}: picture and caption never part. Prefer it to \figcaption.
+\newcommand{\fig}[3]{\par\addvspace{9pt}\noindent\begin{minipage}{\linewidth}{\centering #2\par}\vspace{7pt}%
+  {\small\bd{Figure #1.}\enspace #3\par}\end{minipage}\par\addvspace{9pt}}
+\newcommand{\tabcap}[2]{\par\nobreak\vspace{2pt}{\small\bd{Table #1.}\enspace #2\par}\vspace{5pt}}
+% what Lean checked: rows  \lean{names} & Theorem 1.1 \\   The option replaces the first heading.
+\newenvironment{leantable}[1][Lean name]{\par\addvspace{6pt}\noindent\begin{minipage}{\linewidth}\centering\small
+  \renewcommand{\arraystretch}{1.12}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.77\linewidth}@{\hspace{4mm}}l@{}}\toprule
+  {\sffamily\bfseries #1}&{\sffamily\bfseries In this paper}\\\midrule}{\bottomrule\end{tabular}\end{minipage}\par\addvspace{8pt}}
+\newcommand{\notebox}[2]{\par\addvspace{4pt}\begingroup\setlength{\fboxsep}{6pt}\noindent
+  \colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep}{\small #2}}\endgroup\par\addvspace{4pt}}
+\newcommand{\entry}[2]{\par\noindent\hangindent=1.7em\hangafter=1%
+  \makebox[1.7em][l]{\textcolor{jade}{\sffamily\bfseries #1}}#2\par}
+% --- references. \bibentry{key}{text}; \cite{key}, \cite{a,b} (no spaces), \cite[Section 3]{key} link to it
+\newlength{\bibwidth}\setlength{\bibwidth}{1.7em}
+\newcommand{\references}{\par\addvspace{14pt}\Needspace{6\baselineskip}\hairline\vspace{7pt}%
+  \phantomsection\pdfbookmark[1]{References}{refs}\orient{REFERENCES}\par\nobreak}
+\newcommand{\bibentry}[2]{{\small\emergencystretch=3em\par\noindent\hangindent=\bibwidth\hangafter=1%
+  \hypertarget{bib:#1}{\makebox[\bibwidth][l]{\textcolor{jade}{\sffamily\bfseries #1}}}#2\par}}
+\renewcommand{\cite}[2][]{\textcolor{jade}{[\def\@sep{}\@for\@k:=#2\do{\@sep\def\@sep{,\,}%
+  \hyperlink{bib:\@k}{\@k}}%
+  \if\relax\detokenize{#1}\relax\else, #1\fi]}}
+\newcommand{\provenance}[1]{\par\addvspace{12pt}\Needspace{4\baselineskip}\hairline\vspace{7pt}{\sffamily\small\color{muted}\bd{Provenance.} #1\par}}
+% --- tiles. \pinwheel{x}{y}{cell side}{centre side}
+\newcommand{\pinwheel}[4]{%
+  \pgfmathsetmacro{\ga}{(#3-#4)/2}\pgfmathsetmacro{\gb}{\ga+#4}
+  \draw[white,line width=.9pt] (#1+\gb,#2)--++(0,\ga) (#1+#3,#2+\gb)--++(-\ga,0) (#1+\ga,#2+#3)--++(0,-\ga) (#1,#2+\ga)--++(\ga,0);
+  \fill[ink] (#1+\ga,#2+\ga) rectangle ++(#4,#4);}
+% --- words. \offer{history}{0/x,1/x,2/o}: letters offered after a word; o continues, x completes a forbidden power
+\newcommand{\offer}[2]{\begin{tikzpicture}[x=9mm,y=1mm,baseline=0]
+  \foreach \l/\k [count=\i] in {#2} {\global\let\offern\i}
+  \coordinate (r) at ({(\offern+1)/2},15);
+  \foreach \l/\k [count=\i] in {#2} {\if x\k
+      \draw[clay,line width=.7pt,densely dashed] (r)--(\i,3.2);\draw[clay,line width=.7pt,fill=white] (\i,0) circle[radius=2.5mm];
+      \node[inner sep=0pt,text=clay] at (\i,0) {\small\word{\l}};
+    \else\draw[jade,line width=.8pt] (r)--(\i,3.2);\fill[jade] (\i,0) circle[radius=2.6mm];
+      \node[inner sep=0pt,text=white] at (\i,0) {\small\word{\l}};\fi}
+  \fill[ink] (r) circle[radius=.8mm];\node[anchor=south,inner sep=5pt] at (r) {\word{#1}};
+\end{tikzpicture}}
+\makeatother
+\hypersetup{pdftitle={How long until the first memory word?}}
+\shorttitle{The first memory word}
+\field{PROBABILITY}\version{Research preprint}\paperdate{28 December 2026}
+\begin{document}
+\papertitle[25]{How long until the first memory word?}{AI systems developed the argument, exact checks and text under Sinity's direction.}
+{\small\lead{Abstract.} For a stationary process of finite Hankel rank, we characterize almost surely finite memory by a span of reset columns. This gives a geometric tail even without ergodicity. But finding the first memory word can require arbitrarily many letters. One fixed binary rule on two consecutive independent inputs realizes every first length $L\ge3$, at rank three, with each input probability at least $1/192$.\par}
+
+\parttitle{1}{A finite certificate}
+Write $p(w)$ for the probability of a word in a stationary process on a finite alphabet. Following \href{https://arxiv.org/pdf/0712.0105#page=4}{Morvai and Weiss}, call a positive word $w$ a \emph{memory word} if the next-letter distribution given $uw$ agrees with that given $w$ for every $u$ with $p(uw)>0$. The memory length $M$ is the length of the shortest such suffix of the past, or infinity if none exists. A \emph{reset} gives this agreement for the whole future. We allow the empty word.
+
+The \href{https://mathoverflow.net/questions/16417}{question about block factors} has an \href{https://github.com/lefttosolve2/open-math-agents/blob/2cf7d72a545f8fce1cda01582753b9859a32234c/proofs/mo-16417.lean}{earlier formal treatment by sturdy4days} for finite-rank finitely dependent processes. We first remove the dependence assumption. Then we ask how short a successful word must be, even for one-dependent processes.
+
+Assume the matrix $(p(uv))_{u,v}$ has finite rank $d$. Take a minimal real representation
+\[
+ p(w)=\alpha M_w\beta,\qquad M_{uv}=M_uM_v,\qquad M_\varnothing=I.
+\]
+Indeed use the span of functions $v\mapsto p(uv)$ as rows, update by $h(v)\mapsto h(av)$ for letter $a$, start with $p$ and evaluate at the empty word. Both rows $\alpha M_u$ and columns $M_v\beta$ span their respective $d$-dimensional spaces. Words of length at most $d-1$ suffice, since each length filtration starts at dimension one and stops at its first equality.
+
+A positive word resets exactly when $M_w$ has rank one. The identity
+\[
+                   p(uwv)p(w)=p(uw)p(wv)
+\]
+for every $u,v$ is equivalent by the spans to $p(w)M_w=M_w\beta\alpha M_w$, which is automatic at rank one. A word of probability zero has zero matrix. Every positive word containing a reset is itself a reset.
+
+\newpage
+\lead{Theorem 1.} Memory is almost surely finite if and only if
+\[
+                 \beta\in\operatorname{span}\{M_w\beta:w\text{ is a reset}\}.
+\]
+In this case take at most $d$ nonempty resets with $\beta=\sum_i c_iM_{w_i}\beta$. For $b=\max_i|w_i|$ and $\varepsilon=1/\sum_i|c_i|$,
+\[
+                  \Pr(M>n)\le(1-\varepsilon)^{\lfloor n/b\rfloor},
+\]
+with exponent zero giving one.
+
+\lead{Necessity.} Almost every past $x$ has the following property. For every continuation $v$ of length at most $d-1$ having positive conditional probability given $x$, the extended past $xv$ has a memory suffix. Indeed for each length the exceptional set has stationary probability zero, hence conditional probability zero almost surely. Include length zero. On every memory cylinder the next-letter probabilities given the infinite past agree almost surely with the finite ones, by conditioning on successively longer finite pasts and taking the martingale limit. Discard these null exceptions also, including at the finitely many continuation lengths.
+
+Choose a nonempty positive suffix $w$ of $x$ long enough that the chosen memory suffix of each $xv$ fits inside $wv$. We can assume every finite suffix of $x$ has positive probability. Induction now gives the same probabilities through length $d-1$ after $x$, $w$ and any positive $uw$. At each possible prefix the memory suffix gives equality for the next step. An impossible prefix first vanishes at a common zero transition. Thus the reset identity holds for all $u$ and for all $v$ through length $d-1$. The column span extends it to every $v$, so $w$ resets.
+
+In particular the probability that the last $n$ letters reset tends to one, since a longer positive left extension preserves a reset. Put
+\[
+                 v_n=\sum_{|w|=n,\ w\ {\rm resets}}M_w\beta .
+\]
+For every $u$, the difference $p(u)-\alpha M_u v_n$ is nonnegative and at most the probability that a length-$n$ block fails to reset, by stationarity. Applying this to a row basis gives $v_n\to\beta$. The span is closed and we may select a basis of nonempty reset columns.
+
+\lead{Sufficiency.} Multiply the representation of $\beta$ by $\alpha M_u/p(u)$ for any positive history $u$. Taking absolute values shows that some listed reset has conditional probability at least $\varepsilon$, even with signed coefficients. Thus each successive block of length $b$ has at least this chance of starting with a reset, conditionally on earlier blocks. A success anywhere in the observed past forces the entire observed suffix to reset. Iteration proves the bound. If a representation initially uses the empty reset, the process has rank one and any positive letter works.
+
+\newpage
+\parttitle{2}{A fixed rule with arbitrarily late memory}
+\lead{Theorem 2.} For every $L\ge3$ there is a stationary binary process of rank three with every word positive, whose memory words and resets are both exactly the words containing
+\[
+                            B A^{L-2} B .
+\]
+One deterministic function of two consecutive iid inputs from the same 24-symbol alphabet works for every $L$. Only the rational input probabilities change. All are at least $1/192$.
+
+\lead{Designing the gap.} Put $e=(1,1,1)^t$, $\ell=e^t/3$, $J=e\ell$. We will give positive matrices $A,B=J-A$ for the letters, with word probabilities $\ell M_w e$. We want $\mu_j=\ell A^{-j}e$ to satisfy $\mu_1=1$ and to vanish among integers $j\ge2$ precisely at $L$.
+
+Use eigenvalues $1/2,1/K,1/(2K)$ for $K=100000$, with spectral weights $1+u-v,-u,v$. Set $h=1/100$ and
+\[
+ x=(2/K)^L,\quad g=\frac1{K-2},\quad d_0=(2K-2)g,\quad
+ v=\frac{(1-x)g-x}{2^L-x-(1-x)d_0},\quad u=g+d_0v .
+\]
+The numerator is positive and the denominator exceeds five. Thus $g<u<2g$. Also $2^Lv=(1-x)u-x+xv<u$, since $v<g$, so $0<v<u/7$. Substitution gives $\mu_1=1$ and $\mu_L=0$. The strictly convex function
+\[
+                   (1+u-v)(2/K)^s-u+v\,2^s
+\]
+equals $\mu_j/K^j$ at integers. It is positive at one and negative at two by these bounds. Its only real zeros are therefore one in $(1,2)$ and $L$.
+
+\lead{Realization.} With $f=(1,-1,0)^t$ and $t=(0,1,-1)^t$ use eigenvectors
+\[
+ V_2=f-(u/h)e,\qquad V_3=t+(v/h)e,\qquad V_1=e-h(V_2+V_3).
+\]
+They form a basis, since they span $e,f,t$. The coordinates of $e$ are $(1,h,h)^t$. Multiplication by the respective $\ell V_i$ gives the required weights. For each standard basis column $z=z_0e+z_1f+z_2t$ we have $z_0=1/3$ and $|z_1|,|z_2|\le1$. Its coordinates in $V$ are
+\[
+             b=z_0+(uz_1-vz_2)/h,\qquad z_1+hb,\qquad z_2+hb.
+\]
+Thus $|b-1/3|<.003$, $\|V_1-e\|_\infty<.021$ and $\|V_2\|_\infty,\|V_3\|_\infty<1.003$. Applying the eigenvalues gives $\|Az-e/6\|_\infty<.01$. In particular $3A_{ij}$ and $3B_{ij}$ lie between $1/4$ and $3/4$.
+
+\newpage
+At each site independently sample a uniform state $i$ in three states and, given $i$, three independent bits with probabilities $3A_{ij}$ for $j=1,2,3$. Read the bit indexed by the next site's state. Output $A$ for success and $B$ otherwise. This gives $3\cdot 2^3$ input symbols each of probability at least $(1/3)(1/4)^3$. Conditioning on the states gives the word formula. Sites separated by a gap of at least one unused position use disjoint inputs, giving one-dependence.
+
+The columns $e,Ae,A^2e$ and the rows $\ell,\ell A,\ell A^2$ each span by the Vandermonde determinant and nonzero spectral weights. Their pairing is a nonsingular Hankel minor. Thus the rank is exactly three.
+
+\parttitle{3}{What a word erases}
+Since $\mu_1=1$, the equation $Bx=0$ gives $\ker B=\langle A^{-1}e\rangle$. Similarly $\operatorname{im}B=\ker(\ell A^{-1})$. The rank of $BA^j B$ drops below two precisely when $A^{-j-1}e$ lies in this image, or $\mu_{j+2}=0$. Strict positivity prevents a zero product. Thus a gap of $L-2$ letters between successive $B$'s makes the whole product rank one.
+
+Without that gap, each intervening $BA^j$ maps the image of $B$ bijectively to itself. For a word containing $B$ and ending with $k$ letters $A$ the product then has rank two and kernel $\langle A^{-k-1}e\rangle$. A word without $B$ gives an invertible product.
+
+Next-letter sufficiency already forces $M_w(Ae-ce)=0$ for the conditional probability $c$ of $A$, by the row span. This fails in the invertible case. It fails also at rank two because $e,Ae,A^{-k-1}e$ are independent. In eigen-coordinates a dependence would put three distinct points of the strictly convex graph $y=x^{-k-1}$ for $x>0$ on a line. This proves Theorem~2.
+
+\lead{Tails.} Conditional on the states, disjoint blocks of output letters use independent bits. The probability of the specified pattern in one block lies between $4^{-L}$ and $(3/4)^L$. Disjoint trials and a union bound over starting positions give
+\[
+ \Pr(M>kL)\le(1-4^{-L})^k,\qquad
+ \Pr(M\le n)\le n(3/4)^L .
+\]
+Thus memory is almost surely finite, but its mean grows at least exponentially in $L$, by taking $n=\lfloor(4/3)^L/2\rfloor$. Even the first successful word has no uniform length bound at these fixed sizes and lower input probability. This does not address bounds involving the bit lengths of the probabilities.
+
+The accompanying \textsf{memory.py} compares conditional predictions after three spanning histories, rank-one minors and substring search for every word through length 12 at $3\le L\le12$.
+
+\provenance{Sinity directed the work. AI systems developed and checked the arguments, code and text. No human peer review or priority claim.}
+\end{document}
