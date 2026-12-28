@@ -1,5 +1,7 @@
 # Finite memory under one-dependence and its loss under every merger
 
+> This paper is now part of [*How much memory does a one-dependent sequence need?*](https://github.com/Sinity/determinantal-entropy/tree/master/one-dependent), Theorems 6 and 7. The files here stay as they were.
+
 [Paper](one-dependent.pdf) · [LaTeX source](one-dependent.tex) · [Exact checks](check.py)
 
 Leave one letter unread and everything before it is independent of everything after it. Read that letter and a long history can matter for prediction. In the example on page 3, the last three letters suffice, and **BA** is the only two-letter ending that can still leave earlier information relevant. Merge any two of the three letters and no finite length suffices.
