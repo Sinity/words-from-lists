@@ -31,6 +31,12 @@ lake build Check.Tangrams       # prints the axiom reports
 
 Comparator accepted the four statements against [`Challenge/Tangrams.lean`](../../lean/Challenge/Tangrams.lean), which needs only Mathlib, with Lean's own kernel and with the independent checker NanoDa (28 December 2026, 14 minutes, 4.5 GiB); the configuration is [`comparator/tangrams.json`](../../lean/comparator/tangrams.json).
 
+### Sharpness on four letters
+
+The [supplement](../../lean/TangramSix/Sharp.lean) proves `Tangram.Four.sharp` with the same definition of avoidance. The word 010201030102010 avoids tangrams for every cut budget. Every nonempty factor has some letter with odd multiplicity. Together with `four_letters`, this proves that the maximum length on four letters is 15 whenever k ≥ 6. The count of 238 extremizers up to renaming is computational.
+
+Run `lake build TangramSix.Sharp` from the Lean directory. The kernel checked the example with only the three axioms above. The earlier Comparator run covers the original four statements. AI systems developed and checked this supplement under Sinity’s direction.
+
 ## An explicit bound
 
 The formula in Theorem 1 holds for *k* → ∞ and says nothing about a given *k*. The earlier working paper [*The cost of avoiding tangrams to bounded additive error*](explicit-bounds.pdf) ([source](explicit-bounds.tex)) has written proofs that *t*(*k*) lies between *S* − 4 and *S* + 9 with *S* = log *k* + log log *k* − log log log *k*, if log *k* ≥ 2^56.
