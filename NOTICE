@@ -14,7 +14,7 @@ Material by others
 
 The catalogue definitions and problem statement reproduced in the files Challenge.lean,
 SquareFree/CoreBase.lean, SquareFree/Adaptive.lean, SquareFree.lean and Check.lean of
-lean-three-letters/ are adapted from the Left to Solve project.
+lean-three-letters/ and lean-three-letters-packed/ are adapted from the Left to Solve project.
 Copyright 2026 Guillaume Baud and the Left to Solve contributors.
 https://github.com/lefttosolve2/open-math-agents/blob/a1b7838a4c0d924b38d9067664d5449f1b6970ab/statements/square-free-words-from-three-letter-lists.lean
 The original imports and supporting material were expanded for the proof. Check.lean uses a
