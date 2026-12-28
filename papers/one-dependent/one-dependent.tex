@@ -1,0 +1,267 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{174965}
+\usepackage[colorlinks,allcolors=ink,pdfauthor={Sinity},pdftitle={Finite memory under one-dependence and its loss under every merger}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Sinity\quad / \quad One-dependent words}
+\fancyhead[R]{\small\color{ink}Research preprint}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\iid}{i.i.d.}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\color{ink}\small\textsc{Research preprint}\hfill 28 December 2026}\par
+\vspace{1em}
+\noindent{\LARGE\bfseries Finite memory under one-dependence\\[3pt] and its loss under every merger\par}
+\vspace{.7em}
+\noindent{\large Sinity}\par
+\vspace{1em}
+\noindent\textbf{Abstract.}
+Three symbols suffice for a stationary one-dependent process of any prescribed positive finite Markov order. Together with a lemma of Mat\'u\v{s}, this gives the minimum alphabet. We also construct processes of Hankel rank $n\ge3$ attaining the known upper bound $\binom n2$ on finite order, for which every nonconstant, noninjective recoding of the symbols has infinite order. The conditional symbol probabilities given two adjacent independent hidden states can be positive, rational and arbitrarily close to uniform. A three-symbol example of order three exhibits both phenomena.
+
+\section{What does one missing symbol erase?}
+In a stationary process $(X_i)_{i\in\mathbb Z}$ on a finite alphabet, write $p(w)$ for the probability of a word, with $p(\varnothing)=1$. Under \emph{one-dependence}, the past through $i$ and the future from $i+2$ are independent. If we see the intervening letter, they may become dependent. The \emph{Markov order} is the least $k\ge0$ such that
+\begin{equation}\label{test}
+ p(uwv)p(w)=p(uw)p(wv)\qquad (|w|=k,\ u,v\text{ arbitrary words}),
+\end{equation}
+or infinity if none exists. This condition persists at greater lengths by conditioning on the last $k$ letters. The \emph{Hankel rank} is the rank of $(p(uv))_{u,v}$.
+
+\begin{theorem}\label{three}
+For every $k\ge1$ the minimum alphabet size at exact order $k$ under stationarity and one-dependence is three. A ternary example has Hankel rank $k+1$.
+\end{theorem}
+\begin{theorem}\label{all}
+Let $n\ge3$, $D=\binom n2$, $m=D+n$ and $\tau>0$. There is a stationary one-dependent process on $m$ letters of Hankel rank $n$ and order $D$. For this same law \emph{every} map of the letters with image size $2,\ldots,m-1$, applied at each time, gives infinite Markov order. In the model below one can impose
+\[
+ \left|m M_a(i,j)/\pi_i-1\right|<\tau\qquad\text{for all }a,i,j.
+\]
+For $n\ge4$ one can also require every letter matrix to have rank two.
+\end{theorem}
+
+\noindent\textbf{Model.}
+Both constructions use a positive rational probability column $\pi$ and strictly positive rational matrices with $\sum_a M_a=\pi\ell$, where $\ell=\one^\top$. Put \iid\ states of law $\pi$ at the vertices of the integer line. Given the states, label edges independently, with probability $M_a(i,j)/\pi_i$ for $a$ on edge $(i,j)$ in state coordinates. Cancelling the vertex weights leaves
+$p(w)=\ell M_w\pi$ with matrices multiplied in written order. Disjoint sets of states and edge marks give one-dependence, and translation invariance gives stationarity. A rank-one $M_w$ implies \eqref{test} by factorization.
+
+\newpage
+\section{Why three letters suffice}
+\noindent\textbf{The binary obstruction.}
+Mat\'u\v{s} \cite[Lemma 2]{matus} proved that every stationary binary one-dependent process of finite Markov order is \iid{} We give a short run-series proof. Include the empty word in the series
+\[
+ R(z)=\sum_{j\ge0}p(1^j)z^j,\qquad S(z)=\sum_{j\ge0}p(0^j)z^j .
+\]
+The run involution of \cite{py} gives $S(z)=R(-z)(1+zS(z))$. Indeed, expand the zero-run indicator as a product of $1-X_i$. In each term the selected ones form runs separated by gaps, so their probabilities multiply. Split off the initial selected run, possibly empty, and then either end or leave one unselected site and start again.
+
+Finite order makes each run sequence eventually geometric by conditioning on its constant suffix. Eventual zeros are allowed. Each reduced denominator thus has degree at most one. Write $R(-z)=P/Q$ in lowest terms with both constant terms 1. Then $S=P/(Q-zP)$ is reduced too. A nonconstant $P$ would give denominator degree at least two. Hence $P=1$, so $p(1^j)=p(1)^j$. The moments on arbitrary subsets factor by their separated runs. Inclusion-exclusion gives the \iid\ law, proving the lower bound even with forbidden words.
+
+\medskip
+\noindent\textbf{The construction.}
+Put $n=k+1$, $\pi=\one/n$, $q=\ell+\eta(e_1^\top-e_n^\top)$ and
+\[
+ w_i=e_i-e_n-q(e_i-e_n)\pi \quad(1\le i\le k).
+\]
+Since $q\pi=1$, projection along $\pi$ carries the basis $e_i-e_n$ of $\ker\ell$ to this basis of $\ker q$. In particular $\ell w_1=-2\eta$ and $\ell w_k\ne0$ for $\eta>0$. Define $N\pi=Nw_k=0$ and $Nw_i=w_{i+1}$ for $i<k$. Take
+\[
+ A_\pm=\tfrac13\big[(\pi\pm\epsilon w_1)q\ \pm\epsilon N\big],
+ \qquad C=\pi(\ell-2q/3).
+\]
+Their sum is $\pi\ell$. First choose $\eta>0$ small, then $\epsilon>0$ small, both rational, for positivity by continuity. Any product containing $C$ has rank one. On $\ker q$ each $A_\pm$ acts by $\pm\epsilon N/3$, so every product of length $k$ kills that hyperplane or contains $C$. Thus order $k$ suffices.
+
+For any product $W$ of $k-1$ signed letters, including the empty product for $k=1$, the columns $WA_+\pi,WA_-\pi$ differ by a nonzero multiple of $w_k$. They have equal positive $q$-mass since $q A_\pm=q/3$, but unequal $\ell$-mass. Hence the ratios of $\ell C=\ell-2q/3$ to $\ell$ on them differ. The conditional probability of a preceding $C$ depends on the following sign given the middle word, violating \eqref{test} at $k-1$.
+
+Finally $(3A_+)^j\pi=\pi+\sum_{i=1}^j\epsilon^i w_i$ for $0\le j\le k$. These columns span. The rows $\ell A_+^j$ for $0\le j<k$ on $w_1,\ldots,w_k$ have nonzero antidiagonal and zeros beyond it. The next row kills this hyperplane and is nonzero. Pairing these row and column bases yields an invertible Hankel minor of size $k+1$, proving Theorem~\ref{three}.
+
+\newpage
+\section{Three letters and three steps}
+In the preceding construction the indicator of $C$ is \iid\ since $C\pi=\pi/3$. Can we make every binary recoding of three letters, except the constant maps, have infinite order? At order three the following example does so. Take $\pi=(5,4,3)^\top/12$ and
+\[
+\begin{aligned}
+ 2304A&=\begin{pmatrix}633&477&621\\468&188&260\\183&283&355\end{pmatrix},
+ &2304B&=\begin{pmatrix}111&51&123\\84&148&292\\249&5&77\end{pmatrix},\\
+ 2304C&=\begin{pmatrix}216&432&216\\216&432&216\\144&288&144\end{pmatrix}.
+\end{aligned}
+\]
+The sum $A+B+C$ is $\pi\ell$. To see why just one two-letter word matters, put $x_i=(\one+e_i)/4$, $h=(3,-1,-1)$ and $z=49x_2-46x_3$. Then
+\[
+ A=x_1(13,10,13)/24+zh/576,\qquad
+ B=x_2(5,2,5)/24-zh/576.
+\]
+The two displayed rows divided by 24 send $z$ to $0,-1$ respectively, and $h$ kills $H=\langle x_2,x_3\rangle$ but $hx_1=1$. Both $A,B$ have rank two. Their images are $\langle x_1,z\rangle$ and $H$ respectively. On the first plane only $B$ has rank two, and on the second both have rank one. Since $C$ has rank one, $BA$ is the only rank-two pair. It cannot overlap itself by one letter, so all triples have rank one. Direct multiplication gives
+\[
+ p(CBAB)p(BA)-p(CBA)p(BAB)=529/1146617856 .
+\]
+Thus the order is three. For $X=A,B,C$ respectively the values of $p(XX)-p(X)^2$ are $359/82944,-97/82944,1/288$. Each binary merger singles out one of these letters. Its indicator remains one-dependent and fails independence, hence has infinite order by Mat\'u\v{s}'s lemma.
+
+\subsection*{The rank bound used here and below}
+We recall the argument of \cite[Theorems 4.4 and 5.1]{sofic}. Restrict the representation to the span of $M_v\pi$ and quotient by the common kernel there of the rows $\ell M_u$. Both spaces are invariant under every letter, by adjoining a letter to a word. The resulting dimension $s$ is the Hankel rank since the evaluation map $x\mapsto(\ell M_u x)_u$ sends the spanning columns to the Hankel columns. The testing rows and columns now span. Hence \eqref{test} for $p(w)>0$ forces $M_w=(M_w\pi)(\ell M_w)/p(w)$ in these coordinates.
+
+On $\Lambda^2\R^s$ let $V_j$ span the images of all length-$j$ products of the induced maps $\Lambda^2 M_a$. Then $V_{j+1}=\sum_a(\Lambda^2 M_a)V_j$ gives a descending chain in which equality persists. Since $\Lambda^2 M_w=0$ exactly at rank at most one, finite order for our positive laws is bounded by $\binom s2$. Consequently order $D$ in $n$ coordinates proves exact rank $n$, including the example above.
+
+\newpage
+\section{A longest chain with positive letters}
+We prove Theorem~\ref{all}. Fix a small rational $0<\rho<1$. Use the positive basis and dual
+\[
+ x_i=(1-\rho)\one/n+\rho e_i,\qquad
+ h_i=(e_i^\top-(1-\rho)\ell/n)/\rho .
+\]
+List pairs $a=(i,j)$, $1\le i<j\le n$, in lexicographic order, also using their numbers $1,\ldots,D$. Put
+\[
+ y_{ij}=\begin{cases}x_{i+1}&j=i+1,\\ x_j-x_{j-1}&j>i+1,\end{cases}
+ \quad U_a=x_i\wedge y_a,\quad
+ f_a=\ell+\sum_{r<j}\eta_{a,r}h_r,\quad L_a=h_i\wedge f_a .
+\]
+The $U_a$ are a basis by successive differences within each block of fixed $i$. The alternating form $L_a$ kills every $U_c$ with $c>a$. In later blocks $h_i$ kills both factors, and in the same block the later difference has both indices at least $j$, where $f_a x_r=1$. The diagonal $L_a(U_a)$ is $1$ for adjacent indices and $-\eta_{a,j-1}$ otherwise. Take the latter parameters nonzero when used.
+
+For each $a<D$ with successor $b=(k,l)$ take one letter
+\[
+ A_a=\alpha_a[(x_k+s_a y_b) f_a+t_a y_b h_i],
+ \qquad \Lambda^2 A_a=-\alpha_a^2 t_a U_b L_a.
+\]
+The second formula follows by alternating the two summands. Thus every nonzero transition moves strictly forward in the basis. Adjoining rank-one letters preserves this. Every length-$D$ product then has rank at most one, while
+$W=A_{D-1}\cdots A_1$ has exterior action a nonzero multiple of $U_D L_1$ when all $\alpha_a t_a\ne0$. The rightmost matrix acts first.
+
+\subsection*{Completing the probability law}
+Use $n+1$ extra letters with columns $u_i=x_i$ and $u_*=\sum_i u_i/n$. Put $c_i=1/n$, $c_*=-1$. Choose positive weights of total one on these indices, let $\pi=\sum_z w_z u_z$, and center a free row $d$ by $h=d-(d\pi)\ell$. For $A=\sum_{a<D} A_a$, set
+\[
+ R_i=u_i(w_i\ell+\kappa c_i h-h_i A),\qquad R_*=u_*(w_*\ell-\kappa h).
+\]
+Since $\sum_z c_z u_z=0$ and $\sum_i x_i h_i=I$, all letters sum to $\pi\ell$.
+
+Let $N_i$ count steps with leading column $x_i$. At $s=t=\eta=\kappa=0$, $\alpha_a=1/m$, $w_i=(N_i+1)/m$, $w_*=1/m$, each matrix is its leading column times $\ell/m$. As $\rho$ tends to zero, these columns and $\pi$ tend to $\one/n$. Fix $\rho$ small enough for strict positivity and the error bound in Theorem~\ref{all}. They hold throughout an open neighborhood.
+
+To witness order $D$, take $R_*$ on the left of $W$ and $R_n$ on the right. Indeed $L_1(\pi\wedge R_n\pi)\ne0$ since $R_n\pi$ is a positive multiple of $x_n$, $h_1\pi>0$ and $f_1 x_n=1$. On $U_D=x_{n-1}\wedge x_n$ the rows $\ell,\ell R_*$ separate the two directions when $\kappa h(x_n-x_{n-1})\ne0$. Their determinant on $W\pi,WR_n\pi$ is precisely the discrepancy in \eqref{test}.
+
+\newpage
+\section{One obstruction for each possible merged class}
+For a nonempty subset $S$ of the alphabet write $M=\sum_{a\in S}M_a$, $r_j=\ell M^j\pi$ and
+$H_j(S)=r_j r_{j+2}-r_{j+1}^2$. If $S$ is one class of a finite-order recoding, its positive run probabilities $r_j$ are eventually geometric, say with ratio $\lambda$. This implies $H_n(S)=0$. Indeed $M$ is invertible on $\im M^n$ by stabilization of the images. On this space the span of a sufficiently late tail of $M^j\pi$ is invariant and thus also invariant under the inverse. The row $\ell(M-\lambda I)$ kills the tail, hence kills $M^j\pi$ for every $j\ge n$.
+
+Checking just the binary projections of a recoding would be insufficient, as projections can increase order. Instead we test runs of an actual class of the recoding. Every partition of the stated sizes contains a class with $2\le |S|<m$. We show $H_n(S)$ is a nonzero polynomial for each such $S$, eliminating one weight by the sum constraint. Different specializations may witness different polynomials, and need not be positive.
+
+If $M=g\ell+v b$ with $b\pi=0$, then for $e=(1,0)^\top$,
+\begin{equation}\label{run}
+ T=\begin{pmatrix}\ell g&\ell v\\b g&b v\end{pmatrix},\qquad
+ r_j=e^\top T^j e,\qquad H_j=(\ell v)(bg)(\det T)^j .
+\end{equation}
+Indeed $T$ acts on the two evaluations $\ell,b$. Factor the run matrix using rows $e^\top,e^\top T$, middle factor $T^j$ and columns $e,Te$.
+
+\medskip
+\noindent\textbf{No extras in $S$.}
+Keep two selected steps $a<c$, zeroing all others by their $\alpha$'s. Set $t=0$ and choose their sum as $u\ell+v f_c$ with $\ell u=\ell v=1$, $v$ the later leading column and $f_c u\ne f_c v$. For distinct leading indices take the earlier column $u=x_k$ and $f_c=\ell+h_k$, allowed since $k$ is below the second index of $c$. If both lead at $k$, write $(k,l)$ for the successor of $a$. Normalize $x_k+s y_{k,l}$ to obtain $u$ using $\alpha_a$, with small $s\ne0$. Take $f_c=\ell+h_{l-1}$, allowed since $l$ is at most the second index of $c$. For $l=k+1$ normalization changes the $k$-coordinate, otherwise $h_{l-1}u=-s$. Set $\pi=v$ by the weights. Then $g=u+v f_c v$, $b=f_c-(f_c v)\ell$ give $bg=bu\ne0$ and $\det T=-bg$.
+
+\medskip
+\noindent\textbf{All extras in $S$.}
+Keep only one step outside $S$, namely $\alpha u f$ with $u=x_k$ its leading column and $f=\ell+h_k$. At a change of block $k=i+1<n=j$, so this row is still allowed. Now $M=\pi\ell-\alpha u f$. Choose weights with $f\pi\ne fu$ and $f\pi\ne0$, and $\alpha\ne0$. Then
+\[
+ g=\pi-\alpha(f\pi)u,\qquad v=-\alpha u,\qquad b=f-(f\pi)\ell
+\]
+give $bg=-\alpha(f\pi)bu$, $\ell v=-\alpha$ and $\det T=-\alpha bu$, all nonzero.
+
+\newpage
+\noindent\textbf{Between two and $n$ extras in $S$.}
+Let their indices form $Z$. Zero all steps and take $\kappa=1$. Then
+\[
+ g=\sum_{z\in Z} w_z u_z,\qquad v=\sum_{z\in Z} c_z u_z,\qquad b=h .
+\]
+We have $\ell v\ne0$ since no nonempty proper subset of the coefficients $c_z$ sums to zero. Generically $g$ is parallel to neither $v$ nor $\pi$. Indeed $g/(\ell g)$ can approach two distinct columns of $Z$ while $v$ stays fixed. To separate $g$ from $\pi$, concentrate the weights on one column inside and one outside $Z$, with both weights positive. These two conditions can hold together since each excludes a proper polynomial zero set. Now $(\ell g)v-(\ell v)g$ is nonzero of mass zero, hence independent of $\pi$. A generic row $h$ killing $\pi$ is nonzero on this vector and on $g$, giving $\det T\ne0$ and $bg\ne0$.
+
+\medskip
+\noindent\textbf{One extra in $S$.}
+Write $z$ for its index. Keep one selected step $\alpha u\ell$ with $u=x_k+s y_{k,l}$ nonparallel to $u_z$, possible since the two directions are independent. With $\kappa=1$ take
+\[
+ g=w_z u_z+\alpha(u-\gamma u_z),\quad v=c_z u_z,\quad b=h,\qquad
+ \gamma=\begin{cases}h_z u&z\ne *,\\0&z=*.\end{cases}
+\]
+Choose $\pi$ nonparallel to $u_z$ with $w_z>0$, then $\alpha\ne0$ sufficiently small. Again $g$ is parallel to neither $\pi$ nor $v$, and the same row argument applies.
+
+\medskip
+\noindent\textbf{A single law.}
+Multiply the finitely many $H_n(S)$ by the nonvanishing factors for the observed order witness. This is a nonzero polynomial in free parameters. Its nonzero set is dense and open, so the positive neighborhood contains a rational point meeting every condition. This proves the basic assertion of Theorem~\ref{all}.
+
+\section{Making every letter have rank two}
+Assume $n\ge4$. Keep the step matrices fixed in form. Let $y=x_n-x_{n-1}=y_{1,n}$ and $H=\ker h_1$. Replace the extra columns by
+\[
+ u_i=x_i+d_i(x_2-x_3),\qquad u_*=\sum_i u_i/n
+\]
+for sufficiently small distinct positive rational $d_i$. Use the new dual basis $q_i$ in place of $h_i$ in the correction $-h_i A$ only. Then $q_1=h_1$. Impose $dy=0$ on the free row, so $hy=0$. The sum identity and open positivity and error conditions persist by continuity from the base point of Section 4.
+
+In $\R^n/\R y$ the projected extra columns are pairwise distinct and differ from every projected $x_j$. Indeed the displacement is transverse to $y$ even at $n=4$. Before displacement only the last two $x_j$ coincide there, and $h_1 u_*=1/n$ distinguishes the average. All these columns have mass one, so distinctness excludes parallelism.
+
+\newpage
+For the two mixed cases of Section 5 work in this quotient. With several extras the argument used only distinctness of the mass-one columns and $\ell v\ne0$. With one extra take $u=x_k$, distinct after projection from $u_z$, and use $q_z$ for the correction when $z$ is ordinary. The required separating rows lift to rows killing $y$. With no extras or all extras the old specializations still apply, using signed weights if necessary to set $\pi=v$ in the new basis. These are polynomial tests with the displaced basis fixed.
+
+For the order witness use $B=A_{D-1}$ on both sides of $W$. Its source is $(n-2,n)$ and its target is $(n-1,n)$. Thus $B\pi$ is positive in $H$, $h_1\pi=w_1+w_*/n>0$ and $f_1 B\pi=\ell B\pi>0$. Also
+\[
+ \ell B(x_{n-1}-x_n)=\alpha_{D-1}(1+s_{D-1})\eta_{D-1,n-1}\ne0
+\]
+for our small parameters with nonzero diagonal. The same polynomial argument now gives all run and order witnesses at once, before the final perturbation.
+
+Write each extra as $u_z r_z$. Replace it by
+\[
+                   u_z r_z+\theta c_z y h_1 .
+\]
+The perturbations sum to zero. For small nonzero rational $\theta$ the columns are independent by mass and the rows by the mixed signs of $h_1$ and positivity of $r_z$. The open inequalities and all witnesses persist.
+
+We must still verify the upper cutoff. The new exterior maps have row forms proportional to $r_z\wedge h_1$, killing the entire tail $\Lambda^2 H$ spanned by pairs with first index at least two. Their images lie along $u_z\wedge y$, in that tail except possibly for a component along $U_{1,n}$ when $z=1,*$. In those two cases $r_z y=0$: indeed $\ell y=hy=0$ and $h_1 A y=0$ because steps with leading index 1 have source second index below $n$ and kill $y$, while the others have image in $H$. Thus these forms also kill $U_{1,n}$. All transitions still move strictly forward. This proves the strengthening.\hfill$\square$
+
+\subsection*{The two smallest ranks}
+Rank one forces independence by the rank criterion. At rank two, order one with every binary merger of infinite order already occurs on three letters. Put $\pi=(1,1)^\top/2$, $v=(1,-1)^\top$, $s=(-2,-1,3)$ and $c=(4,-5,1)$. Take
+\[
+ M_i=(\pi+t s_i v)(\ell/3+t c_i v^\top),\qquad i=1,2,3.
+\]
+The two triples have zero sum and are orthogonal, so the sum of the matrices is $\pi\ell$. For small positive rational $t$ the edge probabilities are positive and arbitrarily close to uniform. Each matrix has rank one, yet $p(ii)-p(i)^2=2t^2s_i c_i/3\ne0$. Thus the order is exactly one, the Hankel rank is two and every binary merger has infinite order by the binary obstruction.
+
+\subsection*{How far can the alphabet shrink?}
+At exact order $D$ in $n$ coordinates, let $r_a=\rk M_a$. Then
+$\sum_a\binom{r_a}{2}\ge D-1$. Indeed the representation is minimal by the rank bound, so all products of length $D$ have rank one. Follow a surviving exterior vector through $D-1$ letters. Its successive outputs are independent: if one lay in the span of later ones, applying the remaining operators would kill all those later vectors by the length-$D$ cutoff but preserve the chosen one. Occurrences of each letter therefore contribute independent outputs in its exterior image. In rank four a ternary sharp example needs at least one rank-three letter, since an invertible letter would preclude a cutoff. Can three letters in the positive model achieve rank four, order six and infinite order after each binary merger?
+
+\newpage
+\section{Scope, comparisons and checks}
+Mat\'u\v{s} \cite[Proposition 1 and Lemma 2]{matus} gives the first-order alphabet threshold and the binary obstruction for arbitrary finite order. Our construction attains the three-letter threshold at every positive order under one-dependence. It makes no minimal-rank assertion for a prescribed ternary order. For binary run methods see \cite{bdf,py}.
+
+B\'eal et al.\ \cite{sofic} recall Holland's rank criterion, prove the binomial bound and attain it on three letters without imposing our joint conditions. Their ternary construction uses matrices with zero entries. We ask for strict positivity, one-dependence, extremal order and loss of finite memory under every proper nonconstant symbol identification, allowing the alphabet to grow with rank. Our assertion concerns one stationary law and all its symbol maps. For the different quantifier over starting distributions in strong higher-order lumpability see Geiger and Temmel \cite{gt}. The literature search on 28 December 2026 was not exhaustive. We make no priority claim.
+
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Statement & Verification scope\\
+\midrule
+Theorem 1 and binary obstruction & Written proof only\\
+Three-state example and rank bound & Written proof only\\
+Theorem 2 including the rank-two variant & Written proof only\\
+Small ranks and alphabet constraint in Section 6 & Written proof only\\
+\bottomrule
+\end{tabular}
+\end{center}
+The accompanying \texttt{check.py} supplements the proofs with exact finite examples. It checks the three-state example, small ternary shifts and all candidate merged classes for selected ranks. The finite computations are unnecessary for the general proofs. No theorem here has been formalized in Lean in this work.
+
+\medskip
+\noindent\textbf{Disclosure.}
+Under Sinity's direction, AI systems developed the mathematical arguments, checks and text, including separate AI proof review. There has been no independent human review. The paper is available under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0} and the repository's Apache 2.0 licence.
+
+\begin{thebibliography}{5}\small
+\bibitem{sofic}
+M.-P. B\'eal, E. Gilburg, V. Jug\'e, J. Mairesse and D. Perrin.
+\href{https://arxiv.org/abs/2604.11212v2}{Sofic measures}. arXiv:2604.11212v2 (2026).
+\bibitem{bdf}
+A. Borodin, P. Diaconis and J. Fulman.
+\href{https://arxiv.org/abs/0904.3740}{On adding a list of numbers (and other one-dependent determinantal processes)}.
+\emph{Bull. Amer. Math. Soc.} 47 (2010), 639--670.
+\bibitem{gt}
+B. C. Geiger and C. Temmel.
+\href{https://arxiv.org/abs/1212.4375}{Lumpings of Markov chains, entropy rate preservation, and higher-order lumpability}.
+\emph{J. Appl. Probab.} 51 (2014), 1114--1132.
+\bibitem{matus}
+F. Mat\'u\v{s}.
+\href{https://www.numdam.org/item/AIHPB_1998__34_4_407_0/}{Combining $m$-dependence with Markovness}.
+\emph{Ann. Inst. H. Poincar\'e Probab. Statist.} 34 (1998), 407--423.
+\bibitem{py}
+J. Pitman and Z. You.
+\href{https://arxiv.org/abs/2105.08255}{Stationary 1-dependent counting processes: from runs to bivariate generating functions}. arXiv:2105.08255 (2021).
+\end{thebibliography}
+\end{document}
