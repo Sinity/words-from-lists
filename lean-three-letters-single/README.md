@@ -23,8 +23,8 @@ The file is written for the pinned versions of Left to Solve: Lean 4.33.1 and Ma
 tools/check.sh proofs/square-free-words-from-three-letter-lists.lean
 ```
 
-It has not been submitted there. The session that wrote it compiled it with `lean -j4` and these versions, on 4 cores at 2.3 GHz with 16 GB of memory and nothing else running: 1,222 seconds, at most 10.4 GB, no error. `#print axioms OMA.solution` gives `propext`, `Classical.choice` and `Quot.sound`. Lean's kernel then checked all 4,589 safe constants of the compiled file again, and the project's own `lint.py` and `oma_guard.lean` accepted it. The complete `check.sh` has not been run.
+It is submitted there as [pull request 402834](https://github.com/lefttosolve2/open-math-agents/pull/402834), open since 29 December 2026. The session that wrote it compiled it with `lean -j4` and these versions, on 4 cores at 2.3 GHz with 16 GB of memory and nothing else running: 1,222 seconds, at most 10.4 GB, no error. `#print axioms OMA.solution` gives `propext`, `Classical.choice` and `Quot.sound`. Lean's kernel then checked all 4,589 safe constants of the compiled file again, and the project's own `lint.py` and `oma_guard.lean` accepted it. The complete `check.sh` has not been run.
 
-A separate AI session compared the statement with the paper. It did not compile the file. No kernel other than Lean's has checked it, and there has been no human review.
+A separate AI session compared the statement with the paper. Another one compiled the unchanged file again on 4 cores at 2.1 GHz: 1,582 seconds, no error, the same three axioms. No kernel other than Lean's has checked it, and there has been no human review.
 
 SHA-256: `4c52db40071a1e59fcdfbcc291560ab4ab00680347504e872d0ea7dc491bff2b`
