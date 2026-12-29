@@ -1,0 +1,364 @@
+% Copyright 2026 Sinity. CC BY 4.0
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\documentclass[11pt,a4paper]{article}
+\usepackage[hmargin=27mm,vmargin=18mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,xcolor}
+\definecolor{ink}{HTML}{135675}
+\usepackage[colorlinks,allcolors=ink,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={Counting words at a given edit distance},pdfauthor={Sinity}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{Counting words at a given edit distance}
+\author{Sinity}
+\date{Research note \quad 29 December 2026}
+\raggedbottom
+\begin{document}
+\maketitle
+\begin{abstract}
+The edit distance of two words is the least number of insertions, deletions and substitutions of single letters that lead from one to the other. Let $S_p(L,M)$ be the greatest number of words of length $L$ over $M$ letters that have distance $p$ from one word of length $L$. In 2010 Rob Grey published a table of these numbers on MathOverflow and asked for a formula. We determine the number of words at distance two from every word, and with it $S_2(L,M)$ for all $L$ and $M$. For at least three letters it is $\binom L2(M-1)^2+(M-1)(L-1)(L-2)$, attained exactly by the words in which any three consecutive letters are different. For two letters, words that consist of about $\sqrt{L/2}$ alternating blocks of almost equal lengths are best. For every fixed $p$ we find the leading term of $S_p(L,M)$ for large $L$, with explicit bounds. If $p$ is close to $L$, namely $M^3(L-p)\le L$, then $S_p(L,M)=\binom Lp(M-1)^p$, attained exactly by the words $a^ib^{L-i}$. All theorems are checked in Lean.
+\end{abstract}
+
+\section{Results}
+Let $D(x,y)$ be the edit distance or Levenshtein distance of the words $x$ and $y$, the least number of insertions, deletions and substitutions of single letters that turn $x$ into $y$. All words are over an alphabet with $M\ge1$ letters. For a word $x$ of length $L$ let $N_p(x)$ be the number of words $y$ of length $L$ with $D(x,y)=p$, and let
+\[
+S_p(L,M)=\max_{|x|=L}N_p(x).
+\]
+Rob Grey's question~\cite{mo} contains a table of these numbers for small $L$ and $M\le4$. The text of the question speaks of sets of words within distance $p$ of one another, but all entries of the table are the numbers $S_p(L,M)$. Clearly $S_0(L,M)=1$ and $S_1(L,M)=L(M-1)$. The question asks for a formula for $p>1$.
+
+For a word $x=x_1\dots x_L$ with $L\ge1$ we use four numbers.
+\begin{itemize}\itemsep0pt
+\item $R$ is the number of \emph{changes} of $x$, that is, of places $k<L$ with $x_k\ne x_{k+1}$.
+\item $f$ and $g$ are the lengths of the first and of the last run, the longest beginning and the longest end of $x$ in which all letters are equal. If $x$ has no change, then $f=g=L$.
+\item $A$ is the number of pairs $i,j$ with $j\ge i+2$ such that $x_i\dots x_j$ alternates between two different letters.
+\end{itemize}
+
+\begin{theorem}\label{t:exact}
+For every word $x$ of length $L\ge1$ over $M$ letters
+\[
+N_2(x)=\binom L2(M-1)^2+(M-1)\bigl((R-2)L+f+g\bigr)-A .
+\]
+\end{theorem}
+
+\begin{theorem}\label{t:three}
+Let $M\ge3$ and $L\ge1$. Then
+\[
+S_2(L,M)=\binom L2(M-1)^2+(M-1)(L-1)(L-2),
+\]
+and $N_2(x)=S_2(L,M)$ holds exactly for the words in which any three consecutive letters are pairwise different.
+\end{theorem}
+
+For $M=3$ this is $4(L-1)^2$ and for $M=4$ it is $\frac32\bigl(5(L-1)^2+(L-1)\bigr)$, as Rob Grey read off from the table.
+
+\begin{theorem}\label{t:two}
+Let $L\ge1$, let $b\ge1$ with $2b(b-1)+1\le L\le2b(b+1)+1$, and let $L=qb+r$ with $0\le r<b$. Then
+\[
+S_2(L,2)=\binom L2+L^2-(b+2)L+2-(b-r)\binom{q-1}2-r\binom q2 .
+\]
+\end{theorem}
+
+The values for $L=1,\dots,12$ are $0,1,4,9,16,27,40,56,74,95,118,144$. The formula gives
+\begin{equation}\label{asym}
+S_2(L,2)=\tfrac32L^2-\sqrt2\,L^{3/2}-L+O(\sqrt L).
+\end{equation}
+
+For larger distances we know the leading term.
+
+\begin{theorem}\label{t:growth}
+Let $M\ge2$ and $p\ge1$, and let
+\[
+\tau_p=\sum_{0\le k\le p/2}\frac{p!}{k!\,k!\,(p-2k)!}(M-1)^{p-k}.
+\]
+Then $p!\,S_p(L,M)\le\tau_p\,(L+2p)^p$ for all $L$. If $M\ge3$, then $p!\,S_p(L,M)\ge\tau_p\,\bigl(L-p(4p+5)\bigr)^p$ for all $L\ge p(4p+5)$. So for fixed $p$ and $L\to\infty$
+\[
+S_p(L,M)=\frac{\tau_p}{p!}L^p+O(L^{p-1})\quad(M\ge3).\qquad\text{Moreover}\quad S_p(L,2)=\frac{\tau_p}{p!}L^p+O(L^{p-1/2}).
+\]
+\end{theorem}
+
+In other words, $\tau_p$ is the constant term of the $p$th power of $M-1+(M-1)t+t^{-1}$. For $p=2$ and $M=2$ the error term has the right order by~\eqref{asym}.
+The numbers $\tau_1,\dots,\tau_4$ are $1,3,7,19$ for $M=2$ (central trinomial coefficients), $2,8,32,136$ for $M=3$ and $3,15,81,459$ for $M=4$. The table in the question shows a trace of them. The last two third differences in the columns for $p=3$ are $32$, $32$ for $M=3$ and $81$, $81$ for $M=4$.
+
+At the other end of the table there is a simple formula.
+
+\begin{theorem}\label{t:far}
+Let $M\ge2$ and $0\le p\le L$ with $M^3(L-p)\le L$. Then
+\[
+S_p(L,M)=\binom Lp(M-1)^p,
+\]
+and $N_p(x)=S_p(L,M)$ holds exactly for the words $x$ with at most one change, $x=a^ib^{L-i}$.
+\end{theorem}
+
+So if $L-p$ is fixed and $L$ is large, the simplest words are best. In contrast, the best words in Theorems~\ref{t:three} and~\ref{t:two} have changes at almost all places. The range in Theorem~\ref{t:far} is not optimal, but there is a limit.
+
+\begin{proposition}\label{p:limit}
+Let $L\ge3$ and $2\le p\le L$. If $M(L-p)+2>L$, then $S_p(L,M)>\binom Lp(M-1)^p$.
+\end{proposition}
+
+\paragraph{Earlier work.}
+A word of length $L$ at distance at most two from $x$ arises from $x$ by at most two substitutions or by one deletion and one insertion. Let $L_1(x)$ be the set of words that arise by one deletion and one insertion. Exactly $(M-1)(3L-f-g)-R+1$ of them also arise by at most two substitutions, so
+\begin{equation}\label{fll}
+N_2(x)=|L_1(x)|+\binom L2(M-1)^2-(M-1)(3L-f-g)+R-1 .
+\end{equation}
+Sala and Dolecek~\cite{sd} determined $|L_1(x)|$, and Theorem~\ref{t:exact} is equivalent to their formula. Bar-Lev, Etzion and Yaakobi~\cite{bey} proved the maximum of $|L_1(x)|$ for every alphabet. Sala, Gabrys and Dolecek~\cite{sgd} had stated it before for $M\ge3$. Theorems~\ref{t:three} and~\ref{t:two} are the analogues of Theorems~6 and~8 in~\cite{bey}. For at least three letters the best words are the same. For two letters, words with $b$ blocks are best for $|L_1(x)|$ if $2b(b-1)\le L\le2b(b+1)$. Our proofs are short and self-contained.
+
+For more insertions and deletions, exact numbers are known only in a few cases, see Table~1 in the paper by Pi and Zhang~\cite{pz}. We know no earlier source for Theorems~\ref{t:growth} and~\ref{t:far}. Charalampopoulos, Pissis, Radoszewski, Wale\'n and Zuba~\cite{cprwz} proved that among all words of length $L$ the words $a^L$ have the fewest words, of any length, within distance $k$. By Theorem~\ref{t:far} they have the most words of length $L$ at distances close to $L$.
+
+\section{Distance two}\label{s:two}
+We write $d(u,v)$ for the number of places in which two words $u$, $v$ of the same length differ, and $I(u)$ for the set of words that arise from $u$ by the insertion of one letter. The distance can be computed from the first letters. For words $u,v$ and letters $a\ne b$
+\begin{equation}\label{rec}
+D(au,av)=D(u,v),\qquad D(au,bv)=1+\min\{D(u,v),\,D(u,bv),\,D(au,v)\}.
+\end{equation}
+Moreover $D(u,v)\ge\bigl||u|-|v|\bigr|$. If $|u|=|v|$, then $D(u,v)=1$ means $d(u,v)=1$. If $|v|=|u|+1$, then $D(u,v)=1$ means $v\in I(u)$. Hence for $a\ne b$ and $|u|=|v|$
+\begin{equation}\label{iff}
+D(au,bv)=2\iff v\ne u\text{ and }\bigl(d(u,v)=1\text{ or }au\in I(v)\text{ or }bv\in I(u)\bigr).
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{t:exact}]
+Let $x=au$ and $n=|u|$. There are $N_2(u)$ words $av$ at distance two from $x$. We count the words $bv$ with $b\ne a$ by the three cases in~\eqref{iff}.
+
+(i) There are $n(M-1)$ words $v$ with $d(u,v)=1$, so this case gives $n(M-1)^2$ words $bv$.
+
+(ii) Let $d(u,v)\ge2$ and $au\in I(v)$. Then $v$ arises from $au$ by the deletion of a letter. The deletion of a letter from the $i$th run of $au$ gives a word $v_i$ that differs from $v_1=u$ in exactly $i-1$ places. So if $au$ has $R'$ changes, there are $\max(R'-1,0)$ such words $v$, each with $M-1$ letters $b$.
+
+(iii) Let $d(u,v)\ge2$ and $bv\in I(u)$. Since $v\ne u$, we have $u=bw$ and $v\in I(w)$. So $u$ is not empty and its first letter $b$ is not $a$. The set $I(w)$ has $n(M-1)+1$ elements. One of them is $u$. If $f'$ is the length of the first run of $u$, exactly $f'(M-1)$ others differ from $u$ in only one place. They arise by the insertion of a letter $e\ne b$ in or next to the first $f'-1$ letters of $w$. This leaves $(n-f')(M-1)$ words $v$.
+
+We have to subtract the number $K(a,b,w)$ of words $v$ that are counted in (ii) and in (iii), that is, with $v\in I(w)$, $abw\in I(v)$ and $d(bw,v)\ge2$. This is the length of the longest beginning of $w$ of the form $abab\dots$. Indeed, $v\ne bw$ and $abw\in I(v)$ imply that $v=az$ with $bw\in I(z)$, and $z\ne w$ since $d(bw,aw)=1$. If $w$ does not begin with $a$, then $az\in I(w)$ is only possible for $z=w$, so $K(a,b,w)=0$. Let $w=aw'$. Then $z\in I(w')$, and $z\ne aw'$, $baw'\in I(z)$ imply $z=bz'$ with $aw'\in I(z')$. One solution is $z'=w'$, and the others are the words $z=bz'$ that $K(b,a,w')$ counts. So $K(a,b,aw')=1+K(b,a,w')$, which proves the claim. In terms of $x=abw$ the number $K(a,b,w)$ is the number of $j\ge3$ for which $x_1\dots x_j$ alternates between two letters.
+
+Now we add these numbers for all ends $x_i\dots x_L$ of $x$. Case (i) gives $\binom L2(M-1)^2$, and the numbers that we subtract add up to $A$. Let $k_1<\dots<k_R$ be the changes of $x$. In case (ii) the word $x_i\dots x_L$ contributes $M-1$ times the number of changes $k_j\ge i$ with $j<R$. In case (iii) it contributes only if $i=k_j$ is a change and $j<R$, and then the first run of $u$ ends at $k_{j+1}$, so $n-f'=L-k_{j+1}$. For $R\ge1$ both cases together give $M-1$ times
+\[
+\sum_{j<R}k_j+\sum_{j>1}(L-k_j)=RL-k_R-(L-k_1)=(R-2)L+f+g,
+\]
+because $f=k_1$ and $g=L-k_R$. For $R=0$ they give $0=-2L+f+g$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:three}]
+For $L\le2$ all words have the same number $N_2(x)=\binom L2(M-1)^2$. Let $L\ge3$. The number $(R-2)L+f+g$ is $0$ for $R\le1$ and $(R-1)L-(k_R-k_1)$ for $R\ge1$. A further change increases it if $R\ge1$, by $L$ or by $L-(k_1-k)$ or $L-(k-k_R)$ for a new change $k$ outside of the others. So it is largest exactly if all $L-1$ places are changes, and then it is $(L-3)L+2=(L-1)(L-2)$. Moreover $A\ge0$, and $A=0$ holds if and only if $x$ has no part $aba$ with $a\ne b$. Both conditions hold exactly for the words in which any three consecutive letters are pairwise different. For $M\ge3$ there are such words.
+\end{proof}
+
+\section{Two letters}
+We write $\binom t2=t(t-1)/2$ for all integers $t$, so $\binom t2\ge0$. Cut a word $x$ over two letters between any two equal neighbours. The parts alternate between the two letters. We call them the \emph{blocks} of $x$. If $x$ has $b$ blocks with lengths $\ell_1,\dots,\ell_b$, then $R=L-b$ and $A=\sum_i\binom{\ell_i-1}2$. For $q\ge2$ let
+\[
+T_q(b)=L^2-(b+2)L+2-b\binom{q-1}2-(q-1)(L-qb).
+\]
+
+\begin{lemma}\label{l:blocks}
+Let $x$ be a word over two letters with $b$ blocks and at least one change. Then $N_2(x)\le\binom L2+T_q(b)$ for every $q\ge2$. Equality holds if all blocks have length $q$ or $q+1$.
+\end{lemma}
+
+\begin{proof}
+The first $f-1$ blocks and the last $g-1$ blocks of $x$ have length one, and these are different blocks. So $f+g-2\le e$, where $e$ is the number of blocks of length one. For every $\ell$
+\[
+\binom{\ell-1}2=\binom{q-1}2+(q-1)(\ell-q)+\binom{\ell-q}2 .
+\]
+The last term is not negative, and for $\ell=1$ it is $\binom q2\ge1$. The sum over all blocks gives $A-e\ge b\binom{q-1}2+(q-1)(L-qb)$. With Theorem~\ref{t:exact} and $R=L-b$ we obtain $N_2(x)\le\binom L2+(L-b-2)L+2-(A-e)\le\binom L2+T_q(b)$. If all blocks have length $q$ or $q+1$, then $f=g=1$, $e=0$ and all inequalities are equalities.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:two}]
+For $L=1$ both sides are $0$. Let $L\ge2$ and let $b,q,r$ be as in the theorem, so $q\ge2$. Since $\binom q2=\binom{q-1}2+q-1$, the claim is $S_2(L,2)=\binom L2+T_q(b)$. By Lemma~\ref{l:blocks}, a word with $b-r$ blocks of length $q$ and $r$ blocks of length $q+1$ attains this value.
+
+For the upper bound it is enough to find for every integer $b'\ge1$ a number $q'\ge2$ with $T_{q'}(b')\le T_q(b)$. This covers all words with a change. For words $x$ without a change $N_2(x)=\binom L2$, and they are covered by $b'=L-1$, because $2T_{q'}(L-1)=(q'-2)(q'+1)(L-2)+(q'-1)(q'-2)\ge0$. The functions $T_q$ are linear,
+\begin{equation}\label{linear}
+T_q(b')=T_q(b)+(b'-b)s_q,\qquad s_q=\tfrac12(q-1)(q+2)-L .
+\end{equation}
+If $b=1$, then $L\le5$ and $q=L$. For $b'=1$ we take $q'=q$. For $b'\ge2$ we take $q'=2$, and
+\[
+T_2(b')=(L-2)(L-1-b')\le(L-2)(L-3)\le\tbinom{L-1}2=T_q(1).
+\]
+Let $b\ge2$. The bounds for $L$ give $2b-2\le q\le2b+2$. In each of the five cases we use $q'=q$ on one side of $b$ and another $q'$ on the other side.
+\[
+\renewcommand{\arraystretch}{1.12}
+\begin{array}{c|c|c|c|c}
+q&q'=q\text{ for}&\text{otherwise}&q'&T_{q'}\text{ at the nearest }b'\text{ minus }T_q(b)\\\hline
+2b-2&b'\ge b&b'\le b-1&2b&2b^2-2b+1-L\le0\\
+2b-1&b'\ge b&b'\le b-1&2b&-(b-1)\\
+2b&b'\le b&b'\ge b+1&2b-1&-(b+1)\\
+2b+1&b'\le b&b'\ge b+1&2b&-1\\
+2b+2&b'\le b&b'\ge b+1&2b&L-2b^2-2b-1\le0
+\end{array}
+\]
+In each row $s_q$ and $s_{q'}$ have the right signs for~\eqref{linear}. They are at most $0$ where the range is $b'\ge b$ or $b'\ge b+1$, and at least $0$ in the other cases. Together with the last column this gives $T_{q'}(b')\le T_q(b)$ for all $b'\ge1$.
+\end{proof}
+
+For~\eqref{asym} note that the lengths of the blocks differ by at most one, so $\sum_i\binom{\ell_i-1}2=\frac12\bigl(\frac{L^2}b-3L+2b\bigr)+O(b)$. The formula becomes $\frac32L^2-\bigl(bL+\frac{L^2}{2b}\bigr)-L+O(b)$, and $b=\sqrt{L/2}+O(1)$ gives $bL+\frac{L^2}{2b}=\sqrt2L^{3/2}+O(\sqrt L)$.
+
+\section{The growth for a fixed distance}
+Let $m=M-1\ge1$ and let $c_q^d$ be the coefficient of $t^d$ in $(m+mt+t^{-1})^q$. So $c_0^0=1$, $c_0^d=0$ for $d\ne0$, and
+\begin{equation}\label{coef}
+c_{q+1}^d=m\,c_q^d+m\,c_q^{d-1}+c_q^{d+1}.
+\end{equation}
+By the multinomial theorem $\tau_p=c_p^0$.
+
+\begin{lemma}\label{l:upper}
+For every word $x$ and all $q$, $d$ there are at most $c_q^d\,(|x|+2q)^q/q!$ words $y$ with $|y|=|x|+d$ and $D(x,y)=q$.
+\end{lemma}
+
+\begin{proof}
+Let $N_q^d(x)$ be the number of these words. The claim is clear for $q=0$. If $q\ge1$ and $x$ is empty, then $N_q^d(x)=0$ for $d\ne q$, and $q!\,N_q^q(x)=q!\,M^q\le q^q(2m)^q=c_q^q(2q)^q$. Let $x=au$ and $D(au,y)=q+1$. By~\eqref{rec} we have $y=av$ with $D(u,v)=q+1$, or $y=bv$ with $b\ne a$ and $D(u,v)=q$ or $D(au,v)=q$, or $D(u,y)=q$. Hence
+\[
+N_{q+1}^d(au)\le N_{q+1}^d(u)+m\,N_q^d(u)+m\,N_q^{d-1}(au)+N_q^{d+1}(u).
+\]
+Let $T=|u|+2q+2$. By induction on $q$ and $|x|$, the right-hand side times $(q+1)!$ is at most $c_{q+1}^d\,T^{q+1}+(q+1)\,c_{q+1}^d\,T^q\le c_{q+1}^d\,(T+1)^{q+1}$.
+\end{proof}
+
+For the lower bound we make edits at places that are far from each other. Let $G\ge1$, and let $x$ be a word of length $L$ with the following property.
+\begin{equation}\label{window}
+\text{If $x_i\dots x_{i+G-1}=x_j\dots x_{j+G-1}$ and $i\ne j$, then $|i-j|>2p$.}
+\end{equation}
+Let $x^{(n)}$ be the word of the last $n$ letters of $x$. We go through $x^{(n)}$ from the left and make $q\le p$ edits. An edit is only allowed in front of a letter $a$ that is followed by a different letter. We may replace $a$ by a letter $b\ne a$, insert a letter $b\ne a$ in front of $a$, or delete $a$. After each edit at least $2G$ letters of $x^{(n)}$ are left unchanged before the next one. For $r\ge0$ let $Y_q(r,n)$ be the set of all words that arise in this way if at least $r$ letters are left unchanged before the first edit.
+
+\begin{lemma}\label{l:spread}
+Let $q\le p$ and $y\in Y_q(r,n)$. If a word has fewer than $r$ letters, its first $r$ letters mean the whole word.
+\begin{enumerate}\itemsep0pt
+\item[(a)] $D(x^{(n)},y)=q$, and $D(x^{(k)},y)\ge q-1$ for all $k$.
+\item[(b)] $D(x^{(k)},y)\ge q$ if $x^{(k)}$ and $x^{(n)}$ do not have the same first $r$ letters.
+\item[(c)] $D(x^{(k)},y)\ge q+1$ if $r>G$ and $x^{(k)}$ and $x^{(n)}$ do not have the same first $r-G$ letters.
+\item[(d)] $D(x^{(k)},y)\ge q+1$ if $r\ge2G$ and $k\ne n$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+If $k\ne n$ and $x^{(k)}$, $x^{(n)}$ have the same first $G$ letters, then $|k-n|>2p$ by~\eqref{window}. So for every word $y$ with $D(x^{(n)},y)=q$
+\begin{equation}\label{away}
+D(x^{(k)},y)\ge\bigl||y|-k\bigr|\ge|k-n|-q>q .
+\end{equation}
+Hence (d) follows from (a) and (c). For the other parts we need a consequence of~\eqref{rec}. Let $v$ be a word with $D(x^{(k)},v)\ge c$ for all $k$, and let $b$ be a letter. By induction on $k$ also $D(x^{(k)},bv)\ge c$ for all $k$, and more precisely
+\begin{equation}\label{front}
+D(x^{(k)},bv)\ge c+1\quad\text{unless}\quad x^{(k)}=bx^{(k-1)}\text{ and }D(x^{(k-1)},v)=c .
+\end{equation}
+
+We use induction along the construction of $y$. For $q=0$ we have $y=x^{(n)}$, and everything is clear. Let $q\ge1$ and let $a$ be the first letter of $x^{(n)}$.
+
+First let $a$ be left unchanged. Then $y=av$ with $v\in Y_q(\max(r-1,0),n-1)$, and (a) follows from~\eqref{rec} and~\eqref{front} with $c=q-1$. Let $x^{(k)}$ and $x^{(n)}$ not have the same first $r$ letters. If $x^{(k)}$ begins with $a$, then $x^{(k-1)}$ and $x^{(n-1)}$ do not have the same first $r-1$ letters, and $D(x^{(k-1)},v)\ge q$ by (b) for $v$. So~\eqref{front} with $c=q-1$ gives (b). Now let $r>G$. Then $D(x^{(k)},v)\ge q$ for all $k$. This is (b) for $v$ if $x^{(k)}$ and $x^{(n-1)}$ do not have the same first $r-1$ letters, and otherwise it follows from (a) for $v$ and~\eqref{away}, since $r-1\ge G$. If $x^{(k)}$ and $x^{(n)}$ do not have the same first $r-G$ letters and $x^{(k)}$ begins with $a$, then $D(x^{(k-1)},v)\ge q+1$ by (c) for $v$. So~\eqref{front} with $c=q$ gives (c).
+
+Now let there be an edit at $a$. Then $r=0$, and only (a) needs a proof. We have $y=bv$ or, for a deletion, $y=v$ with $v\in Y_{q-1}(2G,n')$, where $n'=n$ for an insertion and $n'=n-1$ otherwise. By (a) and (d) for $v$, $D(x^{(n')},v)=q-1$ and $D(x^{(k)},v)\ge q$ for $k\ne n'$. So $D(x^{(k)},y)\ge q-1$ for all $k$ by~\eqref{front}. For a deletion $q\le D(x^{(n)},v)\le D(x^{(n-1)},v)+1=q$. For $y=bv$
+\[
+D(x^{(n)},bv)=1+\min\{D(x^{(n-1)},v),\,D(x^{(n-1)},bv),\,D(x^{(n)},v)\}.
+\]
+All three numbers are at least $q-1$, and the first or the third one is $q-1$. So $D(x^{(n)},y)=q$.
+\end{proof}
+
+\begin{lemma}\label{l:count}
+Let $e$ be the number of places $i<L$ with $x_i=x_{i+1}$. Let $W=2G+1$ and $t_+=\max(t,0)$. Then
+\[
+p!\,N_p(x)\ge\tau_p\bigl((L-pW)_+^p-p\,e\,L^{p-1}\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+Let $K_q^d(r,n)$ be the number of words $y\in Y_q(r,n)$ with $|y|=n+d$, and let $e_n$ be the number of pairs of equal neighbours in $x^{(n)}$. By Lemma~\ref{l:spread}(a) it is enough to prove for all $q\le p$, $n\le L$ and $d$
+\begin{equation}\label{lower}
+q!\,K_q^d(0,n)\ge c_q^d\bigl((n-qW)_+^q-q\,e_n\,n^{q-1}\bigr).
+\end{equation}
+For $q=0$ both sides are $c_0^d$. Assume the claim for $q$ and let $n'=n-(q+1)W$. The claim for $q+1$ is clear if $n'\le0$, so let $n'\ge1$. Let $a$, $a'$ be the first two letters of $x^{(n)}$. If $a=a'$, then $K_{q+1}^d(0,n)=K_{q+1}^d(0,n-1)$ and $e_n=e_{n-1}+1$. If $a\ne a'$, then $e_n=e_{n-1}$ and
+\[
+K_{q+1}^d(0,n)=K_{q+1}^d(0,n-1)+m\,K_q^d(2G,n-1)+m\,K_q^{d-1}(2G,n)+K_q^{d+1}(2G,n-1).
+\]
+The four terms count the words for which $a$ is left unchanged, is replaced, gets a new letter in front of it, or is deleted. We have to show that these are different words. The words of the first kind begin with $a$, those of the second and third kind with a letter $b\ne a$, and those of the last kind with $a'$. If $bv$ is of the second and of the third kind, then $v\in Y_q(2G,n-1)\cap Y_q(2G,n)$, so $D(x^{(n)},v)=q$ by (a) and $D(x^{(n)},v)\ge q+1$ by (d). If $bv$ is of the last kind and also of the second or third one, then $b=a'$ and $v\in Y_q(2G-1,n-2)$, so $D(x^{(n-2)},v)=q$ by (a). But $v$ is also in $Y_q(2G,n-1)$ or $Y_q(2G,n)$, so $D(x^{(n-2)},v)\ge q+1$ by (d).
+
+We have $K_q^d(r,n)=K_q^d(0,n-r)$ for $r\le n$. So for $a\ne a'$ the claim for $q$, the claim for $q+1$ and $n-1$, and~\eqref{coef} give
+\[
+(q+1)!\,K_{q+1}^d(0,n)\ge c_{q+1}^d\bigl((n'-1)^{q+1}-(q+1)e_n(n-1)^q+(q+1)n'^q-(q+1)q\,e_n(n-1)^{q-1}\bigr).
+\]
+This is at least $c_{q+1}^d\bigl(n'^{q+1}-(q+1)e_nn^q\bigr)$, because $n'^{q+1}\le(n'-1)^{q+1}+(q+1)n'^q$ and $(n-1)^q+q(n-1)^{q-1}\le n^q$. For $a=a'$ the first inequality and $n'\le n$ are enough.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:growth}]
+The upper bound is Lemma~\ref{l:upper} for $q=p$ and $d=0$. For the lower bound let $s\ge p$ and $a\ne b$, and let $x$ consist of the last $L$ letters of the periodic word $\dots(ab)^sc(ab)^sc$. If $M\ge3$, let $c$ be a third letter and $s=p$. Then $e=0$. If $M=2$, let $c=b$. Then $x_i=x_{i+1}$ holds only at the end of a period, and $e\le L/(2s+1)+1$. In both cases the pair $bc$ of neighbours occurs only at the end of a period, so exactly once among $2s+2$ consecutive letters. Hence~\eqref{window} holds with $G=2s+2$, because the distance of two equal parts of this length is a multiple of $2s+1>2p$. Since $W=4s+5$, Lemma~\ref{l:count} proves the bound for $M\ge3$, and for $M=2$ and every $s\ge p$ it gives
+\begin{equation}\label{binary}
+p!\,S_p(L,2)\ge\tau_p\Bigl(\bigl(L-p(4s+5)\bigr)_+^p-p\Bigl(\frac L{2s+1}+1\Bigr)L^{p-1}\Bigr).
+\end{equation}
+For $s=\lceil\sqrt L\,\rceil$ and $L\ge p^2$ the right-hand side is $\tau_pL^p-O(L^{p-1/2})$.
+\end{proof}
+
+\section{Distances close to the length}
+Always $D(x,y)\le d(x,y)$. The number of words $y$ of length $L$ with $d(x,y)=h$ is $t_h=\binom Lh(M-1)^h$ for every $x$.
+
+\begin{lemma}\label{l:flat}
+Let $x=a^ib^j$. Then $D(x,y)=d(x,y)$ for every word $y$ of length $i+j$.
+\end{lemma}
+
+\begin{proof}
+A shortest sequence of edits from $x$ to $y$ gives a partition $y=y'y''$ with $D(x,y)\ge D(a^i,y')+D(b^j,y'')$. Let $|y'|\ge i$ and $y'=zz'$ with $|z|=i$. At most as many letters of $a^i$ and $y'$ can be matched as $y'$ has letters $a$. So $D(a^i,y')$ is at least the number of letters of $y'$ that are not $a$, and thus at least $d(a^i,z)$. Similarly $D(b^j,y'')\ge j-m$, where $m$ is the number of letters $b$ in $y''$, and $j-m\ge d(b^j,z'y'')$. Together $D(x,y)\ge d(x,y)$. The case $|y'|\le i$ is symmetric.
+\end{proof}
+
+\begin{lemma}\label{l:gain}
+Let $x$ be a word of length $L$ with at least two changes and let $3\le p\le L$. There are at least
+\[
+g_p=\binom{L-3}{p-3}(M-1)^{p-2}
+\]
+words $y$ of length $L$ with $d(x,y)=p$ and $D(x,y)<p$.
+\end{lemma}
+
+\begin{proof}
+Let $k<l$ be two consecutive changes of $x$. So $x_k=a$, $x_{k+1}=\dots=x_l=b$ and $x_{l+1}=c$ with $a\ne b\ne c$. Consider the words $y$ with $y_k=b$, $y_l=c$, $y_{l+1}\ne c$ that differ from $x$ in $p-3$ of the other $L-3$ places. There are $g_p$ of them, and $d(x,y)=p$. Instead of changing the letters in the places $k$, $l$ and $l+1$ of $x$, we can delete $x_k$ and insert $y_{l+1}$ behind $x_{l+1}$. This moves the letters $b^{l-k}c$ one place to the left, which has no effect in the places $k+1,\dots,l-1$ and gives the right letters in the places $k$ and $l$. So $D(x,y)\le p-1$.
+\end{proof}
+
+\begin{lemma}\label{l:ratio}
+Let $M\ge2$, $p\le L$, $M^3(L-p)\le L$ and $K=M^2+M+1$.
+\begin{enumerate}\itemsep0pt
+\item[(a)] $K\,t_{h+1}\le t_h$ for $p\le h<L$.
+\item[(b)] $t_p\le(K-1)\,g_p$ if $p\ge3$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $s=L-p$. (a) We have $(h+1)t_{h+1}=(L-h)(M-1)t_h$ with $L-h\le s$ and $h+1>L-s\ge(M^3-1)s=K(M-1)s$.
+
+(b) We have $(M+1)s\le L-2$, since $L\ge p\ge3$ if $s=0$, and $(M+1)s\le M^3s-2$ if $s\ge1$. So for $i=0,1,2$
+\[
+\binom{L-i}{p-i}=\frac{L-i}{p-i}\binom{L-i-1}{p-i-1}\le\frac{M+1}M\binom{L-i-1}{p-i-1}.
+\]
+Hence $t_p\le\bigl(\frac{M+1}M\bigr)^3(M-1)^2g_p\le M(M+1)g_p$, because $(M+1)^2(M-1)^2\le M^4$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:far}]
+If $x$ has at most one change, then $N_p(x)=t_p$ by Lemma~\ref{l:flat}. Let $x$ have at least two changes. Then $L\ge3$. Since $p=L$ or $L\ge8(L-p)\ge8$, also $p\ge3$. If $D(x,y)=p$, then $d(x,y)\ge p$. With Lemma~\ref{l:gain}
+\[
+N_p(x)\le t_p-g_p+\sum_{h=p+1}^Lt_h .
+\]
+The sum of Lemma~\ref{l:ratio}(a) over all $h$ gives $(K-1)\sum_{h>p}t_h\le t_p-t_L<t_p\le(K-1)g_p$. So $N_p(x)<t_p$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{p:limit}]
+The assumption implies $M\ge2$ and $p<L$. Let $a\ne b$. For $L=3$ we have $p=2$, and Theorem~\ref{t:exact} gives $N_2(aba)=t_2+2(M-1)-1$. Let $L\ge4$ and $x=ab^{L-2}a$. We describe edits from $x$ to a word $y$ by an \emph{alignment}, an order-preserving matching between some letters of $x$ and some letters of $y$. The other letters of $x$ are deleted, the other letters of $y$ are inserted, and matched letters are replaced if they are different. An alignment of $x$ and $y$ with $k$ insertions, $k$ deletions and $m$ matched pairs of equal letters has $L+k-m$ edits. Let $m_0$ be the number $m$ for the alignment without insertions and deletions. It contains all letters $y_i=b$ with $1<i<L$. Every other pair of equal letters contains $x_1$, $x_L$, $y_1=b$ or $y_L=b$. Since $x_1$ stands before all letters $b$ of $x$, there are no such pairs for both $x_1$ and $y_1=b$, and likewise at the other end. So there is at most one more pair at each end, and $m\le m_0+2$. Hence $D(x,y)<d(x,y)$ is only possible with $k=1$ and one more pair at both ends. This happens exactly for the words with
+\[
+y_1=b,\ y_{L-1}=a,\ y_L\ne a\qquad\text{or}\qquad y_1\ne a,\ y_2=a,\ y_L=b,
+\]
+and then $D(x,y)=d(x,y)-1$. With $g_h=\binom{L-3}{h-3}(M-1)^{h-2}$ as in Lemma~\ref{l:gain} and $e_h=\binom{L-4}{h-4}(M-1)^{h-4}$ there are $2g_h-e_h$ such words with $d(x,y)=h$. So $N_p(x)-t_p=2(g_{p+1}-g_p)-(e_{p+1}-e_p)$. Let $s=L-p$ and $\delta=Ms-L+2$. Then $s,\delta\ge1$ and
+\[
+g_{p+1}-g_p=(M-1)^{p-2}\binom{L-3}{s-1}\frac\delta s,\qquad e_{p+1}-e_p=(M-1)^{p-4}\binom{L-4}{s-1}\frac{\delta+1}s .
+\]
+Since $2\delta\ge\delta+1$, it remains to show $(M-1)^2\binom{L-3}{s-1}>\binom{L-4}{s-1}$. For $s\ge2$ this holds because $1\le s-1\le L-3$. For $s=1$ it holds because $M=\delta+L-2\ge3$.
+\end{proof}
+
+\section{Formal proof, computation and a question}
+The file \texttt{lean/EditDistance.lean} proves Theorems~\ref{t:exact}, \ref{t:three}, \ref{t:two}, \ref{t:growth}, \ref{t:far} and Proposition~\ref{p:limit} with the core library of Lean~4.37.1.
+\begin{center}\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}l@{\ \ }l@{\qquad}l@{\ \ }l@{}}
+Theorem~\ref{t:exact}&\texttt{number\_two}&Theorem~\ref{t:growth}&\texttt{greatest\_near}, \texttt{greatest\_near\_binary},\\
+Theorem~\ref{t:three}&\texttt{greatest\_two}&&\texttt{growth}, \texttt{growth\_binary}\\
+Theorem~\ref{t:two}&\texttt{greatest\_two\_binary}&Theorem~\ref{t:far}&\texttt{greatest\_far}\\
+&&Proposition~\ref{p:limit}&\texttt{greatest\_far\_limit}
+\end{tabular}
+\end{center}
+There $D$ is defined by the recursion~\eqref{rec}, with $D(u,v)=|u|+|v|$ if one word is empty, and \texttt{lev\_least} states that this is the least number of edits. For $M=2$ the error term in Theorem~\ref{t:growth} is written as $C\,s\,L^{p-1}$ for every $s$ with $s^2\ge L$. Lemma~\ref{l:blocks} is replaced by an induction on the word. The asymptotic form~\eqref{asym} and the comparison~\eqref{fll} with earlier work are not in Lean.
+
+The program \texttt{programs/check.cpp} counts words directly. It reproduces all $27$ rows of the table in the question. For all words with $L\le13$ for $M=2$, $L\le9$ for $M=3$, $L\le8$ for $M=4$ and $L\le7$ for $M=5$ it confirms Theorem~\ref{t:exact}, and for $L\le7$ also~\eqref{fll}. For $p\le5$ and words with the period $c(ab)^p$ as in the proof of Theorem~\ref{t:growth} it finds the predicted leading coefficient.
+
+In the same range of $L$ and $M$, the condition $M(L-p)+2\le L$, which is necessary by Proposition~\ref{p:limit}, is also sufficient for $S_p(L,M)=\binom Lp(M-1)^p$. Is this true in general?
+
+\paragraph{Disclosure.}
+AI systems developed and checked the argument under Sinity's direction. No human peer review or priority claim.
+
+\begin{thebibliography}{9}\itemsep2pt
+\bibitem{bey} D. Bar-Lev, T. Etzion and E. Yaakobi, \href{https://doi.org/10.1109/TIT.2022.3227128}{On the size of balls and anticodes of small diameter under the fixed-length Levenshtein metric}, \emph{IEEE Trans. Inform. Theory} \textbf{69} (2023), 2324--2340. We cite the numbers in \href{https://arxiv.org/abs/2206.07995}{arXiv:2206.07995}.
+\bibitem{cprwz} P. Charalampopoulos, S. P. Pissis, J. Radoszewski, T. Wale\'n and W. Zuba, \href{https://doi.org/10.4230/LIPIcs.CPM.2020.10}{Unary words have the smallest Levenshtein $k$-neighbourhoods}, \emph{31st Annual Symposium on Combinatorial Pattern Matching (CPM 2020)}, LIPIcs 161, 10:1--10:12.
+\bibitem{mo} R. Grey, \href{https://mathoverflow.net/questions/28195}{Finding a set with the maximum number of finite alphabet strings within a fixed Levenshtein distance of one-another}, MathOverflow 28195 (2010).
+\bibitem{pz} Y. Pi and Z. Zhang, \href{https://arxiv.org/abs/2503.07132}{Minimum size of insertion/deletion/substitution balls}, arXiv:2503.07132 (2025).
+\bibitem{sd} F. Sala and L. Dolecek, \href{https://doi.org/10.1109/ISIT.2013.6620761}{Counting sequences obtained from the synchronization channel}, \emph{Proc. IEEE International Symposium on Information Theory (ISIT 2013)}, 2925--2929. The formula is quoted in~\cite{bey} as~(5).
+\bibitem{sgd} F. Sala, R. Gabrys and L. Dolecek, \href{https://doi.org/10.1109/ITW.2014.6970810}{Gilbert--Varshamov-like lower bounds for deletion-correcting codes}, \emph{Proc. IEEE Information Theory Workshop (ITW 2014)}, 147--151.
+\end{thebibliography}
+\end{document}

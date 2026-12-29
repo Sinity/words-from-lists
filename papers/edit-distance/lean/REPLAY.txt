@@ -1,0 +1,11 @@
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+'Edit.lev_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Edit.number_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Edit.greatest_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Edit.greatest_two_binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Edit.greatest_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Edit.greatest_near_binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Edit.growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Edit.growth_binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Edit.greatest_far' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Edit.greatest_far_limit' depends on axioms: [propext, Classical.choice, Quot.sound]

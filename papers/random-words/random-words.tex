@@ -272,17 +272,27 @@ Put $\beta=(q+1)/(q-1)$ and $N_a=(n-ka+1)_+$. Consider first the terms with $a=b
 \]
 So these terms contribute at most $\beta\mu_k-R$, where $R=N_1(2k-2+\beta)q^{2-2k}$ comes from $a=1$ alone.
 
-It remains to bound the terms with $a\ne b$ by $R$. There are none for $k=2$. Let $k\ge3$ and $a<b$. The overlap is $ka$ for $k(b-a)+1$ positions of the shorter interval relative to the longer one, and takes each smaller positive value twice. The sum over these positions is at most $q^{g-kb}(k(b-a)+\beta)$. Summing over $a$, using $g\le b/2$ and $N_b\le N_1$, and counting both orders, we get at most $N_1U$ with
+It remains to bound the terms with $a\ne b$ by $R$. Let $a<b$ and $E=(k-1)a+g-b$. For $k=2$ there are no such terms, because $g\le b-a$ and so $E\le0$. Let $k\ge3$. The overlap is $ka$ for $k(b-a)+1$ positions of the shorter interval relative to the longer one, and takes each smaller positive value twice. So for $0\le u<E$ the exponent exceeds $u$ for exactly $k(b-a)+2(E-u)-1$ positions. The sum over all positions is therefore
 \[
- U=2q^{1-2k}(k+\beta)+4q^{1-3k}\bigl(\tfrac32k+\beta\bigr)+\sum_{b\ge4}2(b-1)\bigl(\tfrac12kb+\beta\bigr)q^{b/2-kb}.
+ \sum(q^{e}-1)=(q-1)\sum_{u<E}q^u\bigl(k(b-a)+2(E-u)-1\bigr)=(k(b-a)+\beta)(q^E-1)-2E.
 \]
-Divide by $R/N_1$ and use $1\le\beta\le3$ in the terms with $b\ge3$. They become at most
+Since $N_b\le N_1$, the terms with these two periods, in both orders, contribute at most $N_1U_{ab}$ with
 \[
- \frac2q\cdot\frac{k+\beta}{2k-2+\beta},\qquad
- \frac{6k+12}{2k-1}\,q^{-k-1},\qquad
- \frac{(b-1)(kb+6)}{2k-1}\,q^{b/2-2-(b-2)k}\quad(b\ge4).
+ U_{ab}=2q^{-(k-1)(a+b)}(k(b-a)+\beta)(q^E-1).
 \]
-Each decreases in $q$ and in $k$. For $(q,k)=(2,4)$ their sum is less than $0.778+0.161+0.043<1$. For $(q,k)=(3,3)$ it is less than $0.56+0.08+0.02$. This settles all cases except $q=2$, $k=3$. Here $R=\frac7{16}N_1$, while the exact terms with $b\le4$ and the bound for $b\ge5$ add up to less than $(0.169+0.02)N_1$.
+Put $y=q^{k-2}$. For $a=1$ and $b=2$ we have $E=k-2$, and $q\ge2$ gives
+\[
+ U_{12}=2q^{3-3k}(k+\beta)(y-1)\le q^{2-2k}(k+\beta)\Bigl(1-\frac1y\Bigr).
+\]
+For $b\ge3$ we have $g\le b-2$, so $E-(k-1)(a+b)=g-kb\le-(k-1)b-2$ and
+\[
+ \sum_{a<b}U_{ab}\le(b-1)(kb+2\beta)\,q^{-(k-1)b-2}.
+\]
+This bound at least halves from $b$ to $b+1$. Hence its sum over $b\ge3$ is at most $4(3k+2\beta)q^{1-3k}\le q^{2-2k}(3k+2\beta)/(2y)$. Altogether the terms with $a\ne b$ are at most
+\[
+ N_1q^{2-2k}\Bigl((k+\beta)\Bigl(1-\frac1y\Bigr)+\frac{3k+2\beta}{2y}\Bigr)=N_1q^{2-2k}\Bigl(k+\beta+\frac k{2y}\Bigr)\le R,
+\]
+because $k/(2y)\le k/4\le k-2$.
 
 For the last claim, let $k\to\infty$ and $N_1=n-k+1\to\infty$. Then $\mu_k\sim N_1q^{1-k}$, and the terms with $a=b=1$ contribute $(\beta+o(1))N_1q^{1-k}$. All others are nonnegative.
 \end{proof}
@@ -360,6 +370,8 @@ Let $M$ be the number of the $n^2$ pairs of letters that do not occur in a rando
 \end{theorem}
 
 The words that contain all pairs are the linearised de Bruijn words. Their number is $(n!)^n$. So the lower bound $2(n!)^n$ given in the question is too small by a factor asymptotic to $n$.
+
+The weaker formula $A(n)=2n\,(n!)^n(1+O(n^{-1/2}))$ also has a proof without integrals. It is given in Section~\ref{p:short} and formalized in Lean.
 
 For the exact formula let $x_1,\ldots,x_n$ be variables. Let $e_k$ be the elementary symmetric polynomials of $x_1^{-1},\ldots,x_n^{-1}$, and $e_k^{(j)}$ those of the same list without $x_j^{-1}$. Put
 \[
@@ -514,6 +526,42 @@ As $n^2F=n(n!)^n$, this proves the first claim.
  n(n-1)\,n^{j/2}\Bigl(\int_0^\infty x^{j+1}e^{-x^2/4}\,dx+o(1)\Bigr)F,
 \]
 and the sum over $s=t$ is smaller by a factor $O(n^{-1/2})$. Hence the $j$-th moment of $M/\sqrt n$ converges to $\frac12\int_0^\infty x^{j+1}e^{-x^2/4}\,dx=2^j\,\Gamma(1+\frac j2)$. These are the moments of the density $\frac x2e^{-x^2/4}$ on $x\ge0$, and they determine this distribution. So $M/\sqrt n$ converges to it in law. The first moment is $\sqrt\pi$.\qed
+
+\subsection{The leading term without integrals}\label{p:short}
+We prove $A(n)=2n\,(n!)^n(1+O(n^{-1/2}))$ again, with a recursion in place of the integrals. Let $a_i(u)$ be the number of letters $i$ in a word $u$, and put
+\[
+ h_k=\sum_{|u|=k}\;\prod_{i=1}^n\frac1{(n)_{a_i(u)}\,a_i(u)!},\qquad g_k=\frac1{n^k}\sum_{|u|=k}\;\prod_{i=1}^n\frac1{a_i(u)!},
+\]
+where words with some $a_i(u)>n$ do not count in $h_k$. Then $h_0=g_0=1$, and $g_k\le h_k$ for $k\le n$.
+
+\paragraph{The recursion.} Let $n\ge2$. If a word $u$ gets one more letter $i$, then the product in $h_k$ is multiplied by $\frac1{(n-a_i)(a_i+1)}$, and by $0$ if $a_i=n$. The product in $g_k$ is multiplied by $\frac1{a_i+1}$. We have $\sum_ia_i=k$, and for $0\le a<n$
+\[
+ 1-\frac a2\le\frac1{a+1}\le\frac n{(n-a)(a+1)}\le1 .
+\]
+Summation over $i$ gives
+\begin{equation}\label{p:rough}
+ \Bigl(1-\frac k{2n}\Bigr)h_k\le h_{k+1}\le h_k,\qquad\Bigl(1-\frac k{2n}\Bigr)g_k\le g_{k+1}.
+\end{equation}
+We also need a better upper bound for $k\le\frac n2$. For $a\le\frac n2$ we have
+\[
+ 1-\frac n{(n-a)(a+1)}=\frac a{a+1}\Bigl(1-\frac1{n-a}\Bigr)\ge\Bigl(1-\frac2n\Bigr)\Bigl(\frac a2-\frac{a(a-1)}6\Bigr).
+\]
+The sum of $\sum_ia_i(a_i-1)$ over all $u$ with $|u|=k$, with the weights from $h_k$, is at most $\frac{k(k-1)}nh_{k-2}$ for $k\ge2$. To see this, remove two equal letters. By \eqref{p:rough} we have $h_{k-2}\le2h_k$. So for $n\ge6$ and $k\le\frac n2$
+\begin{equation}\label{p:fine}
+ k\,h_k\le(2n+6)(h_k-h_{k+1})+\frac{2k^2}{3n}h_k .
+\end{equation}
+
+\paragraph{Words with $k$ missing pairs.} Let $T_k$ be the number of words with exactly $k$ missing pairs. For $k<\frac n2$ we claim
+\begin{equation}\label{p:both}
+ (n!)^n\Bigl((k+1)\,g_{k+1}-\frac{6k^2}nh_k\Bigr)\le T_k\le(n!)^n\Bigl(k+1+\frac{4k^2}n\Bigr)h_k .
+\end{equation}
+List the $k$ missing arcs in some order. Their first vertices form a word $u$. Let the trail start in $s$. The second vertices of the missing arcs followed by the last vertex of the trail are a rearrangement of the word $us$. There are $(k+1)!\prod_i\frac1{a_i(us)!}$ of them. By \eqref{p:best}, the number of trails for one set $H$ is $\prod_i(n-a_i(u))!$ times the number of trees that avoid $H$, divided by $\prod_{i\ne t}(n-a_i(u))$.
+
+At most $n^{n-2}$ trees avoid $H$, and the last product is at least $n^{n-2}(n-k)$. So the number of trails is at most $\frac1{n-k}\prod_i(n-a_i(u))!$. We use $\prod_i\frac1{a_i(us)!}\le\prod_i\frac1{a_i(u)!}$, sum over $s$ and $u$ and divide by $k!$ for the order of the missing arcs. The result is $T_k\le(n!)^n(k+1)\frac n{n-k}h_k$.
+
+At least $n^{n-2}(1-\frac{2k}n)$ trees avoid $H$, because at most $2n^{n-3}$ trees contain a given arc. So the number of trails is at least $\frac1n(1-\frac{2k}n)(n!)^nn^{-k}$. If all lists were allowed, the sum over $s$ and $u$ would give the lower bound $(n!)^n(1-\frac{2k}n)(k+1)g_{k+1}$. We have to subtract the lists in which two arcs are equal. For two given places at which $us$ has equal letters, the rearrangements of $us$ with equal letters at these places are $(k-1)!\prod_i\frac1{a_i(us)!}\sum_ia_i(us)(a_i(us)-1)$ in number. Removing equal letters as above one finds that all these lists together contribute at most $(n!)^n\frac{2k^2}nh_k$. This proves \eqref{p:both}.
+
+\paragraph{Summation.} The bound $\theta(H)\le n$ gives $T_k\le(n!)^n(k+1)\,n\,h_k$ for all $k$. Let $n\ge24$. Then \eqref{p:fine} implies $kh_k\le4n(h_k-h_{k+1})$ for $k\le\frac n2$. So $h_{k+1}\le\frac{15}{16}h_k$ for $\frac n4\le k\le\frac n2$, and the terms with $k\ge\frac n2$ contribute only $O((n!)^n)$. Now let $\Sigma$ stand for sums over all $k<\frac n2$. We get $\Sigma\,kh_k\le4n$ and, by partial summation, $\Sigma\,k^2h_k\le4n\,\Sigma\,h_k$. Moreover $\Sigma\,h_k=O(\sqrt n)$, because $h_k\le1$, and $h_k\le kh_k/\sqrt n$ for $k\ge\sqrt n$. With this \eqref{p:fine} gives $\Sigma\,kh_k\le2n+O(\sqrt n)$. By \eqref{p:rough} we have $kg_k\ge2n(g_k-g_{k+1})$, so $\Sigma\,(k+1)g_{k+1}\ge2n-O(1)$. Therefore both sides of \eqref{p:both} have the sum $2n\,(n!)^n(1+O(n^{-1/2}))$.\qed
 
 \section{Longest increasing subsequences}\label{l}
 \subsection{Results}
@@ -822,7 +870,26 @@ The ratios $a_{n+1}/a_n$ are $2.2528$ and $2.2541$ at $n=42$ and $43$, still bel
 \paragraph{Earlier work.} Left to Solve lists the question as open. Its Lean statement asks for the values $a_1,\dots,a_7$~\cite{Lc}.
 
 \section{What is verified}
-All proofs in this paper are written proofs. They are not formalized in Lean. One bound in the proof of Theorem~\ref{l:upper} depends on a calculation, the integral in Lemma~\ref{l:number}. The program \texttt{longest.py} evaluates it in integer arithmetic with all roundings upwards. In Section~\ref{c} the table and the lower bound $2.273$ of Theorem~\ref{c:t2} rest on computations by \texttt{parity-avoiders.py}: the recursion of Theorem~\ref{c:t1} gives the terms, and the bound comes from an exact certificate in integers. The other programs test finite cases and compute the values that are quoted. The programs are in the directory \texttt{programs} next to this text and the five tests below use only the Python standard library. Regenerating the values in Section~\ref{p} with \texttt{values.py} also requires compiling \texttt{count.cpp} with \texttt{g++}.
+Theorems~\ref{w:exact}, \ref{w:bounds} and~\ref{w:chebyshev} on powers in a random word, with the remarks on squares and on the matrix $\Sigma_n$, the leading term in Theorem~\ref{p:main} on words without a repeated pair, and Theorem~\ref{l:lower} on longest increasing subsequences are formalized in Lean~4. The files \texttt{Powers.lean}, \texttt{Pairs.lean} and \texttt{Longest.lean} in the directory \texttt{lean} use only the core library, and the build record next to them lists \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} as the only axioms.
+\begin{leantable}
+\lean{Powers.probability}, \lean{Powers.covariance_eq}, \lean{Powers.term_nonneg}&Theorem \ref{w:exact}\\
+\lean{Powers.mean_eq}&formula for $\mu_k$\\
+\lean{Powers.squares_eq}&remark on squares\\
+\lean{Powers.le_variance}, \lean{Powers.variance_last}, \lean{Powers.variance_le}, \lean{Powers.variance_sharp}&Theorem \ref{w:bounds}\\
+\lean{Powers.deviation}, \lean{Powers.concentration}, \lean{Powers.mean_bounded}, \lean{Powers.no_concentration}&Theorem \ref{w:chebyshev}\\
+\lean{Powers.matrix_definite}, \lean{Powers.matrix_chebyshev}&remarks on $\Sigma_n$\\
+\lean{Pairs.mem_good}, \lean{Pairs.nodup_good}&definition of $A(n)$\\
+\lean{Pairs.number_of_words}, \lean{Pairs.number_of_words_limit}&asymptotics of $A(n)$\\
+\lean{Pairs.longest_words}&words with $n^2$ pairs\\
+\lean{Longest.typical}, \lean{Longest.means}&Theorem \ref{l:lower}\\
+\end{leantable}
+In \texttt{Powers.lean} a word is a list of numbers less than $q$, all words of length $n$ have the same weight, and all values are rational numbers. So $\varepsilon$ is rational in Theorem~\ref{w:chebyshev}. This is no loss, because $O_k/\mu_k$ has only finitely many values, all rational. The Lean proof of Theorem~\ref{w:exact} does not use the graph. It counts the words by induction on the lengths of the two intervals. The other proofs follow Section~\ref{w}. The inverse of $\Sigma_n$ appears there as any matrix $S$ with $S\Sigma_n=1$.
+
+In \texttt{Pairs.lean} the letters are $0,\dots,n-1$, and $A(n)$ is the length of a list that contains every word without a repetition exactly once. By \lean{Pairs.number_of_words} there is an integer $C$ with $r\,|A(n)-2n(n!)^n|\le Cn(n!)^n$ for all $n\ge1$ and all integers $r\ge0$ with $r^2\le n$. The proof is the one in Section~\ref{p:short}. It includes proofs of the theorem of van Aardenne-Ehrenfest and de Bruijn and of Cayley's formula. The term with $\sqrt\pi$, the error $O(\frac1n)$ and the distribution of $M$ in Theorem~\ref{p:main} are not in Lean.
+
+In \texttt{Longest.lean} the permutations are the lists with the entries $0,\dots,n-1$ in any order, and $s$ is the integer part of $\sqrt n$. By \lean{Longest.typical} there is an integer $C\ge1$ such that for every $n$ all but a fraction $2^{-\lfloor s/C\rfloor}$ of the permutations have at least $2^{\lfloor s/C\rfloor}$ and at most $2^{4s}$ longest increasing subsequences. This gives the first part of Theorem~\ref{l:lower} with $c=(\log2)/(4C)$, because $\lfloor s/C\rfloor\ge\sqrt n/(4C)$ for $n\ge C^2$, and $4\log2<3$. For the second part, \lean{Longest.means} contains three inequalities for $n\ge2$: the mean of $\lfloor\log_2M_n\rfloor$ is at least $s/C$ for some $C$, the geometric mean of $M_n$ is at most $\E M_n$, and $\E M_n\le8^{s+1}$. The Lean proof follows Section~\ref{l} with two differences. It counts the sets of $n$ points in an $N\times N$ grid for a large $N$ instead of random points in a square, and it adds the new points one at a time.
+
+All other proofs in this paper, among them those of Theorems~\ref{w:clt}, \ref{p:exact} and~\ref{l:upper} and of Sections~\ref{a} and~\ref{c}, are written proofs. One bound in the proof of Theorem~\ref{l:upper} depends on a calculation, the integral in Lemma~\ref{l:number}. The program \texttt{longest.py} evaluates it in integer arithmetic with all roundings upwards. In Section~\ref{c} the table and the lower bound $2.273$ of Theorem~\ref{c:t2} rest on computations by \texttt{parity-avoiders.py}: the recursion of Theorem~\ref{c:t1} gives the terms, and the bound comes from an exact certificate in integers. The other programs test finite cases and compute the values that are quoted. The programs are in the directory \texttt{programs} next to this text and the five tests below use only the Python standard library. Regenerating the values in Section~\ref{p} with \texttt{values.py} also requires compiling \texttt{count.cpp} with \texttt{g++}.
 \begin{itemize}
 \item \texttt{powers.py} compares Theorem~\ref{w:exact} with complete enumeration for binary words of length up to 11, ternary words up to 7 and four letters up to 5. It confirms the covariance matrices for $n\le4$ in \cite{MOw}, the rank formula for $a,b<25$, and Theorem~\ref{w:bounds} for $q\le3$ and $n\le40$, all in exact arithmetic.
 \item \texttt{pairs.py} compares Theorem~\ref{p:exact} with direct counts of words and checks the table of values against Theorem~\ref{p:main}. The values for $n\le14$ come from \texttt{count.cpp} and \texttt{values.py}, which combine the results modulo several primes.
@@ -831,7 +898,7 @@ All proofs in this paper are written proofs. They are not formalized in Lean. On
 \item \texttt{parity-avoiders.py} compares the recursion with brute force for $n\le8$ and with A354208 for $n\le36$, and verifies the certificates for the lower bound in exact integers, in about $25$ seconds. With the option \texttt{-{}-full} it also recomputes all terms of the table in Section~\ref{c}, in about five minutes.
 \end{itemize}
 
-\provenance{AI systems developed the arguments, the programs and the text under Sinity's direction. The proofs were checked by AI systems and have had no independent human review. Literature searches on 28 and 29 December 2026 were not exhaustive, and we make no claim of priority. Text CC BY 4.0, programs Apache 2.0.}
+\provenance{AI systems developed the arguments, the formal proofs, the programs and the text under Sinity's direction. The written proofs were checked by AI systems and have had no independent human review. Literature searches on 28 and 29 December 2026 were not exhaustive, and we make no claim of priority. Text CC BY 4.0, programs Apache 2.0.}
 
 \small
 \begin{thebibliography}{99}\setlength{\itemsep}{1pt}
