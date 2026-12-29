@@ -59,7 +59,7 @@ python3 build.py -j 4
 lake build
 ```
 
-**[`lean-three-letters-single`](lean-three-letters-single/)**: a second proof in one file of 1.9 MB, only for three-letter lists that are fixed in advance. It is written for Lean 4.33.1 and compiled in 20 minutes on 4 cores, with at most 10.4 GB of memory. It is submitted to Left to Solve as [pull request 402834](https://github.com/lefttosolve2/open-math-agents/pull/402834).
+**[`lean-three-letters-single`](lean-three-letters-single/)**: a second proof in one file of 1.9 MB, only for three-letter lists that are fixed in advance. It is written for Lean 4.33.1 and compiled in 20 minutes on 4 cores, with at most 10.4 GB of memory. It is submitted to Left to Solve as [pull request 402834](https://github.com/lefttosolve2/open-math-agents/pull/402834), where the automatic check has accepted it.
 
 To get everything except these tables, about 5 MB:
 
