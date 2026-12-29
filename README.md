@@ -32,7 +32,7 @@ The first paper joins these three. Their files, pages and registered copies stay
 
 ## Checking the proofs
 
-There are two Lean projects, because the proof for three letters is very large. That proof is here in two forms, as plain source and packed.
+There are two Lean projects, because the proof for three letters is very large. That proof is here in two forms, as plain source and packed. For lists fixed in advance there is also a much shorter proof.
 
 **[`lean`](lean/)**: lists of four and more letters, all powers, deletions, and tangrams (except the case of four letters, which is [one file](papers/tangrams/programs/lean/FourLetters.lean) without Mathlib). With [elan](https://github.com/leanprover/elan) installed:
 
@@ -58,6 +58,8 @@ lake exe cache get
 python3 build.py -j 4
 lake build
 ```
+
+**[`lean-three-letters-single`](lean-three-letters-single/)**: a second proof in one file of 1.9 MB, only for three-letter lists that are fixed in advance. It is written for Lean 4.33.1 and compiled in 20 minutes on 4 cores, with at most 10.4 GB of memory.
 
 To get everything except these tables, about 5 MB:
 
