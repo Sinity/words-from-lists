@@ -209,7 +209,7 @@
   \sloppy\sfcode`\.\@m}{\endlist}
 \makeatother
 \field{WORDS AND PERMUTATIONS}\shorttitle{What does a random word or permutation contain?}\paperdate{29 December 2026}
-\hypersetup{pdftitle={What does a random word or permutation contain?},pdfsubject={Powers in random words, words without a repeated pair, longest increasing subsequences and alternating sets of random permutations},pdfkeywords={random word, power, covariance, de Bruijn word, longest increasing subsequence, random permutation, corank, parity}}
+\hypersetup{pdftitle={What does a random word or permutation contain?},pdfsubject={Powers in random words, words without a repeated pair, longest increasing subsequences and alternating sets of random permutations, and parity-preserving 321-avoiding permutations},pdfkeywords={random word, power, covariance, de Bruijn word, longest increasing subsequence, random permutation, corank, parity, pattern avoidance, 321-avoiding permutation, growth rate}}
 \setlist[enumerate,1]{label=\textup{(\arabic*)}}
 \DeclareMathOperator{\Var}{Var}
 \DeclareMathOperator{\Cov}{Cov}
@@ -220,11 +220,11 @@
 \begin{document}
 \papertitle[24]{What does a random word or permutation contain?}{AI systems developed the proofs, programs and text under Sinity's direction.}
 \begin{abstract}
-This paper treats four questions from MathOverflow. We find all covariances of the numbers of squares, cubes and higher powers in a random word. The variance of each of these numbers is at most $(q+1)/(q-1)$ times its mean, where $q$ is the size of the alphabet. We show that $2n\,(n!)^n\bigl(1+\frac{\sqrt\pi}{6\sqrt n}+O(\frac1n)\bigr)$ words over $n$ letters contain no factor of length at least two twice. A random permutation of $1,\dots,n$ has at least $e^{c\sqrt n}$ longest increasing subsequences with probability at least $1-e^{-c\sqrt n}$, and their mean number is less than $e^{0.656\sqrt n}$ for large $n$. A set is alternating if its consecutive elements have different parity. The number of alternating sets that a random permutation maps to alternating sets is odd with a probability that tends to $1-\prod_{j\ge1}(1-2^{1-2j})=0.5805\dots$
+This paper treats five questions from MathOverflow. We find all covariances of the numbers of squares, cubes and higher powers in a random word. The variance of each of these numbers is at most $(q+1)/(q-1)$ times its mean, where $q$ is the size of the alphabet. We show that $2n\,(n!)^n\bigl(1+\frac{\sqrt\pi}{6\sqrt n}+O(\frac1n)\bigr)$ words over $n$ letters contain no factor of length at least two twice. A random permutation of $1,\dots,n$ has at least $e^{c\sqrt n}$ longest increasing subsequences with probability at least $1-e^{-c\sqrt n}$, and their mean number is less than $e^{0.656\sqrt n}$ for large $n$. A set is alternating if its consecutive elements have different parity. The number of alternating sets that a random permutation maps to alternating sets is odd with a probability that tends to $1-\prod_{j\ge1}(1-2^{1-2j})=0.5805\dots$. We count the permutations of $1,\dots,n$ that avoid $321$ and satisfy $\pi(i)\equiv i\pmod 2$ for all $i$ by a recursion with one queue. The $n$th root of their number tends to a limit between $2.273$ and $3$.
 \end{abstract}
 
 \section{Overview}
-Sections~\ref{w} to~\ref{a} can be read independently of each other. Each of them treats one question.
+Sections~\ref{w} to~\ref{c} can be read independently of each other. Each of them treats one question.
 
 \paragraph{Powers.} A $k$th power in a word is a block that occurs $k$ times in a row. Let $O_k$ be the number of $k$th powers in a random word of length $n$ over $q$ letters. Kjos-Hanssen \cite{MOw} asked about the covariance matrix of these numbers, and whether its entries are small compared to the means. Theorem~\ref{w:exact} gives the matrix. By Theorem~\ref{w:bounds} the entries are not small compared to the means. They are small compared to the squares of the means if the means are large, and all $O_k$ with $k$ up to about $\log_qn$ are close to their means at the same time (Theorem~\ref{w:chebyshev}). For bounded $k$ there is a central limit theorem (Theorem~\ref{w:clt}).
 
@@ -233,6 +233,8 @@ Sections~\ref{w} to~\ref{a} can be read independently of each other. Each of the
 \paragraph{Longest increasing subsequences.} How many longest increasing subsequences does a random permutation have? The question \cite{MOl} asks for rigorous bounds. It was known that their mean number is at least $e^{c\sqrt n}$ \cite{Ll}. Theorem~\ref{l:lower} shows that almost all permutations have so many. Theorem~\ref{l:upper} is a new upper bound for the mean. We do not know whether the logarithm of the number, divided by $\sqrt n$, converges.
 
 \paragraph{Alternating sets.} Let $G$ be the number of alternating sets that a random permutation maps to alternating sets. Dawar \cite{MOa} asked whether $G$ is odd with probability $\frac12$, or at least with a probability that is bounded away from $0$. By Theorem~\ref{a:main} the second is true. The first is not true in the limit.
+
+\paragraph{Permutations that keep parity.} Alexandersson~\cite{MOc} asked for an efficient way to count the $321$-avoiding permutations $\pi$ with $\pi(i)\equiv i\pmod 2$ for all $i$, and also mentioned $123$. Theorem~\ref{c:t1} gives a recursion with one queue, and Theorem~\ref{c:t2} bounds the growth rate. The OEIS entry A354208 lists the terms for $n\le36$ and links to a table up to $n=63$~\cite{OEISc}. Left to Solve lists the question as open~\cite{Lc}.
 
 \section{Powers in a random word}\label{w}
 \subsection{The exact covariance}
@@ -748,20 +750,93 @@ We take $\eta$ small in terms of $\varepsilon$ and $\delta$, and suppose that $\
 This proves the first property. For the second one, the expected proportion of the pairs $(a,a')$ without the property in Lemma~\ref{a:small} tends to $0$. So with probability tending to $1$ this proportion is at most $\varepsilon$.
 \end{proof}
 
+\Needspace{8\baselineskip}
+\section{Counting parity-preserving 321-avoiding permutations}\label{c}
+\subsection{The question}
+Let $a_n$ be the number of permutations $\pi$ of $[n]$ that avoid $321$ and satisfy $\pi(i)\equiv i\pmod 2$ for all $i$. Per Alexandersson asked on MathOverflow~\cite{MOc} for an efficient way to compute $a_n$, which counts the $321$-avoiding permutations that he calls parity-alternating, and expressed interest in $123$ as well. He noted the odd-size bijection by reversal. In the comments Michael Albert and Peter Taylor computed terms by depth-first search, Albert estimated the growth rate as about $2$ from the heuristic $4^n/2^n$, and Taylor later withdrew a conjecture about ratios of the numbers $C_n/a_n$, where $C_n$ is the $n$th Catalan number. The OEIS entry A354208~\cite{OEISc} lists $a_0,\dots,a_{36}$ and links to a table of $a_0,\dots,a_{63}$ by Alexandersson.
+
+For a parity rule $f\in\{0,1\}$ let $a_n^{(f)}$ count the $321$-avoiding $\pi$ with $\pi(i)\equiv i+f$ for all $i$, so $a_n=a_n^{(0)}$. Complementing values, $\pi(i)\mapsto n+1-\pi(i)$, maps the $123$-avoiding parity-preserving permutations bijectively onto the $321$-avoiding ones with rule $f\equiv n+1$. So the $123$ count is $b_n=a_n^{(0)}$ for odd $n$ and $b_n=a_n^{(1)}$ for even $n$.
+
+\subsection{A recursion with one queue}
+\begin{lemma}\label{c:l1}
+A permutation avoids $321$ if and only if each entry that is not a left-to-right maximum is the smallest value not used before it.
+\end{lemma}
+\begin{proof}
+If an entry $x$ at position $i$ is not a left-to-right maximum, some $y>x$ precedes it. If a value $z<x$ is unused before position $i$, it appears later and $y,x,z$ is a $321$. Conversely, under the condition the entries that are not left-to-right maxima increase, and a $321$ would need two of them in decreasing order.
+\end{proof}
+
+Start with $M_0=0$ and $W_0=\varnothing$. For $t\ge1$ write $M_t=\max\{\pi(1),\dots,\pi(t)\}$ and let $W_t$ be the set of values below $M_t$ that do not occur among $\pi(1),\dots,\pi(t)$, so $M_t=t+|W_t|$. By Lemma~\ref{c:l1}, a $321$-avoider is built by choosing at each step $t+1$ one of
+\begin{itemize}
+\item the smallest element of $W_t$, if $W_t\neq\varnothing$; then $W_{t+1}=W_t\setminus\{\min W_t\}$;
+\item a new maximum $v>M_t$; then $W_{t+1}=W_t\cup\{M_t+1,\dots,v-1\}$, and the new values are larger than those of $W_t$.
+\end{itemize}
+Every sequence of such choices with $W_n=\varnothing$ gives a $321$-avoider, and every $321$-avoider arises once. The parity condition at step $t+1$ only asks for the parity of the chosen value. Let $Q_t$ be the word of parities of $W_t$ in increasing order. Then a pop needs the first letter of $Q_t$ to be $t+1+f$ and deletes it. A push of $v\equiv t+1+f$ appends the parities of $M_t+1,\dots,v-1$, which alternate and start with the parity of $M_t+1=t+1+|Q_t|$.
+
+\begin{theorem}\label{c:t1}
+$a_n^{(f)}$ is the number of walks of length $n$ from the empty word to the empty word in this automaton on parity words, with pushes restricted to $v\le n$. Dynamic programming over $(t,Q_t)$ computes it exactly.
+\end{theorem}
+
+The state $Q_t$ records less than a full set of values, and only states that can still reach the empty word matter. A Python implementation takes about five minutes up to $n=44$. Its values agree with brute force for $n\le8$, with A354208 for $n\le36$, and with a second computation that uses two queues and glues two halves. Some values:
+\begin{center}\small
+\begin{tabular}{@{}rrr@{}}\toprule
+$n$&$a_n$ ($321$)&$b_n$ ($123$)\\\midrule
+36&58\,203\,955\,771&60\,583\,991\,842\\
+37&130\,530\,748\,833&$=a_{37}$\\
+38&292\,894\,085\,151&296\,657\,300\,667\\
+39&657\,961\,216\,022&$=a_{39}$\\
+40&1\,478\,841\,803\,526&1\,458\,703\,033\,402\\
+41&3\,327\,057\,120\,576&$=a_{41}$\\
+42&7\,489\,233\,576\,618&7\,199\,881\,546\,166\\
+43&16\,871\,758\,346\,279&$=a_{43}$\\
+44&38\,030\,408\,176\,110&35\,660\,280\,923\,458\\\bottomrule
+\end{tabular}
+\end{center}
+The values of $b_n$ for $n=4,6,\dots,20$ are $3, 10, 37, 146, 603, 2576, 11294, 50545, 230012$.
+
+\subsection{Growth}
+\begin{theorem}\label{c:t2}
+The limit $\gamma=\lim_{n\to\infty}a_n^{1/n}$ exists, and $2.273\le\gamma\le3$. More precisely $a_n\le3^n+3^{n-1}$ for $n\ge1$.
+\end{theorem}
+
+\begin{proof}
+\emph{Existence.} The direct sum of two parity-preserving $321$-avoiders of sizes $m$ and $n$, with the second shifted by $m$ in positions and values, is again one. So $a_{m+n}\ge a_ma_n$, and $a_n\ge1$ (the identity). By Fekete's lemma $a_n^{1/n}\to\sup_na_n^{1/n}$.
+
+\emph{Upper bound.} In a $321$-avoider the values at the strict excedances ($\pi(i)>i$) increase, and so do the values at the other positions. If excedances $i<j$ had $\pi(i)>\pi(j)$, then at most $j-2$ of the $\pi(j)-1\ge j$ values below $\pi(j)$ sit before position $j$, so one comes later and forms a $321$. If non-excedances $i<j$ had $\pi(i)>\pi(j)$, then fewer than $\pi(i)-1\le i-1$ values below $\pi(i)$ sit before position $i$, so some value above $\pi(i)$ precedes it and forms a $321$. Hence $\pi$ is determined by its set $E$ of excedance positions and the set $V=\pi(E)$, matched in increasing order. If $\pi$ preserves parity, the $k$-th elements of $E$ and $V$ have the same parity for every $k$. Mark $E$ and $V$ as binary words of length $n$. Then the runs of zeros before the first one, between consecutive ones and after the last one have equal parities in the two words. Counting all pairs with equally many ones and these gap parities, even if they do not come from permutations, gives
+\[
+ a_n\le [x^ny^n]\frac{G}{1-xyG}=[x^ny^n]\frac{1+xy}{1-x^2-xy-y^2},\qquad G=\frac{1+xy}{(1-x^2)(1-y^2)}.
+\]
+The coefficients of total degree $2n$ in $1/(1-x^2-xy-y^2)$ add up to $3^n$, so this is at most $3^n+3^{n-1}$.
+
+\emph{Lower bound.} Restrict the automaton to words of length at most $K=20$ and drop the horizon $v\le n$. Walks of length $j$ from and to the empty word are still parity-preserving $321$-avoiders of $[j]$, since the final maximum is $j$. Let $T_j$ be the vector of walk counts from the empty word after $j$ steps, indexed by the state. The steps $t$ act through two nonnegative maps that alternate with the parity of $t$, so $T_{j+2}=AT_j$ for even $j$ with a fixed nonnegative $A$. The program computes $T_{100}$ and $T_{102}$ exactly (376\,427 states) and verifies $10^6T_{102}\ge2273^2T_{100}$ coordinatewise. Applying $A$ repeatedly gives $T_{100+2k}\ge2.273^{2k}\,T_{100}$, so
+\[
+ a_{100+2k}\ge T_{100+2k}(\varnothing)\ge2.273^{2k}\,T_{100}(\varnothing)>0,
+\]
+and $\gamma\ge2.273$.
+\end{proof}
+
+The ratios $a_{n+1}/a_n$ are $2.2528$ and $2.2541$ at $n=42$ and $43$, still below the certified bound. With $K=16$ the same certificate gives $2.254$. We do not know $\gamma$ and have no formula or algebraic generating function.
+
+\subsection{Checks}
+\texttt{parity-avoiders.py} (standard library, about $25$ seconds) compares the recursion with brute force for $n\le8$ for $321$ under both rules and for $123$ under the original rule, with A354208 for $n\le36$, and verifies the certificates for $K=16$ and $K=20$ in exact integers. With the option \texttt{-{}-full} it also recomputes the table (about five minutes).
+
+\paragraph{Earlier work.} Left to Solve lists the question as open. Its Lean statement asks for the values $a_1,\dots,a_7$~\cite{Lc}.
+
 \section{What is verified}
-All proofs in this paper are written proofs. They are not formalized in Lean. One bound in the proof of Theorem~\ref{l:upper} depends on a calculation, the integral in Lemma~\ref{l:number}. The program \texttt{longest.py} evaluates it in integer arithmetic with all roundings upwards. The other programs test finite cases and compute the values that are quoted. The programs are in the directory \texttt{programs} next to this text and need only the standard library of Python.
+All proofs in this paper are written proofs. They are not formalized in Lean. One bound in the proof of Theorem~\ref{l:upper} depends on a calculation, the integral in Lemma~\ref{l:number}. The program \texttt{longest.py} evaluates it in integer arithmetic with all roundings upwards. In Section~\ref{c} the table and the lower bound $2.273$ of Theorem~\ref{c:t2} rest on computations by \texttt{parity-avoiders.py}: the recursion of Theorem~\ref{c:t1} gives the terms, and the bound comes from an exact certificate in integers. The other programs test finite cases and compute the values that are quoted. The programs are in the directory \texttt{programs} next to this text and the five tests below use only the Python standard library. Regenerating the values in Section~\ref{p} with \texttt{values.py} also requires compiling \texttt{count.cpp} with \texttt{g++}.
 \begin{itemize}
 \item \texttt{powers.py} compares Theorem~\ref{w:exact} with complete enumeration for binary words of length up to 11, ternary words up to 7 and four letters up to 5. It confirms the covariance matrices for $n\le4$ in \cite{MOw}, the rank formula for $a,b<25$, and Theorem~\ref{w:bounds} for $q\le3$ and $n\le40$, all in exact arithmetic.
 \item \texttt{pairs.py} compares Theorem~\ref{p:exact} with direct counts of words and checks the table of values against Theorem~\ref{p:main}. The values for $n\le14$ come from \texttt{count.cpp} and \texttt{values.py}, which combine the results modulo several primes.
 \item \texttt{longest.py} also tests Lemma~\ref{l:stay} on random sets of points and the constants in the proof of Lemma~\ref{l:safe}.
 \item \texttt{alternating.py} compares Lemma~\ref{a:matrix} and Lemma~\ref{a:update} with direct counts and computes the exact probabilities for $n\le8$.
+\item \texttt{parity-avoiders.py} compares the recursion with brute force for $n\le8$ and with A354208 for $n\le36$, and verifies the certificates for the lower bound in exact integers, in about $25$ seconds. With the option \texttt{-{}-full} it also recomputes all terms of the table in Section~\ref{c}, in about five minutes.
 \end{itemize}
 
-\provenance{AI systems developed the arguments, the programs and the text under Sinity's direction. The proofs were checked by AI systems and have had no independent human review. Literature searches on 28 December 2026 were not exhaustive, and we make no claim of priority. Text CC BY 4.0, programs Apache 2.0.}
+\provenance{AI systems developed the arguments, the programs and the text under Sinity's direction. The proofs were checked by AI systems and have had no independent human review. Literature searches on 28 and 29 December 2026 were not exhaustive, and we make no claim of priority. Text CC BY 4.0, programs Apache 2.0.}
 
 \small
 \begin{thebibliography}{99}\setlength{\itemsep}{1pt}
 \bibitem{AB} T. van Aardenne-Ehrenfest and N. G. de Bruijn, Circuits and trees in oriented linear graphs, \emph{Simon Stevin} 28 (1951), 203--217.
+\bibitem{MOc} P. Alexandersson, \href{https://mathoverflow.net/questions/424040}{321-avoiding and parity-alternating permutations}, MathOverflow 424040 (2022), with comments by M. Albert and P. Taylor.
 \bibitem{MOa} A. Dawar, \href{https://mathoverflow.net/questions/375868}{Counting sets whose alternation is preserved by a permutation}, MathOverflow 375868 (2020).
 \bibitem{DZ} J.-D. Deuschel and O. Zeitouni, On increasing subsequences of i.i.d.\ samples, \emph{Combin. Probab. Comput.} 8 (1999), 247--263, \href{https://doi.org/10.1017/S0963548399003776}{doi:10.1017/S0963548399003776}.
 \bibitem{DK} H. Duminil-Copin, H. Kesten, F. Nazarov, Y. Peres and V. Sidoravicius, On the number of maximal paths in directed last-passage percolation, \href{https://arxiv.org/abs/1801.05777}{arXiv:1801.05777}.
@@ -770,9 +845,11 @@ All proofs in this paper are written proofs. They are not formalized in Lean. On
 \bibitem{Ll} kent234535, \href{https://lefttosolve.com/p/mo-510595}{Lean proof for MathOverflow 510595}, Left to Solve, 6 December 2026.
 \bibitem{MOw} B. Kjos-Hanssen, \href{https://mathoverflow.net/questions/166303}{Covariance matrix for number of powers in a word}, MathOverflow 166303 (2014). In a comment, A. Quas expected a positive answer, with a comparison to clique counts in random graphs.
 \bibitem{KSH} P. Krabbe, H. Schawe and A. K. Hartmann, How many longest increasing subsequences are there?, \emph{Phys. Rev. E} 101 (2020), 062109, \href{https://arxiv.org/abs/2003.12847}{arXiv:2003.12847}.
+\bibitem{Lc} Left to Solve, \href{https://lefttosolve.com/p/mo-424040}{MathOverflow 424040}, problem page, open on 28 December 2026.
 \bibitem{Me} A. M\'esz\'aros, The distribution of sandpile groups of random regular graphs, \href{https://arxiv.org/abs/1806.03736}{arXiv:1806.03736}.
 \bibitem{NW} H. H. Nguyen and M. M. Wood, Cokernels of adjacency matrices of random $r$-regular graphs, \href{https://arxiv.org/abs/1806.10068}{arXiv:1806.10068}.
 \bibitem{OEIS} OEIS Foundation, \href{https://oeis.org/A246536}{Sequence A246536}, The On-Line Encyclopedia of Integer Sequences.
+\bibitem{OEISc} OEIS Foundation, \href{https://oeis.org/A354208}{Sequence A354208}, The On-Line Encyclopedia of Integer Sequences, terms checked on 28 December 2026, links read on 29 December 2026.
 \bibitem{MOp} user2566092, \href{https://mathoverflow.net/questions/181224}{Computing exact or asymptotics for number of strings over an alphabet of size $n$ that have no non-trivial substrings that appear more than once}, MathOverflow 181224 (2014).
 \bibitem{MOl} user45564, \href{https://mathoverflow.net/questions/510595}{Asymptotics for the number of longest increasing subsequences in a random permutation}, MathOverflow 510595 (2026).
 \end{thebibliography}
