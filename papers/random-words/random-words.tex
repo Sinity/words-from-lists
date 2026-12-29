@@ -1,0 +1,779 @@
+\documentclass[11pt,a4paper]{article}
+\makeatletter
+% merged-paper.sty: sinity-paper with numbered sections, amsthm statements and a standard bibliography. 2026-12-28.
+% inline.py in this directory makes one self-contained .tex file.
+% sinity-paper.sty: shared style of the Sinity mathematics papers. 2026-12-22.
+% Plain pdfLaTeX, two runs. Fonts: newpx (Pagella), Source Sans Pro, both in TeX Live.
+% Usage: \documentclass[11pt,a4paper]{article} \usepackage{sinity-paper}
+% See README.md beside this file for the commands. `inline.py` makes one self-contained .tex file.
+% --- reproducible PDF
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+% --- page and fonts
+\usepackage[T1]{fontenc}
+\usepackage[top=25.5mm,bottom=25mm,left=30mm,right=27mm,headheight=24pt,headsep=20pt,footskip=32pt]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{newpxtext,newpxmath}
+\newcommand*{\SourceSansPro@scale}{0.94}% select T1 directly, no LY1 encoding needed
+\renewcommand*{\sfdefault}{SourceSansPro-TLF}
+\usepackage{microtype}
+\usepackage{tikz,fancyhdr,needspace,booktabs,array}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{colorlinks=true,urlcolor=jade,linkcolor=jade,citecolor=jade,
+  hypertexnames=false,pdfauthor={Sinity},pdfdisplaydoctitle=true}
+\urlstyle{same}
+\DeclareUnicodeCharacter{2115}{\ensuremath{\mathbb{N}}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2200}{\ensuremath{\forall}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{27E8}{\ensuremath{\langle}}
+\DeclareUnicodeCharacter{27E9}{\ensuremath{\rangle}}
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+% --- colours. jade: links, labels, marked objects. clay: second kind, or "not in Lean".
+\definecolor{ink}{HTML}{152B38}
+\definecolor{bodyink}{HTML}{17232B}
+\definecolor{jade}{HTML}{006F68}
+\definecolor{clay}{HTML}{994925}
+\definecolor{plum}{HTML}{6A4C93}
+\definecolor{muted}{HTML}{4B626B}
+\definecolor{thinrule}{HTML}{B9CDCC}
+\definecolor{sea}{HTML}{D9EFEB}
+\definecolor{paper}{HTML}{F0F5F5}
+\definecolor{warm}{HTML}{F9E5D8}
+\definecolor{amber}{HTML}{FFF4DC}
+\colorlet{lacquer}{clay}\colorlet{wash}{paper}
+% --- paragraphs and displays
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.2pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{3em}
+\setlength{\jot}{4pt}
+\renewcommand{\baselinestretch}{1.04}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{7pt plus 1.5pt minus 1.5pt}%
+  \setlength{\belowdisplayskip}{7pt plus 1.5pt minus 1.5pt}%
+  \setlength{\abovedisplayshortskip}{4pt plus 1pt minus 1pt}%
+  \setlength{\belowdisplayshortskip}{7pt plus 1.5pt minus 1.5pt}%
+  \color{bodyink}}
+\clubpenalty=10000 \@clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000 \brokenpenalty=7500
+\raggedbottom
+% --- small building blocks
+\newcommand{\smallcapline}[1]{{\sffamily\bfseries\fontsize{8.4}{10}\selectfont\textls[120]{#1}}}
+\newcommand{\orient}[1]{\textcolor{jade}{\smallcapline{#1}}}
+\newcommand{\hairline}{\par\nointerlineskip{\color{thinrule}\hrule height .45pt}\nointerlineskip}
+\newcommand{\masthead}[1]{{\color{muted}\sffamily\fontsize{9.2}{11}\selectfont #1}}
+\newcommand{\slashsep}{\hspace{1.2em}\textcolor{thinrule}{/}\hspace{1.2em}}
+\newcommand{\bd}[1]{\textbf{\color{ink}#1}}
+\newcommand{\lead}[1]{\par\noindent\bd{#1}\enspace}
+\newcommand{\word}[1]{\textnormal{\texttt{#1}}}
+\newcommand{\lean}[1]{\leavevmode{\ttfamily\small\detokenize{#1}}}% Lean names, _ allowed
+% material at the end of the last line, or on a line of its own if it does not fit
+\newcommand{\flushend}[1]{\unskip\nobreak\hfil\penalty50\hskip1em\hbox{}\nobreak\hfil\hbox{#1}%
+  {\parfillskip=0pt\finalhyphendemerits=0\par}}
+\newcommand{\pmark}{\flushend{\textcolor{jade}{$\blacksquare$}}}
+\let\sq\pmark
+% --- opening block. \papertitle[size]{title, \\ allowed}{credit line}
+\newcommand{\@field}{}\newcommand{\field}[1]{\renewcommand{\@field}{#1}}
+\newcommand{\@short}{}\newcommand{\shorttitle}[1]{\renewcommand{\@short}{#1}}
+\newcommand{\@version}{}\newcommand{\version}[1]{\renewcommand{\@version}{#1}}
+\newcommand{\@pdate}{}\newcommand{\paperdate}[1]{\renewcommand{\@pdate}{#1}}
+\newcommand{\@flinks}{}\newcommand{\footlinks}[1]{\renewcommand{\@flinks}{#1}}
+\newcommand{\papertitle}[3][30]{\thispagestyle{opening}\pdfbookmark[0]{\@short}{title}%
+  {\fontsize{#1}{\fpeval{1.14*#1}}\selectfont\bfseries\color{ink}#2\par}\vspace{8pt}%
+  {\sffamily\color{ink}\large\bfseries Sinity\par}%
+  {\sffamily\small\color{muted}#3\par}\vspace{9pt}}
+\AtEndDocument{\label{lastpage}}
+% --- running heads
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{jade}\smallcapline{SINITY}}
+\fancyhead[R]{\masthead{\@short}}
+\fancyfoot[L]{\masthead{\ifx\@flinks\@empty\else\@flinks\slashsep\fi\@pdate}}
+\fancyfoot[R]{\masthead{\textbf{\textcolor{ink}{\thepage}}\hspace{.6em}/\hspace{.6em}\pageref*{lastpage}}}
+\renewcommand{\headrulewidth}{.4pt}\renewcommand{\footrulewidth}{0pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{thinrule}\leaders\hrule height .4pt\hfill}}
+\fancypagestyle{opening}{%
+  \fancyhead[L]{\color{jade}\smallcapline{\@field}}%
+  \fancyhead[R]{\masthead{\ifx\@version\@empty\else\@version\slashsep\fi\@pdate}}%
+  \fancyfoot[L]{\masthead{\@flinks}}}
+% --- headings. \parttitle{number}{title} sets the label sec:number
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{-10pt plus -3pt minus -2pt}{2.6pt}%
+  {\color{jade}\sffamily\bfseries\fontsize{12.6}{15.5}\selectfont}}
+\newcommand{\parttitle}[2]{\Needspace{7\baselineskip}\par\addvspace{16pt}%
+  \phantomsection\def\@currentlabel{#1}\label{sec:#1}\pdfbookmark[1]{#1\space\space#2}{sec:#1}%
+  {\color{ink}\fontsize{18}{22}\selectfont\bfseries
+  \noindent\llap{\textcolor{jade}{\fontsize{15}{18}\selectfont #1}\hspace{11pt}}#2\par}%
+  \nobreak\vspace{1.5pt}\@afterheading}
+\let\stitle\parttitle
+% --- statements. Headline results in a box; the others run in, with Lean names at the end
+\newcommand{\thmbox}[2]{\par\vspace{10pt}\hairline\vspace{7pt}\orient{#1}\par\nobreak{#2\par}\vspace{7pt}\hairline\vspace{7pt}}
+\newcommand{\@leansmall}[1]{{\ttfamily\detokenize{#1}}}
+\newcommand{\@endtag}{}
+\newcommand{\stmt}[2][jade]{\par\if@nobreak\vspace{2pt}\nobreak\else\Needspace{3\baselineskip}\addvspace{7pt}\fi\gdef\@endtag{}%
+  \noindent\textcolor{#1}{\smallcapline{#2}}\quad\ignorespaces}
+\newcommand{\thm}[2]{\stmt{THEOREM #1}\gdef\@endtag{\@leansmall{#2}}}
+\newcommand{\lem}[2]{\stmt{LEMMA #1}\gdef\@endtag{\@leansmall{#2}}}
+\newcommand{\cathm}[1]{\stmt[clay]{COMPUTER-ASSISTED THEOREM #1}}
+\newcommand{\wthm}[1]{\stmt[clay]{THEOREM #1}\gdef\@endtag{\textcolor{clay}{\sffamily written proof, not formalized}}}
+\newsavebox{\@tagbox}
+\newcommand{\upr}{\ifx\@endtag\@empty\par\else
+  \sbox{\@tagbox}{\footnotesize\color{muted}[\@endtag]}%
+  \ifdim\wd\@tagbox>\linewidth\par{\raggedleft\footnotesize\color{muted}[\@endtag]\par}%
+  \else\flushend{\usebox{\@tagbox}}\fi\fi\gdef\@endtag{}\addvspace{3pt}}
+\newcommand{\leanend}[1]{\flushend{\footnotesize\color{muted}[\@leansmall{#1}]}}% inside \thmbox
+\newcommand{\pf}{\par\noindent\textit{Proof.}\ \ignorespaces}
+\newcommand{\pfs}{\par\noindent\textit{Proof sketch.}\ \ignorespaces}
+\renewcommand{\tagform@}[1]{\maketag@@@{\color{jade}\sffamily\small(\ignorespaces#1\unskip\@@italiccorr)}}
+% --- captions, notes, lists
+\newcommand{\figcaption}[2]{\par\vspace{2pt}{\small\bd{Figure #1.}\enspace #2\par}\vspace{5pt}}
+% \fig{number}{picture}{caption}: picture and caption never part. Prefer it to \figcaption.
+\newcommand{\fig}[3]{\par\addvspace{9pt}\noindent\begin{minipage}{\linewidth}{\centering #2\par}\vspace{7pt}%
+  {\small\bd{Figure #1.}\enspace #3\par}\end{minipage}\par\addvspace{9pt}}
+\newcommand{\tabcap}[2]{\par\nobreak\vspace{2pt}{\small\bd{Table #1.}\enspace #2\par}\vspace{5pt}}
+% what Lean checked: rows  \lean{names} & Theorem 1.1 \\   The option replaces the first heading.
+\newenvironment{leantable}[1][Lean name]{\par\addvspace{6pt}\noindent\begin{minipage}{\linewidth}\centering\small
+  \renewcommand{\arraystretch}{1.12}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.77\linewidth}@{\hspace{4mm}}l@{}}\toprule
+  {\sffamily\bfseries #1}&{\sffamily\bfseries In this paper}\\\midrule}{\bottomrule\end{tabular}\end{minipage}\par\addvspace{8pt}}
+\newcommand{\notebox}[2]{\par\addvspace{4pt}\begingroup\setlength{\fboxsep}{6pt}\noindent
+  \colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep}{\small #2}}\endgroup\par\addvspace{4pt}}
+\newcommand{\entry}[2]{\par\noindent\hangindent=1.7em\hangafter=1%
+  \makebox[1.7em][l]{\textcolor{jade}{\sffamily\bfseries #1}}#2\par}
+% --- references. \bibentry{key}{text}; \cite{key}, \cite{a,b} (no spaces), \cite[Section 3]{key} link to it
+\newlength{\bibwidth}\setlength{\bibwidth}{1.7em}
+\newcommand{\references}{\par\addvspace{14pt}\Needspace{6\baselineskip}\hairline\vspace{7pt}%
+  \phantomsection\pdfbookmark[1]{References}{refs}\orient{REFERENCES}\par\nobreak}
+\newcommand{\bibentry}[2]{{\small\emergencystretch=3em\par\noindent\hangindent=\bibwidth\hangafter=1%
+  \hypertarget{bib:#1}{\makebox[\bibwidth][l]{\textcolor{jade}{\sffamily\bfseries #1}}}#2\par}}
+\renewcommand{\cite}[2][]{\textcolor{jade}{[\def\@sep{}\@for\@k:=#2\do{\@sep\def\@sep{,\,}%
+  \hyperlink{bib:\@k}{\@k}}%
+  \if\relax\detokenize{#1}\relax\else, #1\fi]}}
+\newcommand{\provenance}[1]{\par\addvspace{12pt}\Needspace{4\baselineskip}\hairline\vspace{7pt}{\sffamily\small\color{muted}\bd{Provenance.} #1\par}}
+% --- tiles. \pinwheel{x}{y}{cell side}{centre side}
+\newcommand{\pinwheel}[4]{%
+  \pgfmathsetmacro{\ga}{(#3-#4)/2}\pgfmathsetmacro{\gb}{\ga+#4}
+  \draw[white,line width=.9pt] (#1+\gb,#2)--++(0,\ga) (#1+#3,#2+\gb)--++(-\ga,0) (#1+\ga,#2+#3)--++(0,-\ga) (#1,#2+\ga)--++(\ga,0);
+  \fill[ink] (#1+\ga,#2+\ga) rectangle ++(#4,#4);}
+% --- words. \offer{history}{0/x,1/x,2/o}: letters offered after a word; o continues, x completes a forbidden power
+\newcommand{\offer}[2]{\begin{tikzpicture}[x=9mm,y=1mm,baseline=0]
+  \foreach \l/\k [count=\i] in {#2} {\global\let\offern\i}
+  \coordinate (r) at ({(\offern+1)/2},15);
+  \foreach \l/\k [count=\i] in {#2} {\if x\k
+      \draw[clay,line width=.7pt,densely dashed] (r)--(\i,3.2);\draw[clay,line width=.7pt,fill=white] (\i,0) circle[radius=2.5mm];
+      \node[inner sep=0pt,text=clay] at (\i,0) {\small\word{\l}};
+    \else\draw[jade,line width=.8pt] (r)--(\i,3.2);\fill[jade] (\i,0) circle[radius=2.6mm];
+      \node[inner sep=0pt,text=white] at (\i,0) {\small\word{\l}};\fi}
+  \fill[ink] (r) circle[radius=.8mm];\node[anchor=south,inner sep=5pt] at (r) {\word{#1}};
+\end{tikzpicture}}
+
+\let\openbox\relax\usepackage{amsthm}
+\usepackage{enumitem}
+\setlist{topsep=2pt,itemsep=1.5pt,parsep=1pt,leftmargin=2em}
+\setlist[enumerate,1]{label=\textup{(\alph*)}}
+\let\@version\@empty\let\@flinks\@empty
+% --- sections
+\setcounter{secnumdepth}{2}
+\renewcommand{\@seccntformat}[1]{\textcolor{jade}{\csname the#1\endcsname}\hspace{.7em}}
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{-18pt plus -4pt minus -2pt}{4pt}%
+  {\color{ink}\fontsize{17}{21}\selectfont\bfseries}}
+\renewcommand{\paragraph}[1]{\lead{#1}\ignorespaces}
+\numberwithin{equation}{section}
+% --- statements
+\newtheoremstyle{sinityplain}{9pt plus 2pt}{6pt plus 1pt}{\itshape}{0pt}{\color{jade}\sffamily\bfseries\small}{.}{.6em}%
+  {\thmname{#1}\thmnumber{ #2}\thmnote{ {\normalfont\sffamily\small(#3)}}}
+\newtheoremstyle{sinityremark}{7pt plus 1pt}{5pt plus 1pt}{}{0pt}{\color{jade}\sffamily\bfseries\small}{.}{.6em}%
+  {\thmname{#1}\thmnumber{ #2}\thmnote{ {\normalfont\sffamily\small(#3)}}}
+\theoremstyle{sinityplain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{sinityremark}
+\newtheorem{example}[theorem]{Example}
+\newtheorem*{remark}{Remark}
+\renewcommand{\qedsymbol}{\textcolor{jade}{$\blacksquare$}}
+% --- abstract, status tags
+\renewenvironment{abstract}{\par\small\lead{Abstract.}}{\par\normalsize\vspace{4pt}}
+\newcommand{\status}[1]{\textcolor{clay}{\sffamily\small#1}}
+% --- Lean names may break after an underscore
+\newcommand{\lean@break}[1]{\ifx#1\relax\else#1\ifnum`#1=95 \discretionary{}{}{}\fi\ifnum`#1=46 \discretionary{}{}{}\fi\expandafter\lean@break\fi}
+\renewcommand{\lean}[1]{\leavevmode{\ttfamily\small\expandafter\lean@break\detokenize{#1}\relax}}
+% --- standard citations and bibliography
+\DeclareRobustCommand\cite{\@ifnextchar[{\@tempswatrue\@citex}{\@tempswafalse\@citex[]}}
+\renewenvironment{thebibliography}[1]{\par\addvspace{14pt}\Needspace{6\baselineskip}\hairline\vspace{7pt}%
+  \phantomsection\pdfbookmark[1]{References}{refs}\orient{REFERENCES}\par\nobreak\small
+  \list{\@biblabel{\@arabic\c@enumiv}}{\settowidth\labelwidth{\@biblabel{#1}}\leftmargin\labelwidth\advance\leftmargin\labelsep
+  \itemsep2pt\parsep0pt\@openbib@code\usecounter{enumiv}\let\p@enumiv\@empty\renewcommand\theenumiv{\@arabic\c@enumiv}}%
+  \sloppy\sfcode`\.\@m}{\endlist}
+\makeatother
+\field{WORDS AND PERMUTATIONS}\shorttitle{What does a random word or permutation contain?}\paperdate{29 December 2026}
+\hypersetup{pdftitle={What does a random word or permutation contain?},pdfsubject={Powers in random words, words without a repeated pair, longest increasing subsequences and alternating sets of random permutations},pdfkeywords={random word, power, covariance, de Bruijn word, longest increasing subsequence, random permutation, corank, parity}}
+\setlist[enumerate,1]{label=\textup{(\arabic*)}}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\E}{\mathbb E}
+\DeclareMathOperator{\corank}{corank}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F_2}
+\begin{document}
+\papertitle[24]{What does a random word or permutation contain?}{AI systems developed the proofs, programs and text under Sinity's direction.}
+\begin{abstract}
+This paper treats four questions from MathOverflow. We find all covariances of the numbers of squares, cubes and higher powers in a random word. The variance of each of these numbers is at most $(q+1)/(q-1)$ times its mean, where $q$ is the size of the alphabet. We show that $2n\,(n!)^n\bigl(1+\frac{\sqrt\pi}{6\sqrt n}+O(\frac1n)\bigr)$ words over $n$ letters contain no factor of length at least two twice. A random permutation of $1,\dots,n$ has at least $e^{c\sqrt n}$ longest increasing subsequences with probability at least $1-e^{-c\sqrt n}$, and their mean number is less than $e^{0.656\sqrt n}$ for large $n$. A set is alternating if its consecutive elements have different parity. The number of alternating sets that a random permutation maps to alternating sets is odd with a probability that tends to $1-\prod_{j\ge1}(1-2^{1-2j})=0.5805\dots$
+\end{abstract}
+
+\section{Overview}
+Sections~\ref{w} to~\ref{a} can be read independently of each other. Each of them treats one question.
+
+\paragraph{Powers.} A $k$th power in a word is a block that occurs $k$ times in a row. Let $O_k$ be the number of $k$th powers in a random word of length $n$ over $q$ letters. Kjos-Hanssen \cite{MOw} asked about the covariance matrix of these numbers, and whether its entries are small compared to the means. Theorem~\ref{w:exact} gives the matrix. By Theorem~\ref{w:bounds} the entries are not small compared to the means. They are small compared to the squares of the means if the means are large, and all $O_k$ with $k$ up to about $\log_qn$ are close to their means at the same time (Theorem~\ref{w:chebyshev}). For bounded $k$ there is a central limit theorem (Theorem~\ref{w:clt}).
+
+\paragraph{Words without a repeated pair.} In how many words over $n$ letters does no factor of length two or more occur twice? The question \cite{MOp} asks for a formula or an asymptotic formula. Theorem~\ref{p:main} gives an asymptotic formula, and the limit law for the number of pairs of letters that are missing in such a word. Theorem~\ref{p:exact} is an exact formula. With it we computed the numbers for $n\le14$.
+
+\paragraph{Longest increasing subsequences.} How many longest increasing subsequences does a random permutation have? The question \cite{MOl} asks for rigorous bounds. It was known that their mean number is at least $e^{c\sqrt n}$ \cite{Ll}. Theorem~\ref{l:lower} shows that almost all permutations have so many. Theorem~\ref{l:upper} is a new upper bound for the mean. We do not know whether the logarithm of the number, divided by $\sqrt n$, converges.
+
+\paragraph{Alternating sets.} Let $G$ be the number of alternating sets that a random permutation maps to alternating sets. Dawar \cite{MOa} asked whether $G$ is odd with probability $\frac12$, or at least with a probability that is bounded away from $0$. By Theorem~\ref{a:main} the second is true. The first is not true in the limit.
+
+\section{Powers in a random word}\label{w}
+\subsection{The exact covariance}
+The letters are independent and uniform on an alphabet of $q\ge2$ letters. An occurrence of a $k$th power is a pair of a starting position and a period $a\ge1$ such that the $k$ consecutive blocks of length $a$ from this position lie in the word and are equal. For example, $000101$ contains three squares and one cube. Put $\mu_k=\E O_k=\sum_{a\le n/k}(n-ka+1)q^{-(k-1)a}$ and $\Sigma_n(k,l)=\Cov(O_k,O_l)$ for $2\le k,l\le n$.
+
+\begin{theorem}\label{w:exact}
+Let $A$ be an interval of length $ka$ and $B$ an interval of length $lb$ in the word, meeting in $t$ positions. Write $g=\gcd(a,b)$. The probability that $A$ carries a $k$th power of period $a$ and $B$ an $l$th power of period $b$ is
+\[
+ q^{-(k-1)a-(l-1)b}\,q^{(t-a-b+g)_+},\qquad x_+=\max(x,0).
+\]
+Hence $\Sigma_n(k,l)=\sum q^{-(k-1)a-(l-1)b}\bigl(q^{(t-a-b+g)_+}-1\bigr)$, summed over all such pairs of intervals. No term is negative.
+\end{theorem}
+\begin{proof}
+The word on $A$ is given by $a$ free letters, one for each residue modulo $a$, and similarly on $B$. Each common position identifies one residue modulo $a$ with one modulo $b$. This defines a bipartite graph with $a+b$ vertices and $t$ edges. If it has rank $r$, then $a+b-r$ letters remain free on the $ka+lb-t$ positions of $A\cup B$. The probability is $q^{a+b-r-ka-lb+t}$. It remains to see that $r=\min(t,a+b-g)$.
+
+Let $a\le b$ and number the common positions $0,1,\ldots,t-1$, shifting the residues accordingly. The edges at positions $0,\ldots,b-1$ meet every residue modulo $b$ once, so they form a forest. For $0\le i<a-g$ the edge at position $b+i$ joins the residue $i$ modulo $b$, which is attached to $i$ modulo $a$, with $b+i$ modulo $a$. After contracting the first $b$ edges we get the arrows $i\to i+b$ on the residues modulo $a$ for $0\le i<a-g$. All arrows $i\to i+b$ together form $g$ cycles, and the $g$ missing arrows start at $a-g,\ldots,a-1$, one in each cycle. So the first $a+b-g$ edges form a forest. The rank cannot be larger, because every edge joins residues that agree modulo $g$ after the shift.
+\end{proof}
+
+For squares, $t\le2\min(a,b)$ and $g\le|a-b|$ if $a\ne b$. So the exponent $t-a-b+g$ is not positive for different periods. The numbers of squares with different periods are uncorrelated. For $k\ge3$ this fails.
+
+\subsection{Comparison with the mean}
+\begin{theorem}\label{w:bounds}
+For all $q\ge2$ and $2\le k\le n$,
+\[
+ \bigl(1-q^{1-k}\bigr)\mu_k\;\le\;\Var O_k\;\le\;\frac{q+1}{q-1}\,\mu_k .
+\]
+Equality holds on the left for $k=n$. The constant on the right is approached if $k\to\infty$ and $n-k\to\infty$.
+\end{theorem}
+\begin{proof}
+The terms of Theorem~\ref{w:exact} with equal intervals and equal periods sum to $\sum p_A(1-p_A)$ over the possible occurrences, with $p_A=q^{-(k-1)a}\le q^{1-k}$. This proves the lower bound, and there are no other terms for $k=n$.
+
+Put $\beta=(q+1)/(q-1)$ and $N_a=(n-ka+1)_+$. Consider first the terms with $a=b$, and let $m=(k-1)a$. For intervals at distance $d$ the exponent is $(m-|d|)_+$. For each of the $N_a$ intervals the sum over all integers $d$ is
+\[
+ q^{-2m}\Bigl(q^m-1+2\sum_{u=1}^{m-1}(q^u-1)\Bigr)=\beta q^{-m}-(2m+\beta)q^{-2m}.
+\]
+So these terms contribute at most $\beta\mu_k-R$, where $R=N_1(2k-2+\beta)q^{2-2k}$ comes from $a=1$ alone.
+
+It remains to bound the terms with $a\ne b$ by $R$. There are none for $k=2$. Let $k\ge3$ and $a<b$. The overlap is $ka$ for $k(b-a)+1$ positions of the shorter interval relative to the longer one, and takes each smaller positive value twice. The sum over these positions is at most $q^{g-kb}(k(b-a)+\beta)$. Summing over $a$, using $g\le b/2$ and $N_b\le N_1$, and counting both orders, we get at most $N_1U$ with
+\[
+ U=2q^{1-2k}(k+\beta)+4q^{1-3k}\bigl(\tfrac32k+\beta\bigr)+\sum_{b\ge4}2(b-1)\bigl(\tfrac12kb+\beta\bigr)q^{b/2-kb}.
+\]
+Divide by $R/N_1$ and use $1\le\beta\le3$ in the terms with $b\ge3$. They become at most
+\[
+ \frac2q\cdot\frac{k+\beta}{2k-2+\beta},\qquad
+ \frac{6k+12}{2k-1}\,q^{-k-1},\qquad
+ \frac{(b-1)(kb+6)}{2k-1}\,q^{b/2-2-(b-2)k}\quad(b\ge4).
+\]
+Each decreases in $q$ and in $k$. For $(q,k)=(2,4)$ their sum is less than $0.778+0.161+0.043<1$. For $(q,k)=(3,3)$ it is less than $0.56+0.08+0.02$. This settles all cases except $q=2$, $k=3$. Here $R=\frac7{16}N_1$, while the exact terms with $b\le4$ and the bound for $b\ge5$ add up to less than $(0.169+0.02)N_1$.
+
+For the last claim, let $k\to\infty$ and $N_1=n-k+1\to\infty$. Then $\mu_k\sim N_1q^{1-k}$, and the terms with $a=b=1$ contribute $(\beta+o(1))N_1q^{1-k}$. All others are nonnegative.
+\end{proof}
+
+For a binary word the variance thus lies between one half and three times the mean. With Theorem~\ref{w:exact} this answers a question of Kjos-Hanssen~\cite{MOw} in the negative for the comparison with the means. The comparison that he had in mind for Chebyshev's inequality does hold: $\Var O_k\le\beta\mu_k$ is small compared to $\mu_k^2$ whenever $\mu_k$ is large.
+
+\begin{theorem}\label{w:chebyshev}
+Let $2\le K\le n$ and $\varepsilon>0$. Then
+\[
+ \Pr\Bigl(\max_{2\le k\le K}\Bigl|\frac{O_k}{\mu_k}-1\Bigr|\ge\varepsilon\Bigr)\le\frac{6\,q^{K-1}}{\varepsilon^2(n-K+1)} .
+\]
+So all $O_k$ with $k\le K_n$ are simultaneously close to their means if $\log_qn-K_n\to\infty$. For $k=\log_qn+O(1)$ the means stay bounded and $O_k/\mu_k$ does not converge to 1 in mean square.
+\end{theorem}
+\begin{proof}
+By Chebyshev's inequality and Theorem~\ref{w:bounds} the probability is at most
+\[
+ \sum_{k=2}^K\frac{\Var O_k}{\varepsilon^2\mu_k^2}\le\frac{\beta}{\varepsilon^2}\sum_{k=2}^K\frac1{\mu_k}.
+\]
+Now $\mu_k\ge(n-k+1)q^{1-k}$, so the last sum is at most $q^K/((q-1)(n-K+1))$. The product $\beta q/(q-1)$ is at most 6. In the last case $\mu_k$ is bounded, and $\Var(O_k/\mu_k)\ge1/(2\mu_k)$ by Theorem~\ref{w:bounds}.
+\end{proof}
+
+The matrix $\Sigma_n$ is positive definite for every $n$. Indeed, for $2\le h\le n$ compare the words $0^h1^{n-h}$ and $10^{h-1}1^{n-h}$. Only occurrences starting at the first letter differ. The first word has $\lfloor h/k\rfloor$ of them for each $k$, all inside $0^h$, and the second has none. If a combination $\sum c_kO_k$ is constant, then $\sum_kc_k\lfloor h/k\rfloor=0$ for $h=2,\ldots,n$. This triangular system gives $c=0$. So Chebyshev's inequality also holds in the form $\Pr\bigl((O-\mu)^{\mathsf T}\Sigma_n^{-1}(O-\mu)\ge r^2\bigr)\le(n-1)/r^2$.
+
+\subsection{Limits}
+For fixed $k,l$ let $D_{kl}$ be the sum in Theorem~\ref{w:exact} over all $a,b\ge1$ and all integer distances of the second interval from a fixed first one. The number of pairs at a given distance is $n+O(ka+lb)$, and the series converges exponentially fast. So
+\[
+ \Sigma_n(k,l)=nD_{kl}+O(1),\qquad \mu_k=\frac n{q^{k-1}-1}+O(1).
+\]
+For squares only $a=b$ contributes and the sum is $D_{22}=q(q^2+1)/(q^2-1)^2$. For $q=2$ this is $10/9$, while $\mu_2\sim n$.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+$D_{kl}$&$l=2$&3&4&5&6&7&$\lim\Var O_k/\mu_k$\\\midrule
+$k=2$&1.1111&0.7600&0.5526&0.3902&0.2715&0.1821&1.1111\\
+3&&0.6859&0.4746&0.3237&0.2192&0.1428&2.0576\\
+4&&&0.3627&0.2457&0.1622&0.1061&2.5386\\
+5&&&&0.1833&0.1235&0.0800&2.7498\\
+6&&&&&0.0921&0.0619&2.8565\\
+7&&&&&&0.0463&2.9165\\
+\bottomrule
+\end{tabular}
+\caption{Limits for binary words.}
+\end{table}
+
+\begin{theorem}\label{w:clt}
+For every fixed $m\ge2$ the vector $n^{-1/2}(O_k-\mu_k)_{2\le k\le m}$ converges in distribution to a centred Gaussian vector with covariance matrix $D=(D_{kl})_{2\le k,l\le m}$, and $D$ is positive definite.
+\end{theorem}
+\begin{proof}
+Count only the occurrences of length at most $L$. A linear combination of these counts is a sum of a stationary $L$-dependent bounded sequence up to $O(1)$, so it satisfies the central limit theorem. By Theorem~\ref{w:exact} the variance of the omitted part, divided by $n$, tends to zero as $L\to\infty$ uniformly in $n$. This proves convergence.
+
+Let $X=\sum_{k\le m}c_kO_k$ with $c\ne0$. Take disjoint windows $W_1,W_2,\ldots$ of $h+2$ consecutive letters. The variables $\E(X\mid W_j)-\E X$ are orthogonal projections of $X$ and are independent for different $j$. So $\Var X\ge\sum_j\Var\E(X\mid W_j)$. For windows far from the ends, $\E(X\mid W_j=10^h1)-\E X$ tends to a limit $e(h)$ as $n\to\infty$. If $e(h)\ne0$ for some $h$, then $\Var X\ge\delta n$ for some $\delta>0$ and large $n$, as required.
+
+We show that $e(h)$ is not zero for all $h$. The occurrences inside the zeros contribute
+\[
+ \sum_kc_k\sum_{a\le h/k}(h-ka+1)\bigl(1-q^{-(k-1)a}\bigr).
+\]
+The part with $q^{-(k-1)a}$ is a linear function of $h$ up to an exponentially small error. An occurrence of period $a$ which contains the left 1 and ends $j\le h$ letters later inside the zeros is impossible if $a\le j$, and its probability is unchanged if $a>j$. For given $j$ and $a$ there is at most one such interval, and only if $ka>j$. The total contribution converges exponentially fast as $h\to\infty$. The same holds on the right. An occurrence that contains the whole window has $ka\ge h+2$. It is impossible for $a\le h$, and conditioning multiplies its probability by at most $q$ for $a>h$. So these terms are exponentially small.
+
+The second difference in $h$ of $\sum_{a\le h/k}(h-ka+1)$ is 1 if $k$ divides $h$ and 0 otherwise. Hence the second difference of $e$ at $h$ is $\sum_{k\mid h}c_k+o(1)$. Let $k_0$ be the smallest index with $c_{k_0}\ne0$, and let $h\to\infty$ along $h\equiv k_0$ modulo $m!$. Then an index $k\le m$ divides $h$ if and only if it divides $k_0$. The sum equals $c_{k_0}$, so $e$ does not vanish identically.
+\end{proof}
+
+
+\section{Words without a repeated pair of letters}\label{p}
+\subsection{Results}
+A factor of length at least two occurs twice in a word, possibly with overlap, if and only if some pair of adjacent letters occurs twice. Let $A(n)$ be the number of words over $n$ letters without such a repetition, including the empty word. The question for a formula or an asymptotic formula is due to user2566092~\cite{MOp}, who computed $A(n)$ for $n\le5$ \cite{OEIS}. Eisenstat found $A(6)$ \cite{SO}.
+
+\begin{theorem}\label{p:main}
+As $n\to\infty$,
+\[
+ A(n)=2n\,(n!)^n\Bigl(1+\frac{\sqrt\pi}{6\sqrt n}+O\Bigl(\frac1n\Bigr)\Bigr).
+\]
+Let $M$ be the number of the $n^2$ pairs of letters that do not occur in a random nonempty word of this kind. Then $P(M>x\sqrt n)\to e^{-x^2/4}$ for every $x\ge0$, and all moments of $M/\sqrt n$ converge to the moments of this distribution. In particular the mean of $M$ is asymptotic to $\sqrt{\pi n}$.
+\end{theorem}
+
+The words that contain all pairs are the linearised de Bruijn words. Their number is $(n!)^n$. So the lower bound $2(n!)^n$ given in the question is too small by a factor asymptotic to $n$.
+
+For the exact formula let $x_1,\ldots,x_n$ be variables. Let $e_k$ be the elementary symmetric polynomials of $x_1^{-1},\ldots,x_n^{-1}$, and $e_k^{(j)}$ those of the same list without $x_j^{-1}$. Put
+\[
+ p_i=\sum_{k=0}^n k!\,x_i^k\,e_k,\qquad q_{ij}=\frac{x_i}{x_j}\sum_{k=0}^{n-1}k!\,x_i^k\,e_k^{(j)},
+\]
+and let $M_t$ be the matrix with entries $[i=j]\,p_i-q_{ij}$ for $i,j\ne t$.
+
+\begin{theorem}\label{p:exact}
+The number $A(n)-1$ is the constant term of the Laurent polynomial
+\[
+ f(x)=\Bigl(\sum_{s=1}^n\frac1{x_s}\Bigr)\sum_{t=1}^n x_t\,p_t\det M_t .
+\]
+It is the mean value of $f$ over all $x$ with $x_1^{n+1}=\cdots=x_n^{n+1}=1$.
+\end{theorem}
+
+The value $f(x)$ does not change if the $x_i$ are permuted or multiplied by a common factor. A common rotation acts freely on the multisets of $n$ roots of unity of order $n+1$, because $n$ and $n+1$ are coprime. So it suffices to evaluate $f$ at $\frac1{n+1}\binom{2n}n$ points. We did this modulo several primes that are $1$ modulo $n+1$. The new values begin with
+\begin{align*}
+ A(7)&=1440861149724796088225200545,\\
+ A(8)&=136691728517573927693495765336686172785.
+\end{align*}
+The values for $n\le14$ are in the file \texttt{programs/values.txt}. They agree well with Theorem~\ref{p:main}.
+\begin{center}\small
+\begin{tabular}{l|rrrrrrr}
+$n$&2&4&6&8&10&12&14\\\hline
+$A(n)/\bigl(2n(n!)^n\bigr)$&1.5625&1.3700&1.2752&1.2231&1.1898&1.1665&1.1492\\
+$1+\sqrt\pi/(6\sqrt n)$&1.2089&1.1477&1.1206&1.1044&1.0934&1.0853&1.0790
+\end{tabular}
+\end{center}
+A formal expansion to the next order gives the additional term $\frac{59}{54n}$, which brings the last value to 1.1570. We have not written out an error estimate for this term.
+
+\subsection{Proof of Theorem \ref{p:exact}}
+Let $K$ be the digraph with vertices $1,\ldots,n$ and all $n^2$ arcs, including loops. The nonempty words without a repeated pair are the trails of $K$, as Ventullo and McKay noted in comments to the question. Let $G$ be a set of arcs, and let $d_i$ be the number of its arcs that leave $i$. Suppose that some trail from $s$ to $t$ could use exactly the arcs of $G$. This requires
+\begin{equation}\label{p:balance}
+ \#\{\text{arcs of }G\text{ that leave }i\}-\#\{\text{arcs of }G\text{ that enter }i\}=[i=s]-[i=t]\qquad\text{for all }i.
+\end{equation}
+A trail is determined by its first vertex and by the order in which it uses the arcs that leave each vertex. If $d_i>0$ for all $i\ne t$, then the arcs used last at the vertices $i\ne t$ form a spanning tree directed to $t$. Conversely, every such tree in $G$ and all orders of the remaining arcs give a trail that uses all arcs. This is the theorem of van Aardenne-Ehrenfest and de Bruijn~\cite{AB}. So the number of trails from $s$ to $t$ with the set of arcs $G$ is
+\begin{equation}\label{p:best}
+ \tau_t(G)\;d_t!\prod_{i\ne t}(d_i-1)!,
+\end{equation}
+where $\tau_t(G)$ is the number of spanning trees in $G$ that are directed to $t$.
+
+Now expand $p_t\det M_t$. By definition $p_i$ is the sum of $|S|!\prod_{l\in S}x_i/x_l$ over all sets $S$ of letters, and $q_{ij}$ is the sum of $(|S|-1)!\prod_{l\in S}x_i/x_l$ over all $S$ that contain $j$. A permutation in the expansion of $\det M_t$ gives a set $\sigma$ of arcs that consists of $c(\sigma)$ disjoint cycles on a set $U$ of vertices $i\neq t$, and its sign is $(-1)^{c(\sigma)}$ after including the signs of the entries $-q_{ij}$. Hence
+\[
+ p_t\det M_t=\sum_G\;\prod_{(i,j)\in G}\frac{x_i}{x_j}\;\sum_{\sigma\subseteq G}(-1)^{c(\sigma)}\prod_{i\in U}(d_i-1)!\prod_{i\notin U}d_i!.
+\]
+The constant term of $\frac{x_t}{x_s}p_t\det M_t$ is the part of this sum with \eqref{p:balance}. For such a $G$ a vertex $i\ne t$ with $d_i=0$ is isolated. Let $V$ be the set of all other vertices. The inner sum is
+\[
+ d_t!\prod_{i\in V\setminus t}(d_i-1)!\;\sum_{\sigma\subseteq G}(-1)^{c(\sigma)}\prod_{i\in V\setminus(U\cup t)}d_i .
+\]
+The last sum is the expansion of the determinant of the Laplace matrix of $G$ on $V$ without the row and column of $t$. By the matrix tree theorem it is $\tau_t(G)$ on the vertex set $V$. So the inner sum is the number \eqref{p:best} of trails from $s$ to $t$ with the set of arcs $G$. The exponent of each $x_i$ in $f$ lies between $-n$ and $n$. This proves the last statement.\qed
+
+\subsection{Proof of Theorem \ref{p:main}}
+\paragraph{Missing arcs.} Fix $s$ and $t$. For a set $H$ of arcs let $N(H)$ be the number of trails from $s$ to $t$ that use exactly the arcs outside $H$. Let $a_i$ and $b_i$ be the numbers of arcs of $H$ that leave and enter $i$, and $k=|H|$. We only consider sets $H$ with $a_i+[i=s]=b_i+[i=t]$ for all $i$, since otherwise $N(H)=0$. For $H=\emptyset$ and $s=t$, formula \eqref{p:best} and Cayley's formula give
+\[
+ F=n^{n-2}\,n!\,\bigl((n-1)!\bigr)^{n-1}=(n!)^n/n .
+\]
+Let $(n)_a=n(n-1)\cdots(n-a+1)$ and define $w(H)$ and $\theta(H)$ by
+\[
+ w(H)=\prod_{i=1}^n\frac1{(n)_{a_i}},\qquad N(H)=F\,w(H)\,\theta(H).
+\]
+The orders of the arcs that leave each vertex determine the trail. So $N(H)\le\prod(n-a_i)!$, which means $\theta(H)\le n$.
+
+\begin{lemma}\label{p:theta}
+Let $\ell(H)$ be the number of loops in $H$. Then
+\[
+ |\theta(H)-1|\le\frac{\ell(H)+b_t}n+C\Bigl(\frac{k^2}{n^2}+\frac{k^4}{n^3}\Bigr)
+\]
+with an absolute constant $C$.
+\end{lemma}
+\begin{proof}
+If $k>n/2$, then $|\theta(H)-1|\le n\le16k^4/n^3$. Let $k\le n/2$. By \eqref{p:best}
+\[
+ \theta(H)=P(T\cap H=\emptyset)\prod_{i\ne t}\frac n{n-a_i},
+\]
+where $T$ is chosen uniformly from the $n^{n-2}$ spanning trees of $K$ directed to $t$. By symmetry an arc $(i,j)$ lies in $T$ with probability $\frac1n$ if $i,j,t$ are distinct, with probability $\frac2n$ if $i\ne j=t$, and with probability $0$ if $i=j$ or $i=t$. Two different arcs lie both in $T$ with probability at most $\frac4{n^2}$, since at most $4n^{n-4}$ labelled trees contain two given edges. Let $u=\frac1n\sum_{i\ne t}a_i\le\frac kn\le\frac12$. Then the mean of $|T\cap H|$ is $u+\frac{r-l}n$, where $r$ is the number of arcs of $H$ from other vertices to $t$ and $l$ is the number of loops of $H$ at vertices $i\neq t$. By the Bonferroni inequalities
+\[
+ P(T\cap H=\emptyset)=1-u+\frac{l-r}n+O\Bigl(\frac{k^2}{n^2}\Bigr).
+\]
+The product of the $n/(n-a_i)$ lies between $1+u$ and $1/(1-u)$, so it is $1+u+O(k^2/n^2)$. Multiplication gives $\theta(H)=1+\frac{l-r}n+O(k^2/n^2)$.
+\end{proof}
+
+\paragraph{Sets with given degrees.} Fix the numbers $a_i,b_i$ and let $k=\sum a_i=\sum b_i$. Attach $a_i$ outgoing and $b_i$ incoming half-arcs to each vertex $i$ and match all outgoing with all incoming ones. There are $k!$ matchings, and each $H$ with the given degrees comes from exactly $Q=\prod_ia_i!\,b_i!$ of them. All other matchings contain two parallel arcs. So the number of sets $H$ with these degrees is at most $k!/Q$, and it differs from $k!/Q$ by at most
+\begin{equation}\label{p:parallel}
+ \frac{(k-2)!}Q\sum_{i,j}2\binom{a_i}2\binom{b_j}2 .
+\end{equation}
+Similarly, the sum of $\ell(H)$ over these sets is at most
+\begin{equation}\label{p:loops}
+ \frac{(k-1)!}Q\sum_ia_ib_i .
+\end{equation}
+
+\paragraph{Integrals.} Let $c_D=n^D/\bigl((n)_D\,D!\bigr)$ for $0\le D\le n$ and
+\[
+ \varphi(y)=\sum_{D=0}^nc_D\frac{y^D}{D!},\qquad \psi(y)=\sum_{D=0}^{n-1}c_{D+1}\frac{y^D}{D!},\qquad \chi(y)=\sum_{D=0}^nc_D\frac{y^D}{(D+1)!} .
+\]
+Let $D_i=\min(a_i,b_i)$. If $s\ne t$, then $a_t=D_t+1$, $b_s=D_s+1$ and $k=1+\sum D_i$. If $s=t$, then $a_i=b_i=D_i$ and $k=\sum D_i$. Since $k!\,n^{-k}=n\int_0^\infty e^{-ny}y^k\,dy$, the sum of $\frac{k!}Q\prod_i\frac1{(n)_{a_i}}$ over all possible degrees $a,b$ and all $k$ is
+\begin{equation}\label{p:integrals}
+ I=n\int_0^\infty e^{-ny}\,y\,\varphi^{n-2}\psi\chi\,dy\quad(s\ne t),\qquad J=n\int_0^\infty e^{-ny}\,\varphi^n\,dy\quad(s=t).
+\end{equation}
+
+\begin{lemma}\label{p:phi}
+There is a constant $c>0$ with $\varphi(y)\le\exp\bigl(y-c\min(y,y^2)\bigr)$ for all $y\ge0$ and $n\ge4$. For $0\le y\le1$
+\[
+ \log\varphi(y)=y-\frac{y^2}4+\frac{y^3}9+O\Bigl(y^4+\frac{y^2}n\Bigr),\qquad \frac{\psi(y)\chi(y)}{\varphi(y)^2}=1-y+O\Bigl(y^2+\frac yn\Bigr).
+\]
+\end{lemma}
+\begin{proof}
+We have $c_0=c_1=1$. Since $\binom nD\ge(n/D)^D$, we get $c_D\le D^D/D!^2$ for $D\ge1$. This bound is $\frac34$ for $D=3$, it decreases in $D\ge2$, and it is at most $8\cdot2^{-D}$. Moreover $c_2=\frac n{2(n-1)}\le\frac23$. So $\varphi(y)\le1+y+\frac34(e^y-1-y)$, that is
+\[
+ \varphi(y)e^{-y}\le1-\tfrac14\bigl(1-(1+y)e^{-y}\bigr).
+\]
+The function $1-(1+y)e^{-y}=\int_0^yze^{-z}\,dz$ is increasing and at least $y^2/(2e)$ for $y\le1$. This gives the first claim for $y\le8$. For $y>8$ we use $\varphi(y)e^{-y}\le8e^{-y/2}\le e^{-y/5}$. The expansions follow from
+\[
+ \varphi=1+y+\frac{y^2}4\Bigl(1+O\Bigl(\frac1n\Bigr)\Bigr)+\frac{y^3}{36}\Bigl(1+O\Bigl(\frac1n\Bigr)\Bigr)+O(y^4)
+\]
+and $\psi,\chi=1+\frac y2+O(y^2+\frac yn)$.
+\end{proof}
+
+The lemma implies for all fixed $j,m,r\ge0$
+\begin{equation}\label{p:laplace}
+ n\int_0^\infty e^{-ny}\,y^j\,(1+y)^r\,e^{my}\,\varphi(y)^{n-m}\,dy=O\bigl(n^{(1-j)/2}\bigr).
+\end{equation}
+
+\paragraph{Errors.} We show that
+\begin{equation}\label{p:sums}
+ \sum_H\frac{N(H)}F=I+O\Bigl(\frac1n\Bigr)\quad(s\ne t),\qquad\sum_H\frac{N(H)}F=J+O(1)\quad(s=t).
+\end{equation}
+The error is at most the sum of the terms in Lemma~\ref{p:theta} and in \eqref{p:parallel}. In the integrals \eqref{p:integrals} each of them changes the integrand. Because of $c_D\le1$ all power series that occur are at most $C(1+y)^re^y$. We describe the changes for $s\neq t$ first.
+\begin{itemize}
+\item A factor $k^j$ replaces $k!$ by at most $(k+j)!$. This multiplies the integrand by $(ny)^j$. So by \eqref{p:laplace} the terms $k^2/n^2$ and $k^4/n^3$ contribute $O(\frac1n)$.
+\item The factor $b_t=D_t$ replaces $\psi$ by $y\psi'\le ye^y$. So $b_t/n$ contributes $O(n^{-3/2})$.
+\item In \eqref{p:loops} we have $(k-1)!$ instead of $k!$. This divides the integrand by $ny$. The factor $a_ib_i$ is $D_i^2$ or $D_i(D_i+1)$ and replaces one of the series $\varphi,\psi,\chi$ by a series that is at most $2y(1+y)e^y$. The sum over the $n$ values of $i$ gives a factor $O((1+y)e^y)$ in total. So $\ell(H)/n$ contributes $O(\frac1n)$.
+\item In \eqref{p:parallel} we have $(k-2)!$ instead of $k!$. This divides the integrand by $n^2y^2$. The factor $\binom{a_i}2$ or $\binom{b_j}2$ replaces a series by one that is at most $y^2e^y$ if it belongs to $\binom{D}2$, and at most $y(1+y)e^y$ if it belongs to $\binom{D+1}2$. The second case occurs only for $a_t$ and $b_s$. For $i=j$ the replaced series is $O(y^2(1+y)^2e^y)$. So up to factors $(1+y)^re^{my}$ the changes of the integrand are $O(y^2)$ for all pairs $i\ne j$ outside $\{s,t\}$ together, $O(\frac1n)$ for all pairs $i=j$ outside $\{s,t\}$, $O(\frac yn)$ for the pairs with exactly one element in $\{s,t\}$, and $O(\frac1{n^2})$ for the others. The total contribution is $O(\frac1n)$.
+\end{itemize}
+For $s=t$ the integrand in $J$ has one factor $y$ less than in $I$. Here we use $\ell(H)+b_t\le2k$. The term $2k/n$ multiplies the integrand by at most $2y$ and contributes $O(1)$. The terms $k^2/n^2$, $k^4/n^3$ and \eqref{p:parallel} contribute $O(n^{-1/2})$ by the same estimates as before. This proves \eqref{p:sums}.
+
+\paragraph{Evaluation.} Substitute $y=x/\sqrt n$. By Lemma~\ref{p:phi} the part of the integrals with $x>n^{1/8}$ is smaller than every power of $n$, and for $x\le n^{1/8}$
+\[
+ e^{-ny}\varphi^{n-2}\psi\chi=e^{-x^2/4}\Bigl(1+\frac1{\sqrt n}\Bigl(\frac{x^3}9-x\Bigr)+O\Bigl(\frac{1+x^6}n\Bigr)\Bigr).
+\]
+The integrals of $xe^{-x^2/4}$, $x^2e^{-x^2/4}$ and $x^4e^{-x^2/4}$ over $x\ge0$ are $2$, $2\sqrt\pi$ and $12\sqrt\pi$. Therefore
+\[
+ I=2+\frac1{\sqrt n}\Bigl(\frac{12\sqrt\pi}9-2\sqrt\pi\Bigr)+O\Bigl(\frac1n\Bigr)=2-\frac{2\sqrt\pi}{3\sqrt n}+O\Bigl(\frac1n\Bigr),\qquad J=\sqrt{\pi n}+O(1).
+\]
+Summing \eqref{p:sums} over all $s$ and $t$ we get
+\[
+ \frac{A(n)-1}F=n(n-1)\Bigl(I+O\Bigl(\frac1n\Bigr)\Bigr)+n\bigl(J+O(1)\bigr)=2n^2\Bigl(1+\frac{\sqrt\pi}{6\sqrt n}+O\Bigl(\frac1n\Bigr)\Bigr).
+\]
+As $n^2F=n(n!)^n$, this proves the first claim.
+
+\paragraph{The number of missing pairs.} The number $M$ is $k=|H|$. For fixed $j$ we insert the factor $(k+1)(k+2)\cdots(k+j)$ in all sums. It multiplies the main integrands by $(ny)^j$ and the error terms by the same factor up to constants. So the sum over $s\ne t$ becomes
+\[
+ n(n-1)\,n^{j/2}\Bigl(\int_0^\infty x^{j+1}e^{-x^2/4}\,dx+o(1)\Bigr)F,
+\]
+and the sum over $s=t$ is smaller by a factor $O(n^{-1/2})$. Hence the $j$-th moment of $M/\sqrt n$ converges to $\frac12\int_0^\infty x^{j+1}e^{-x^2/4}\,dx=2^j\,\Gamma(1+\frac j2)$. These are the moments of the density $\frac x2e^{-x^2/4}$ on $x\ge0$, and they determine this distribution. So $M/\sqrt n$ converges to it in law. The first moment is $\sqrt\pi$.\qed
+
+\section{Longest increasing subsequences}\label{l}
+\subsection{Results}
+Let $L_n$ be the length of the longest increasing subsequences of a uniformly random permutation of $\{1,\dots,n\}$, and let $M_n$ be their number. A question on MathOverflow \cite{MOl} asks for rigorous bounds for $M_n$. It contains the upper bound $\E M_n\le e^{(4-4\log2+o(1))\sqrt n}$, where $4-4\log 2=1.227\ldots$ In simulations the mean of $\log M_n$ is about $0.347\sqrt n$, and $\log\E M_n$ is about $0.44\sqrt n$ \cite{KSH}. The bound $\E M_n\ge e^{c\sqrt n}$ for some $c>0$ and all large $n$ was first proved by kent234535, with a proof in Lean \cite{Ll}. We prove such a bound for typical permutations.
+
+\begin{theorem}\label{l:lower}
+There is a constant $c>0$ such that $P\bigl(e^{c\sqrt n}\le M_n\le e^{3\sqrt n}\bigr)\ge1-e^{-c\sqrt n}$ for all large $n$. In particular there are constants $c_1,c_2>0$ with
+\[c_1\sqrt n\le\E\log M_n\le\log\E M_n\le c_2\sqrt n\qquad(n\ge2).\]
+\end{theorem}
+
+\begin{theorem}\label{l:upper}
+$\displaystyle\limsup_{n\to\infty}\frac{\log\E M_n}{\sqrt n}<0.656.$
+\end{theorem}
+
+We do not know whether $n^{-1/2}\log M_n$ converges. In directed last-passage percolation on $\mathbb Z^d$ with weights that take finitely many values, the number of maximal paths is exponentially large \cite{DK}. Our proof of Theorem~\ref{l:lower} also uses local changes of a longest chain and a double count. The points do not lie on a lattice here, and an added point can be comparable with points that are far away. We control this by the conditions (a)--(d) below. He \cite{He} announced an upper bound for $\E M_n$ that improves the one in the question, but the record is no longer available.
+
+\paragraph{The model.} Let $s=\sqrt n$. We take $n$ independent uniformly distributed points in the square $(0,s)^2$. Almost surely no two of them have a coordinate in common. They define a uniformly random permutation, and its increasing subsequences are the chains of points in the order $(x,y)<(x',y')\iff x<x',\,y<y'$. The expected number of chains with $k$ points is
+\begin{equation}\label{l:first}
+\frac1{k!}\binom nk\le\Bigl(\frac{s^k}{k!}\Bigr)^2,\qquad\text{and}\quad\sum_k\Bigl(\frac{s^k}{k!}\Bigr)^2\le e^{2s}.
+\end{equation}
+Hence $P(M_n>e^{3s})\le e^{-s}$. This is the upper bound in Theorem~\ref{l:lower}.
+
+\subsection{A chain that does not move}
+Let $\omega$ be a finite set of points in $(0,s)^2$ without common coordinates, and let $k$ be the greatest length of a chain in $\omega$. The rank of a point is the greatest length of a chain that ends in it. The points of a chain of length $k$ have the ranks $1,\dots,k$. Let $p_i=(x_i,y_i)$ be the point with the greatest $x$-coordinate among all $i$-th points of chains of length $k$. All these $i$-th points have rank $i$. So they are not comparable, and $p_i$ also has the least $y$-coordinate among them. The points $p_1,\dots,p_k$ form a chain $P$. Indeed, $p_i$ has a successor in a chain of length $k$, so $x_{i+1}>x_i$, and $p_{i+1}$ has a predecessor in such a chain, so $y_i<y_{i+1}$.
+
+Let $0<2\varepsilon<\delta<H$. We call an index $i$ with $1<i<k$ good if $x_i-x_{i-1}\ge\delta$ and $y_{i+1}-y_i\ge\delta$. For a good index let
+\[Q_i=(x_i-\varepsilon,x_i)\times(y_i,y_i+\varepsilon).\]
+A point of $Q_i$ lies to the right of $p_{i-1}$ and below $p_{i+1}$. So we can replace $p_i$ by a point of $\omega$ in $Q_i$, and we can do this independently for all good indices. If $B(\omega)$ is the number of the good indices $i$ for which $Q_i$ contains exactly one point of $\omega$, then there are at least $2^{B(\omega)}$ chains of length $k$.
+
+We call a good index $i$ safe if the following holds.
+\begin{enumerate}
+\item[(a)] $(x_i-\varepsilon,x_i)\times(y_i,y_i+H)$ contains no point of $\omega$.
+\item[(b)] $(x_i-H,x_i)\times(y_i,y_i+\varepsilon)$ contains no point of $\omega$.
+\item[(c)] If $y_i+H\le s$, then $(x_i-\delta,x_i-\varepsilon)\times(y_i,y_i+H)$ contains a point of $\omega$.
+\item[(d)] If $x_i-H\ge0$, then $(x_i-H,x_i)\times(y_i+\varepsilon,y_i+\delta)$ contains a point of $\omega$.
+\end{enumerate}
+
+\begin{lemma}\label{l:stay}
+Let $I$ be a set of safe indices, and let $\omega'$ be obtained from $\omega$ by adding one point $q_i\in Q_i$ for every $i\in I$. Then $\omega$ and $\omega'$ have the same greatest length $k$ of a chain, the same chain $P$, and $B(\omega')=B(\omega)+|I|$.
+\end{lemma}
+\begin{proof}
+We give the points of $\omega$ their ranks in $\omega$ as labels, and $q_i$ the label $i$. We claim that labels increase strictly along the order. For two added points this holds since $q_i<q_j$ for $i<j$. Let $r=(r_x,r_y)\in\omega$ with $r>q_i$. If $r_x>x_i$, then $r>p_i$, and the label of $r$ exceeds $i$. If $r_x<x_i$, then (a) gives $r_y\ge y_i+H$. So (c) applies, and there is a point $z\in\omega$ with $p_{i-1}<z<r$. Hence the label of $r$ exceeds $i$. Now let $r<q_i$. If $r_y<y_i$, then $r<p_i$ and the label of $r$ is less than $i$. If $r_y>y_i$, then (b) gives $r_x\le x_i-H$. So (d) applies, and there is a point $z\in\omega$ with $r<z<p_{i+1}$. Hence the label of $r$ is less than $i$.
+
+By the claim a chain in $\omega'$ has at most $k$ points, and the $i$-th point of a chain of length $k$ has the label $i$. Let $P'=(p_1',\dots,p_k')$ be the chain $P$ for $\omega'$. Since $P$ is a chain of length $k$ in $\omega'$, the $x$-coordinate of $p_i'$ is at least $x_i$. So $p_i'$ is not the added point $q_i$, which has a smaller $x$-coordinate. Hence $P'$ is a chain in $\omega$, and so $P'=P$. Thus the good indices and the squares $Q_i$ are the same for $\omega'$. For $i\in I$ the square $Q_i$ contains no point of $\omega$ by (a), and exactly one point of $\omega'$. The other squares do not change, because the squares $Q_i$ are disjoint.
+\end{proof}
+
+\subsection{Many safe indices}
+From now on let $p=e^{-80}$, $\delta=p/4$, $H=320/\delta$, $\varepsilon=p/H$ and $g=\lfloor s/20\rfloor$.
+
+\begin{lemma}\label{l:safe}
+The probability that $\omega$ has fewer than $g$ safe indices is at most $e^{-c's}$ for a constant $c'>0$ and all large $n$.
+\end{lemma}
+\begin{proof}
+First, $s/4\le k\le4s$ holds with probability $1-e^{-\Omega(s)}$. To see this, take $\lfloor s\rfloor$ unit squares along the diagonal of $(0,s)^2$. One point from every occupied square gives a chain. If fewer than $s/4$ squares are occupied, then at least $\frac34s-1$ given squares are empty, for one of at most $2^s$ choices. The probability is at most $2^se^{1-3s/4}$. The upper bound follows from \eqref{l:first} and $s^h/h!\le(es/h)^h$ with $h=\lceil4s\rceil$.
+
+Now let $s/4\le k\le4s$, and fix $k$ of the $n$ points. We condition on the event that they form a chain $p_1<\dots<p_k$, and we do not require that this chain is the longest. Then the $x$-coordinates and the $y$-coordinates of the chain are independent, and both are distributed like the order statistics of $k$ independent uniform points in $(0,s)$. The other $n-k$ points are still independent and uniform. We define good and safe indices for this chain as before. An index $1<i<k$ that is not safe has at least one of six defects. One of the two gaps is less than $\delta$, or $i$ is good and one of (a)--(d) fails. We claim that for given $t$ indices the probability that all of them have the same given defect is at most $p^t$.
+
+\emph{Gaps.} The joint density of any $t$ of the gaps of the order statistics is at most $\frac{k!}{(k-t)!}s^{-t}\le(k/s)^t\le4^t$. So the probability is at most $(4\delta)^t=p^t$.
+
+For the other defects we also fix the positions of the chain. No point of the chain lies in the rectangles in (a)--(d), because $i$ is good.
+
+\emph{Failure of} (a) \emph{or} (b). The rectangles in (a) are disjoint for different good $i$, and so are the rectangles in (b). If each of the $t$ rectangles contains a point, these are different points. The probability is at most $n^t(\varepsilon H/n)^t=p^t$.
+
+\emph{Failure of} (c) \emph{or} (d). The $t$ rectangles lie in $(0,s)^2$, they are disjoint, and each has an area of at least $(\delta-\varepsilon)H\ge\delta H/2=160$. For large $n$ we have $n-k\ge n/2$. So all of them are empty with probability at most $(1-160t/n)^{n/2}\le e^{-80t}=p^t$.
+
+Let $t=\lceil k/8\rceil$. If each of the six defects occurs at fewer than $t$ indices, then the chain has at least $k-2-6k/8=k/4-2\ge g$ safe indices for large $n$. Otherwise there are a defect and $t$ indices that have it. By \eqref{l:first} the expected number of chains with $s/4\le k\le4s$ for which this happens is at most
+\[e^{2s}\max_{k\ge s/4}6\cdot2^kp^{k/8}\le6e^{2s}\max_{k\ge s/4}e^{(0.7-10)k}\le6e^{-0.3s}.\]
+In particular this holds for the chain $P$ of the last section.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{l:lower}}
+Let $r=\lfloor g\varepsilon^2/16\rfloor$, which is at least a constant times $s$ for large $n$. Let $\mathcal B$ be the event that $n$ points have at least $g$ safe indices and $B(\omega)<r$. We show that $P(\mathcal B)\le4^{-r}$. Then $B(\omega)\ge r$ and $M_n\ge2^r$ hold with probability $1-e^{-\Omega(s)}$ by Lemma~\ref{l:safe}, and this proves the first part of the theorem.
+
+We take $n+r$ independent uniform points $z_1,\dots,z_{n+r}$ in the same square $(0,s)^2$ and keep $\delta,H,\varepsilon$. Let $N$ be the number of the sets $R\subset\{1,\dots,n+r\}$ of size $r$ for which the points $z_j$ with $j\notin R$ satisfy $\mathcal B$ and the points $z_j$ with $j\in R$ lie in $r$ different squares $Q_i$ of safe indices $i$ of these $n$ points. We compute $\E N$ in two ways.
+
+Fix $R$ and the $n$ points outside of $R$, and suppose that $\mathcal B$ holds for them. There are at least $\binom grr!$ ways to assign different safe indices to the elements of $R$, and each has the probability $(\varepsilon^2/n)^r$. So
+\[\E N\ge\binom{n+r}rP(\mathcal B)\binom grr!\Bigl(\frac{\varepsilon^2}n\Bigr)^r\ge P(\mathcal B)\Bigl(\frac{g\varepsilon^2}r\Bigr)^r.\]
+On the other hand let $R$ be counted in $N$. By Lemma~\ref{l:stay} the set of all $n+r$ points has the same chain $P$ and the same squares $Q_i$ as the set without $R$. Fewer than $2r$ of the squares contain exactly one point, and the points of $R$ are among these single points. The latter depend on the set of all $n+r$ points only. So $N\le\binom{2r}r\le4^r$. Hence $P(\mathcal B)\le(4r/(g\varepsilon^2))^r\le4^{-r}$.
+
+It remains to prove the bounds for the means. Jensen's inequality and \eqref{l:first} give $\E\log M_n\le\log\E M_n\le2\sqrt n$. The first part gives the lower bound for large $n$. For the finitely many other $n\ge2$ we use that $\E\log M_n>0$, since the decreasing permutation has $n$ longest increasing subsequences.\qed
+
+\subsection{Proof of Theorem~\ref{l:upper}}
+Let $0<\eta<1$. By a theorem of Deuschel and Zeitouni \cite{DZ} there is $c_\eta>0$ with $P(L_n<(2-\eta)s)\le e^{-c_\eta n}$ for large $n$. In this case $M_n\le n^{2s}$, so this event contributes $o(1)$ to $\E M_n$. We replace the $n$ points by a Poisson process of intensity $1$ in $(0,s)^2$. It has exactly $n$ points with a probability of order $1/s$. So up to a factor $O(s)$ it suffices to bound the expected number of longest chains with at least $(2-\eta)s$ points in the Poisson process.
+
+Let $c_1<\dots<c_k$ be a longest chain, let $c_0=(0,0)$, and let $(a_i,b_i)=c_i-c_{i-1}$. Let $R_{ij}$ be the open rectangle whose projections are the $i$-th interval between consecutive $x$-coordinates and the $j$-th interval between consecutive $y$-coordinates. Then $R_{ii}$ contains no point, since we could add it to the chain. For $i<k$ neither $R_{i,i+1}$ nor $R_{i+1,i}$ contains two comparable points, since we could replace $c_i$ by them. These rectangles are disjoint. In a rectangle of area $z$ the probability that no two points are comparable is
+\[h(z)=e^{-z}\sum_{d\ge0}\frac{z^d}{(d!)^2},\]
+because $d$ points form a decreasing sequence with probability $1/d!$. So by Mecke's formula the expected number of longest chains with $k$ points is at most the integral of
+\[\prod_{i=1}^ke^{-a_ib_i}\prod_{i=1}^{k-1}h(a_ib_{i+1})h(a_{i+1}b_i)\]
+over all $a_i,b_i>0$ with $\sum a_i\le s$ and $\sum b_i\le s$. Let $\lambda>0$. We multiply the integrand by $e^{\lambda(2s-\sum(a_i+b_i))}\ge1$ and then integrate over all $a_i,b_i>0$. Let $\mu$ be the measure $e^{-\lambda(a+b)-ab}\,da\,db$ on $\R_+^2$, let $K$ be the operator on $L^2(\mu)$ with the kernel $K\bigl((a,b),(u,v)\bigr)=h(av)h(ub)$, and let
+\[J_\lambda=\iint K^2\,d\mu\,d\mu.\]
+The norm of $K$ is at most $\sqrt{J_\lambda}$. So the integral is at most
+\[e^{2\lambda s}\langle1,K^{k-1}1\rangle\le e^{2\lambda s}\mu(\R_+^2)J_\lambda^{(k-1)/2}.\]
+If $J_\lambda<1$, we sum over $k\ge(2-\eta)s$ and then let $\eta\to0$. This gives
+\[\limsup_{n\to\infty}\frac{\log\E M_n}{\sqrt n}\le2\lambda+\log J_\lambda.\]
+
+\begin{lemma}\label{l:number}
+$J_{7/5}<0.11718<e^{0.656-14/5}$.
+\end{lemma}
+\begin{proof}
+Let $\lambda=\frac75$. We integrate over $b$ and $v$ first and get
+\[J_\lambda=\int_0^\infty\!\!\int_0^\infty G(x,a)\,dx\,da,\qquad G(x,a)=e^{-\lambda(x+a)}g(x,a)g(a,x),\]
+where $g(x,a)=\int_0^\infty e^{-(\lambda+x)y}h(ay)^2\,dy$. By $\sum_j\binom dj^2=\binom{2d}d$ we have $h(z)^2=e^{-2z}\sum_d\binom{2d}d\frac{z^d}{(d!)^2}$. So with $T=\lambda+x+2a$
+\[g(x,a)=\frac1T\sum_{d\ge0}\binom{2d}d\frac1{d!}\Bigl(\frac aT\Bigr)^d .\]
+All terms are positive, and the terms with $d>20$ add up to at most $\sum_{d>20}2^d/d!\le2^{22}/21!$, because $a/T<\frac12$.
+
+Since $0\le h\le1$, we have $g\le1/\lambda$, and the part of the integral outside of $[0,12]^2$ is at most $2e^{-12\lambda}/\lambda^4$. In $[0,12]^2$ we use the product of the composite Simpson rules with the step $w=\frac1{32}$. For its error we need the fourth derivatives of $G$ in $x$ and in $a$. The function $h(z)^2$ is the mean of $f(N)$, where $N$ has the Poisson distribution with mean $2z$ and $f(d)=\binom{2d}d/(2^dd!)\in[0,1]$. So its $j$-th derivative is $2^j$ times the mean of a $j$-th difference of $f$, and it is at most $4^j$ in absolute value. Hence the $j$-th derivative of $g$ is at most $j!/\lambda^{j+1}$ in the first variable and $4^jj!/\lambda^{j+1}$ in the second. By the product rule the fourth derivatives of $G$ are at most
+\[\frac{24}{\lambda^2}\,e^{-\lambda(x+a)}\sum_{i+j+l=4}\frac{\lambda^i}{i!}\,\lambda^{-j}\Bigl(\frac4\lambda\Bigr)^l<1800\,e^{-\lambda(x+a)}.\]
+The error of the Simpson rule on an interval of length $2w$ is at most $2w\cdot\frac{w^4}{180}$ times the maximum of the fourth derivative. So the error of the product rule is at most
+\[2\Bigl(\frac{2w}{1-e^{-2\lambda w}}\Bigr)^2\cdot\frac{1800\,w^4}{180}<1.1\cdot10^{-5}.\]
+An evaluation in integer arithmetic with all roundings upwards gives $J_\lambda<0.117143$. The second inequality is checked in the same way.
+\end{proof}
+
+With $\lambda=\frac75$ we get $2\lambda+\log J_\lambda<0.656$. This proves Theorem~\ref{l:upper}.
+
+\section{Alternating sets that stay alternating}\label{a}
+\subsection{Result}
+Dawar asked whether $G=G(\pi)$ is odd with probability $\frac12$, or at least with a probability that is bounded away from $0$ as $n$ grows \cite{MOa}. The empty set is alternating, so it is counted in $G$.
+
+\begin{theorem}\label{a:main}
+Let $\pi$ be a uniformly random permutation of $\{1,\dots,n\}$. Then
+\[\lim_{n\to\infty}P(G(\pi)\text{ is odd})=1-\prod_{j\ge1}\bigl(1-2^{1-2j}\bigr)=0.580577\ldots\]
+\end{theorem}
+
+For $n=3,\dots,8$ the exact probabilities are $0.333$, $0.667$, $0.633$, $0.556$, $0.508$ and $0.557$. In the proof $G$ is odd if and only if a certain alternating matrix over $\F$ is singular. The limit law of its corank is the one of a uniformly random alternating matrix. For adjacency matrices of random regular graphs see \cite{Me,NW}. Our proof does not use moments of the corank. We compare $\pi$ with a random transposition of $\pi$.
+
+\subsection{A matrix}
+Let $n\ge3$. We take two copies of the set $\{1,\dots,n\}$, called top and bottom, and write $e_i$ and $f_i$ for the unit vectors of $\F^{2n}$ that belong to the top and bottom copy of $i$. Let $H_\pi$ be the cubic graph with the edges between cyclically consecutive elements in both copies and the matching edges from $i$ at the top to $\pi(i)$ at the bottom. Let $A=A(\pi)$ be its adjacency matrix plus $uv^T+vu^T$, where $u=e_1+e_n$ and $v=f_1+f_n$. All matrices are over $\F$. The matrix $A$ is alternating, which means symmetric with zero diagonal, and so its rank is even.
+
+\begin{lemma}\label{a:matrix}
+$G(\pi)$ is odd if and only if $A(\pi)$ is singular.
+\end{lemma}
+\begin{proof}
+$A$ is the adjacency matrix modulo 2 of the multigraph $\Gamma$ that consists of the top path, the bottom path, the matching edges, and six more edges between the four ends of the two paths. So $\det A$ is the number of perfect matchings of $\Gamma$ modulo 2. We show that this number is congruent to $G-1$.
+
+Let $X$ be the set of the $i$ whose matching edges are used, and suppose that $X\ne\varnothing$. A run of sites between two consecutive elements of $X$ is covered by edges of the path, so its length is even. Hence $X$ is alternating, and so is $\pi(X)$. Conversely, let $X$ and $\pi(X)$ be alternating. A run at the end of a path has a unique covering by edges of the path if its length is even. If its length is odd, then the end of the path is left over, and the rest has a unique covering. The number of ends that are left over is even, since $X$ and $\pi(X)$ have the same size. So it is $0$, $2$ or $4$, and the six edges give $1$, $1$ or $3$ perfect matchings of these ends. So $X$ contributes an odd number.
+
+If $X=\varnothing$, then each path has two coverings, where none or both ends are left over if $n$ is even, and one of the ends if $n$ is odd. The four combinations contribute $1+1+1+3$ or $1+1+1+1$, which is even.
+\end{proof}
+
+\subsection{One transposition}
+\begin{lemma}\label{a:update}
+Let $A$ be an alternating matrix with kernel $K$, let $u\ne v$ be nonzero, and let $A'=A+uv^T+vu^T$.
+\begin{enumerate}
+\item If the linear forms $x\mapsto u\cdot x$ and $x\mapsto v\cdot x$ on $K$ are linearly independent, then $\corank A'=\corank A-2$.
+\item If both forms vanish on $K$, then $u=Ap$ and $v=Aq$ for some $p,q$. If $p^TAq=1$, then $\corank A'=\corank A+2$, and otherwise $\corank A'=\corank A$.
+\item In all other cases $\corank A'=\corank A$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Let $A'x=0$, that is $Ax=(v\cdot x)u+(u\cdot x)v$. For $y\in K$ we get $0=(v\cdot x)(u\cdot y)+(u\cdot x)(v\cdot y)$. In case 1 it follows that $u\cdot x=v\cdot x=0$. So $\ker A'$ is the set of the $x\in K$ with $u\cdot x=v\cdot x=0$. In case 2 we have $x=k+sp+tq$ with $k\in K$, $s=v\cdot x$ and $t=u\cdot x$. Let $\theta=p^TAq$. Since $p^TAp=q^TAq=0$, these conditions are $s=s\theta$ and $t=t\theta$. If $\theta=1$, all $k,s,t$ are possible, and $p,q$ are independent modulo $K$. If $\theta=0$, then $s=t=0$. In case 3 a linear substitution of $u,v$ that does not change $uv^T+vu^T$ gives $v\cdot K=0$ and $u\cdot K\ne0$. Then $v\cdot x=0$, $v=Aq$ and $x=k+sq$ with $s=u\cdot x$, which is the one nontrivial condition $s(1+u\cdot q)=u\cdot k$ on $(k,s)$. The condition $v\cdot x=0$ holds since $v\cdot k=0$ and $v\cdot q=q^TAq=0$.
+\end{proof}
+
+Let $(a,c)$ be a uniformly random pair of different elements of $\{1,\dots,n\}$, independent of $\pi$, and let $\pi'$ be obtained from $\pi$ by exchanging the images of $a$ and $c$. Then $(\pi,\pi')$ and $(\pi',\pi)$ have the same law, and
+\begin{equation}\label{a:uv}
+A(\pi')=A(\pi)+uv^T+vu^T,\qquad u=e_a+e_c,\quad v=f_{\pi(a)}+f_{\pi(c)}.
+\end{equation}
+For $x\in\F^{2n}$ let $x(i)$ be its entry at the top site $i$ and $\hat x(i)$ its entry at the bottom site $\pi(i)$. Put
+\[\beta(x,y)=\Bigl|\frac1n\sum_{i=1}^n(-1)^{x(i)+\hat y(i)}\Bigr|.\]
+
+\begin{proposition}\label{a:typical}
+Let $\varepsilon>0$. With probability tending to $1$ the permutation $\pi$ has the following properties.
+\begin{enumerate}
+\item We have $\beta(x,y)\le\varepsilon$ for all $x,y\in\ker A$ that are not both $0$.
+\item For all but $\varepsilon n^2$ pairs $(a,a')$ we have $\beta(x,y)\le\varepsilon$ for all solutions $x,y$ of $Ax=f_{\pi(a)}+f_{\pi(a')}$ and $Ay=e_a+e_{a'}$.
+\end{enumerate}
+\end{proposition}
+
+We prove this in the next section. Let $D=\corank A(\pi)$, and let $p_-$ and $p_+$ be the conditional probabilities given $\pi$ that $\corank A(\pi')$ is $D-2$ and $D+2$.
+
+\begin{proposition}\label{a:rates}
+For fixed $D$ we have $p_-=(1-2^{-D})(1-2^{1-D})+o(1)$ and $p_+=\frac12 4^{-D}+o(1)$ if $\corank A(\pi)=D$. Moreover $p_-\ge\frac38-o(1)$ and $p_+\le\frac1{16}+o(1)$ if $\corank A(\pi)\ge2$. Here $o(1)$ stands for a function of $\pi$ that tends to $0$ in probability.
+\end{proposition}
+\begin{proof}
+Let $\pi$ have the properties of Proposition~\ref{a:typical}, let $k_1,\dots,k_D$ be a basis of $K=\ker A$, and let $\Phi(i)=(k_j(i),\hat k_j(i))_{j\le D}\in\F^{2D}$. A nontrivial character of $\F^{2D}$ takes the value $(-1)^{x(i)+\hat y(i)}$ at $\Phi(i)$, with $x,y\in K$ not both $0$. So by the first property $\Phi(i)$ takes each value for $4^{-D}n+O(\varepsilon n)$ indices $i$. By \eqref{a:uv} the values of the two forms $u,v$ at the $k_j$ are the entries of $\Phi(a)+\Phi(c)$. So up to $O_D(\varepsilon+\frac1n)$ these forms are independent and uniformly distributed on $K^*$. This gives $p_-$ by Lemma~\ref{a:update}, and the probability $4^{-D}$ for case 2. If $D\ge2$, we apply the same argument to two independent vectors of $K$ only. Then $p_-$ is at least the probability that two random vectors in $\F^2$ are independent, which is $\frac38$, and $p_+$ is at most the probability that both are $0$.
+
+It remains to consider $\theta=p^TAq$ in case 2. Let $T$ be the set of indices with a given value of $\Phi$. For $a,c\in T$ let $\theta(a,c)$ be the value of $\theta$ for the vectors in \eqref{a:uv}, with $\theta(a,a)=0$. It does not depend on the choice of $p,q$. Let $a,a',c\in T$, let $u=Ap$, $v=Aq$, and let $x,y$ be as in the second property. Such $x,y$ exist, since $e_a+e_{a'}$ and $f_{\pi(a)}+f_{\pi(a')}$ are orthogonal to $K$. If we replace $a$ by $a'$, we may replace $p$ by $p+y$ and $q$ by $q+x$. So
+\[\theta(a,c)+\theta(a',c)=p^TAx+y^TAq+y^TAx=x(c)+\hat y(c)+\text{const}(a,a').\]
+Now the indicator function of $T$ is $4^{-D}$ times a sum of $4^D$ functions $\pm(-1)^{k(i)+\hat k'(i)}$ with $k,k'\in K$. The vectors $x+k$, $y+k'$ solve the same equations as $x,y$. Hence $|\sum_{c\in T}(-1)^{x(c)+\hat y(c)}|\le\varepsilon n$ for all but $\varepsilon n^2$ pairs $(a,a')$. By the Cauchy--Schwarz inequality
+\[\Bigl|\sum_{a,c\in T}(-1)^{\theta(a,c)}\Bigr|^2\le n\sum_{c\in T}\Bigl|\sum_{a\in T}(-1)^{\theta(a,c)}\Bigr|^2\le n\sum_{a,a'\in T}\Bigl|\sum_{c\in T}(-1)^{\theta(a,c)+\theta(a',c)}\Bigr|\le3\varepsilon n^4\]
+for $n\ge1/\varepsilon$. Here the terms with $a=a'$ contribute at most $n^3$, and the exceptional pairs at most $\varepsilon n^4$.
+So $\theta=1$ in one half of the cases, up to $O_D(\sqrt\varepsilon)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{a:main}]
+Let $\mu_n(D)=P(\corank A(\pi)=D)$. By the symmetry of $(\pi,\pi')$, a change of the corank from $D$ to $D+2$ has the same probability as a change from $D+2$ to $D$. So for every fixed even $D\ge0$
+\[\tfrac12\,4^{-D}\mu_n(D)-(1-2^{-D-2})(1-2^{-D-1})\mu_n(D+2)\to0.\]
+Now let $j\ge2$ be even. We add the probabilities of these changes over all even $D\ge j$ and use the uniform bounds in Proposition~\ref{a:rates}. This gives $\frac38P(\corank A(\pi)\ge j+2)\le\frac1{16}P(\corank A(\pi)\ge j)+o(1)$. Hence $\limsup_nP(\corank A(\pi)\ge j)\to0$ as $j\to\infty$, and every subsequence of $\mu_n$ has a further subsequence that converges to a probability distribution $\mu$ on the even numbers with
+\[\frac{\mu(D+2)}{\mu(D)}=\frac{2^{-2D-1}}{(1-2^{-D-1})(1-2^{-D-2})},\qquad\text{so}\quad\mu(D)=\mu(0)\,\frac{2^{-D(D-1)/2}}{\prod_{i=1}^D(1-2^{-i})}.\]
+By Euler's formula $\sum_{D\ge0}2^{-D(D-1)/2}z^D/\prod_{i\le D}(1-2^{-i})=\prod_{i\ge0}(1+2^{-i}z)$. We take the mean of the values for $z=1$ and $z=-1$ and get
+\[\frac1{\mu(0)}=\prod_{i\ge1}(1+2^{-i})=\prod_{j\ge1}\frac1{1-2^{1-2j}}.\]
+So the whole sequence converges, and $P(G\text{ odd})=1-\mu_n(0)\to1-\mu(0)$ by Lemma~\ref{a:matrix}.
+\end{proof}
+
+\subsection{Proof of Proposition~\ref{a:typical}}
+Let $(a,a')$ be a uniformly random pair of different elements, independent of $\pi$. Let $Z$ be the set of the eight vertices $1,n,a,a'$ at the top and $1,n,\pi(a),\pi(a')$ at the bottom.
+
+\begin{lemma}\label{a:small}
+There is $\delta>0$ such that with probability tending to $1$ there is no nonempty set $W$ of at most $\delta n$ vertices of $H_\pi$ for which all vertices outside of $Z$ have an even number of neighbours in $W$. In particular $A w$ is not supported on $Z$ for any vector $w\neq0$ with at most $\delta n$ entries $1$.
+\end{lemma}
+\begin{proof}
+The second statement follows from the first one, because $uv^T+vu^T$ only changes entries of $Aw$ at the ends $1,n$. Let $l=|W|$.
+
+\emph{Bounded sets.} Let $l\le40$. We can assume that $W$ is connected in the sense that any two of its elements are joined by a chain of elements of $W$ with successive distances at most $2$, since different components have no common neighbours. Let $N$ be the set of the vertices outside of $W$ with a neighbour in $W$, and consider the graph on $W\cup N$ that consists of the edges that meet $W$. It is connected. Let $r$ be the number of edges inside $W$. First suppose that $Z$ does not meet $W\cup N$. Each vertex in $W$ has $0$ or $2$ neighbours in $W$, so $r\le l$. The $3l-2r$ edges from $W$ to $N$ meet each vertex of $N$ at least twice. So there are $3l-r$ edges and at most $\frac52l-r$ vertices. But with probability $1-O(\frac1n)$ the graph $H_\pi$ has no connected subgraph with at most $160$ vertices and more edges than vertices. Indeed such a subgraph consists of $s$ arcs of the two cycles and at least $s+1$ matching edges. There are $O(n^s)$ choices, and each has probability $O(n^{-s-1})$. Now suppose that $Z$ meets $W\cup N$. In the same way we see that with probability tending to $1$ the balls of radius $200$ around the four edges $\{1,n\}$ at the top and at the bottom, $\{a,\pi(a)\}$ and $\{a',\pi(a')\}$ are disjoint trees. So the graph is a tree in one of these balls. It contains a vertex of $W$, which has degree $3$. So it has at least three leaves. Every leaf lies in $N$ and has exactly one neighbour in $W$, so it belongs to $Z$. But only two elements of $Z$ lie in this ball.
+
+\emph{Large sets.} Let $40<l\le\delta n$. Let $X$ and $Y$ be the top and bottom part of $W$. Let $\partial X$ be the set of the top sites with exactly one neighbour in $X$ on the cycle, and let $\overline X=X\cup\partial X$, and similarly for $Y$. If $i\in\overline X$ and neither $i$ nor $\pi(i)$ is in $Z$, then $\pi(i)\in\overline Y$. Indeed, for $i\in\partial X$ we need $\pi(i)\in Y$, and for $i\in X$ the site $\pi(i)$ needs exactly one neighbour in $Y$ on the cycle. So $\pi$ maps all but at most $8$ elements of $\overline X$ to $\overline Y$, and similarly for $\pi^{-1}$. A cluster is a maximal sequence of elements of $X$ or of $Y$ with successive distances at most $2$. Let $m$ be the number of clusters of $X$ and $Y$. The two sites next to a cluster belong to $\partial X\setminus X$ or $\partial Y\setminus Y$, and they are different for different clusters. So $|\overline X|+|\overline Y|\ge l+2m$, and one of the two sets has $d\ge\frac l2+m$ elements. Both have at most $3l$ elements. So for given $X,Y$ the probability is at most $2^{3l}(3l/n)^{d-8}$. There are at most $4^l\binom{2n}m$ sets $W$ with given $l$ and $m$. The expected number of sets $W$ with $l$ elements is at most
+\[32^l\sum_{m=1}^l\Bigl(\frac{2en}m\Bigr)^m\Bigl(\frac{3l}n\Bigr)^{l/2+m-8}\le C^l\Bigl(\frac ln\Bigr)^{l/2-8}\le\Bigl(C\delta^{1/4}\Bigr)^l\Bigl(\frac ln\Bigr)^2,\]
+because $(6el/m)^m\le(6e)^l$ for $m\le l$ and $\frac l2-8\ge\frac l4+2$. If $C\delta^{1/4}\le\frac12$, then the sum over $l$ is $O(n^{-2})$.
+\end{proof}
+
+\begin{lemma}\label{a:entropy}
+Let $k\in\{1,2\}$, $F=\F^k$ and $\eta>0$. With probability tending to $1$ the following holds for all $a,a'$ and all vectors $w_1,\dots,w_k$ for which all $Aw_j$ are supported on $Z$. There is a subspace $S\subseteq F$ such that the distribution of $\bigl((w_j(i))_j,(\hat w_j(i))_j\bigr)\in F^2$ for a random $i$ has total variation distance at most $\eta$ from the uniform distribution on $S\times S$.
+\end{lemma}
+\begin{proof}
+There are at most $n^4$ sets $Z$. We fix one of them. Let $X,Y:\mathbb Z/n\to F$ be the two words that are formed by the entries of the $w_j$ at the top and at the bottom. The condition means that
+\begin{equation}\label{a:match}
+Y(\pi(i))=X(i-1)+X(i+1)+\rho(i),\qquad X(\pi^{-1}(j))=Y(j-1)+Y(j+1)+\rho'(j)
+\end{equation}
+for all $i,j$, where $\rho,\rho'$ vanish outside of $Z$. There are $O(1)$ choices for $\rho,\rho'$. For given words let $h$ be the numbers of the $i$ for which the pair $(X(i),X(i-1)+X(i+1)+\rho(i))$ has a given value. Then \eqref{a:match} determines $(X(i),Y(\pi(i)))$ in terms of $i$ and in terms of $\pi(i)$. So it holds for $\prod h!$ permutations or for none, and its probability is at most $\prod h!/n!=\exp(-n\mathcal H(h/n)+O(\log n))$, where $\mathcal H$ is the entropy.
+
+Let $t$ be the distribution of the triple $(L,B,R)=(X(i-1),X(i),X(i+1))$ for a random $i$, and let $t'$ be the same for $Y$. There are at most $|F|^2\exp(n\mathcal H_t(R|L,B))$ words with a given $t$, because the word is determined by two adjacent letters and by the sequences of the letters that follow each pair $(l,b)$. Up to $O(\frac1n)$, $h/n$ is the distribution $p$ of $(B,L+R)$ under $t$, and also the distribution of $(L+R,B)$ under $t'$. There are polynomially many pairs $(t,t')$. So up to polynomial factors the expected number of pairs of words with \eqref{a:match} and given $t,t'$ is at most $e^{n\Psi}$ with
+\[\Psi=\mathcal H_t(R|L,B)+\mathcal H_{t'}(R|L,B)-\mathcal H(p).\]
+Since $(L,B)$ and $(B,R)$ have the same distribution, we have
+\[\mathcal H(R|L,B)\le\mathcal H(R)=\mathcal H(B),\qquad\mathcal H(R|L,B)=\mathcal H(L+R|L,B)\le\mathcal H(L+R|B).\]
+The sum of these inequalities is $2\mathcal H_t(R|L,B)\le\mathcal H(p)$, and the same holds for $t'$. So $\Psi\le0$.
+
+Suppose that $\Psi=0$. Then $R$ is independent of $(L,B)$ under $t$, and so $L,B,R$ are independent with the same distribution $\nu$. Moreover $\mathcal H(L+R)=\mathcal H(R)=\mathcal H(L+R|L)$. So $L+R$ is independent of $L$, and $\nu$ is invariant under all differences of elements of its support. Thus $\nu$ is the uniform distribution on a coset $z+S$ of a subspace, and $L+R$ is uniform on $S$. So $p$ is uniform on $(z+S)\times S$. In the same way $p$ is uniform on $S'\times(z'+S')$ because of $t'$. Hence $z+S=S'$ is a subspace, and $p$ is uniform on $S\times S$.
+
+By compactness there is $c>0$ with $\Psi\le-c$ for all large $n$ and all $(t,t')$ for which $h/n$ has distance more than $\eta$ from the uniform distributions on the sets $S\times S$. So the expected number of exceptional pairs of words is exponentially small.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{a:typical}]
+We take $\eta$ small in terms of $\varepsilon$ and $\delta$, and suppose that $\pi,a,a'$ have the properties in Lemma~\ref{a:small} and Lemma~\ref{a:entropy}. Let $x,y$ be as in the first or second property. In the second case $x,y,x+y$ are not $0$, since their images under $A$ are not $0$. So $x,y$ are linearly independent. We put $k=2$ and $(w_1,w_2)=(x,y)$. In the first case we do the same if $x,y$ are linearly independent. If they are not, then $x,y\in\{0,w\}$ for a vector $w\ne0$, and we put $k=1$ and $w_1=w$. Let $S$ be as in Lemma~\ref{a:entropy}. If $S\ne F$, then some linear form on $F$ that is not $0$ vanishes on $S$. It gives a linear combination of the $w_j$ that is not $0$ and has at most $2\eta n$ entries $1$, which contradicts Lemma~\ref{a:small} if $2\eta\le\delta$. So $S=F$. Now $x(i)+\hat y(i)$ is a nonconstant linear function on $F^2$, hence $\beta(x,y)\le2\eta\le\varepsilon$.
+
+This proves the first property. For the second one, the expected proportion of the pairs $(a,a')$ without the property in Lemma~\ref{a:small} tends to $0$. So with probability tending to $1$ this proportion is at most $\varepsilon$.
+\end{proof}
+
+\section{What is verified}
+All proofs in this paper are written proofs. They are not formalized in Lean. One bound in the proof of Theorem~\ref{l:upper} depends on a calculation, the integral in Lemma~\ref{l:number}. The program \texttt{longest.py} evaluates it in integer arithmetic with all roundings upwards. The other programs test finite cases and compute the values that are quoted. The programs are in the directory \texttt{programs} next to this text and need only the standard library of Python.
+\begin{itemize}
+\item \texttt{powers.py} compares Theorem~\ref{w:exact} with complete enumeration for binary words of length up to 11, ternary words up to 7 and four letters up to 5. It confirms the covariance matrices for $n\le4$ in \cite{MOw}, the rank formula for $a,b<25$, and Theorem~\ref{w:bounds} for $q\le3$ and $n\le40$, all in exact arithmetic.
+\item \texttt{pairs.py} compares Theorem~\ref{p:exact} with direct counts of words and checks the table of values against Theorem~\ref{p:main}. The values for $n\le14$ come from \texttt{count.cpp} and \texttt{values.py}, which combine the results modulo several primes.
+\item \texttt{longest.py} also tests Lemma~\ref{l:stay} on random sets of points and the constants in the proof of Lemma~\ref{l:safe}.
+\item \texttt{alternating.py} compares Lemma~\ref{a:matrix} and Lemma~\ref{a:update} with direct counts and computes the exact probabilities for $n\le8$.
+\end{itemize}
+
+\provenance{AI systems developed the arguments, the programs and the text under Sinity's direction. The proofs were checked by AI systems and have had no independent human review. Literature searches on 28 December 2026 were not exhaustive, and we make no claim of priority. Text CC BY 4.0, programs Apache 2.0.}
+
+\small
+\begin{thebibliography}{99}\setlength{\itemsep}{1pt}
+\bibitem{AB} T. van Aardenne-Ehrenfest and N. G. de Bruijn, Circuits and trees in oriented linear graphs, \emph{Simon Stevin} 28 (1951), 203--217.
+\bibitem{MOa} A. Dawar, \href{https://mathoverflow.net/questions/375868}{Counting sets whose alternation is preserved by a permutation}, MathOverflow 375868 (2020).
+\bibitem{DZ} J.-D. Deuschel and O. Zeitouni, On increasing subsequences of i.i.d.\ samples, \emph{Combin. Probab. Comput.} 8 (1999), 247--263, \href{https://doi.org/10.1017/S0963548399003776}{doi:10.1017/S0963548399003776}.
+\bibitem{DK} H. Duminil-Copin, H. Kesten, F. Nazarov, Y. Peres and V. Sidoravicius, On the number of maximal paths in directed last-passage percolation, \href{https://arxiv.org/abs/1801.05777}{arXiv:1801.05777}.
+\bibitem{SO} D. Eisenstat, answer to \href{https://stackoverflow.com/questions/25494500}{Stack Overflow 25494500} (2014).
+\bibitem{He} Z. He, A spacing-Laplace bound for the expected multiplicity of longest increasing subsequences, Zenodo, December 2026, \href{https://doi.org/10.5281/zenodo.25026330}{doi:10.5281/zenodo.25026330}, record removed.
+\bibitem{Ll} kent234535, \href{https://lefttosolve.com/p/mo-510595}{Lean proof for MathOverflow 510595}, Left to Solve, 6 December 2026.
+\bibitem{MOw} B. Kjos-Hanssen, \href{https://mathoverflow.net/questions/166303}{Covariance matrix for number of powers in a word}, MathOverflow 166303 (2014). In a comment, A. Quas expected a positive answer, with a comparison to clique counts in random graphs.
+\bibitem{KSH} P. Krabbe, H. Schawe and A. K. Hartmann, How many longest increasing subsequences are there?, \emph{Phys. Rev. E} 101 (2020), 062109, \href{https://arxiv.org/abs/2003.12847}{arXiv:2003.12847}.
+\bibitem{Me} A. M\'esz\'aros, The distribution of sandpile groups of random regular graphs, \href{https://arxiv.org/abs/1806.03736}{arXiv:1806.03736}.
+\bibitem{NW} H. H. Nguyen and M. M. Wood, Cokernels of adjacency matrices of random $r$-regular graphs, \href{https://arxiv.org/abs/1806.10068}{arXiv:1806.10068}.
+\bibitem{OEIS} OEIS Foundation, \href{https://oeis.org/A246536}{Sequence A246536}, The On-Line Encyclopedia of Integer Sequences.
+\bibitem{MOp} user2566092, \href{https://mathoverflow.net/questions/181224}{Computing exact or asymptotics for number of strings over an alphabet of size $n$ that have no non-trivial substrings that appear more than once}, MathOverflow 181224 (2014).
+\bibitem{MOl} user45564, \href{https://mathoverflow.net/questions/510595}{Asymptotics for the number of longest increasing subsequences in a random permutation}, MathOverflow 510595 (2026).
+\end{thebibliography}
+\end{document}

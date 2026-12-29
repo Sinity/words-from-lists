@@ -14,3 +14,4 @@ references:
   - {type: article, title: "Deleting and restoring letters in square-free words", authors: [{name: "Sinity"}], year: 2026, url: "https://github.com/Sinity/words-from-lists/tree/main/papers/edits"}
   - {type: article, title: "Words that avoid tangrams", authors: [{name: "Sinity"}], year: 2026, url: "https://github.com/Sinity/words-from-lists/tree/main/papers/tangrams"}
   - {type: article, title: "Races between order patterns", authors: [{name: "Sinity"}], year: 2026, url: "https://github.com/Sinity/words-from-lists/tree/main/papers/races"}
+  - {type: article, title: "What does a random word or permutation contain?", authors: [{name: "Sinity"}], year: 2026, url: "https://github.com/Sinity/words-from-lists/tree/main/papers/random-words"}
