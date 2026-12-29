@@ -15,7 +15,7 @@ It is open whether the logarithm of the number of longest increasing subsequence
 
 ## Proof status
 
-**All theorems have written proofs. There is no Lean proof.** One numerical bound in the proof of Theorem 4.2 is computed by `longest.py` in integer arithmetic. The other programs are tests. A separate AI session of the same model family derived every proof in Sections 2 to 5 again and tested the results with programs of its own. It confirmed the exact values for *n* ≤ 13, but not the one for *n* = 14. There was no human review, and we make no claim of priority.
+**All theorems have written proofs. There is no Lean proof.** One numerical bound in the proof of Theorem 4.2 is computed by `longest.py` in integer arithmetic. The other programs are tests. A separate AI session of the same model family derived every proof in Sections 2 to 5 again and tested the results with programs of its own. With the programs here it also reproduced the exact values for *n* ≤ 14. There was no human review, and we make no claim of priority.
 
 ## Reproduce
 
