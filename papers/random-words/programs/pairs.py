@@ -5,7 +5,7 @@ import os
 from fractions import Fraction as Q
 from functools import lru_cache
 from itertools import combinations, product
-from math import comb, exp, factorial, lgamma, log, pi, sqrt
+from math import comb, factorial, lgamma, log, pi, sqrt
 
 
 def prime(n):
@@ -101,35 +101,16 @@ def falling(n, a):
     return factorial(n) // factorial(n - a)
 
 
-def integral(n, equal, top):
-    """I or J in the proof as the sum of k! n^-k [y^(k-1)] or [y^k], up to k = top. Substitutes 100 y / n for y if n is large."""
-    c = [Q(n ** D, falling(n, D) * factorial(D)) for D in range(min(n, top) + 1)] + [0] * 2
-    size = top + 1
-    num = float if n > 20 else Q
-    g = Q(100, n) if n > 20 else 1
-    phi = [num(c[D] * g ** D / factorial(D)) for D in range(min(n, top) + 1)]
-    psi = [num(c[D + 1] * g ** D / factorial(D)) for D in range(min(n, top) + 1)]
-    chi = [num(c[D] * g ** D / factorial(D + 1)) for D in range(min(n, top) + 1)]
-
-    def mul(a, b):
-        r = [num(0)] * size
-        for i, u in enumerate(a):
-            if u:
-                for j, v in enumerate(b[:size - i]):
-                    r[i + j] += u * v
-        return r
-
-    def power(a, e):
-        r = [num(1)]
-        while e:
-            if e & 1:
-                r = mul(r, a)
-            a, e = mul(a, a), e >> 1
-        return r
-    s = power(phi, n) if equal else mul(mul(power(phi, n - 2), psi), chi)
-    if n > 20:
-        return sum(exp(lgamma(k + 1) - k * log(100)) * s[k - (not equal)] for k in range(not equal, size)) * (1 if equal else 100 / n)
-    return sum(factorial(k) * Q(1, n ** k) * s[k - (not equal)] for k in range(not equal, size))
+def weights(n, top, one=Q(1)):
+    """h_0, ..., h_top. The numbers h_k / k! are the coefficients of the nth power of the sum of all y^a / ((n)_a a!^2)."""
+    h = [one]
+    for k in range(1, top + 1):
+        total, c = 0, one
+        for j in range(1, min(k, n) + 1):
+            c = c * (k - j + 1) / ((n - j + 1) * j * j)
+            total += c * ((n + 1) * j - k) * h[k - j]
+        h.append(total / k)
+    return h
 
 
 def trails(n, s, t, H):
@@ -152,63 +133,88 @@ if __name__ == "__main__":
         assert value(n) == table[n]
     print("Theorem 3.2 reproduces the known values for n <= 6 and gives A(7) =", table[7])
 
-    # definitions and bounds of Section 3.3 for n = 3: all sets H of missing arcs
-    n, F = 3, Q(factorial(3) ** 3, 3)
-    K = list(product(range(n), repeat=2))
+    # Section 3.3 for n = 3: all sets H of missing arcs
+    n, K = 3, list(product(range(3), repeat=2))
+    h = weights(n, n * n)
+    for k in range(6):
+        words = [[u.count(i) for i in range(n)] for u in product(range(n), repeat=k)]
+        term = {tuple(a): Q(1) for a in words if max(a) <= n}
+        for a in term:
+            for v in a:
+                term[a] /= falling(n, v) * factorial(v)
+        assert h[k] == sum(term.get(tuple(a), 0) for a in words)
     total = 0
-    for s, t in ((0, 0), (0, 1)):
-        N = W = 0
-        for k in range(n * n + 1):
-            for H in map(frozenset, combinations(K, k)):
-                a = [sum(i == v for i, _ in H) for v in range(n)]
-                b = [sum(j == v for _, j in H) for v in range(n)]
-                if all(a[i] + (i == s) == b[i] + (i == t) for i in range(n)):
-                    w = Q(1)
-                    for v in a:
-                        w /= falling(n, v)
-                    c = trails(n, s, t, H)
-                    assert c <= n * F * w
-                    N, W = N + c, W + w
-        exact = integral(n, s == t, 9)
-        assert W <= exact  # matchings with parallel arcs are included in the integral
-        total += N * (n if s == t else n * (n - 1))
+    for k in range(n * n + 1):
+        T = 0
+        for H in map(frozenset, combinations(K, k)):
+            bound = 1
+            for v in range(n):
+                bound *= factorial(n - sum(i == v for i, _ in H))
+            for s, t in K:
+                c = trails(n, s, t, H)
+                assert c <= bound
+                T += c
+        assert T <= factorial(n) ** n * (k + 1) * n * h[k]
+        total += T
     assert total + 1 == 1885
     print("n = 3: the sums over missing arcs give 1885")
 
-    # Lemma 3.3 without the case k > n/2: |theta - 1| <= (loops + b_t)/n + 4 k^2/n^2
-    for n in (4, 5, 6):
-        K, t = list(product(range(n), repeat=2)), n - 1
-        worst = 0
-        for k in range(n // 2 + 1):
+    # (3.6) and (3.7) for all sets of k missing arcs with 2 (k + 1) <= n
+    for n in range(4, 9):
+        K, h, worst = list(product(range(n), repeat=2)), weights(n, n), 0
+        for k in range(n // 2):
+            T = 0
             for H in combinations(K, k):
-                L = [[Q(n * (i == j) - 1) for j in range(n - 1)] for i in range(n - 1)]
-                out = [0] * n
+                a, b = [0] * n, [0] * n
                 for i, j in H:
-                    out[i] += 1
-                    if i != t:
-                        L[i][i] -= 1
-                        if j != t:
-                            L[i][j] += 1
-                P = 2 ** 61 - 1
-                tau = det([[int(v) % P for v in row] for row in L], P)
-                theta = Q(tau, n ** (n - 2))
-                for i in range(n - 1):
-                    theta *= Q(n, n - out[i])
-                extra = abs(theta - 1) - Q(sum(i == j for i, j in H) + sum(j == t for _, j in H), n)
-                if k:
-                    worst = max(worst, extra * n * n / k ** 2)
-        assert worst <= 4
-        print("Lemma 3.3: n = %d, constant %.3f" % (n, worst))
+                    a[i] += 1
+                    b[j] += 1
+                d = [i - j for i, j in zip(a, b)]
+                if any(d):
+                    if sorted(d) != [-1] + [0] * (n - 2) + [1]:
+                        continue
+                    ends = [(d.index(-1), d.index(1))]
+                else:
+                    ends = [(t, t) for t in range(n)]
+                F = 1
+                for i in a:
+                    F *= factorial(n - i)
+                for s, t in ends:  # the number of trails by (3.2)
+                    L = [[(n - a[i]) * (i == j) - ((i, j) not in H) for j in range(n) if j != t] for i in range(n) if i != t]
+                    N = Q(det(L, 2 ** 61 - 1) * F)
+                    for i in range(n):
+                        if i != t:
+                            N /= n - a[i]
+                    loops = sum(i == j for i, j in H)
+                    assert 1 - Q(k * k, n * n) - Q(2 * b[t], n) <= N * n / F <= 1 + Q(2 * loops, n) + Q(6 * k * k, n * n)
+                    T += N
+            error = abs(T / factorial(n) ** n - (k + 1) * h[k + 1]) / ((Q((k + 1) ** 3, n * n) + Q(k + 1, n)) * h[k + 1])
+            worst = max(worst, error)
+        assert worst <= 13
+        print("(3.6) and (3.7): n = %d, k < %d, constant %.3f" % (n, n // 2, worst))
 
+    # (3.8), the bounds for the sums with third powers and the matchbox sequence, exactly
+    for n in range(2, 61):
+        h = weights(n, n // 2 + 1)
+        q = [Q(2 ** k * comb(2 * n - k, n), comb(2 * n, n)) for k in range(n + 1)] + [0]
+        assert sum(q) == Q(4 ** n, comb(2 * n, n))
+        assert all((2 * n - k) * (q[k] - q[k + 1]) == k * q[k] for k in range(n + 1))
+        for k in range(n // 2 + 1):
+            assert abs(2 * n * (h[k] - h[k + 1]) - (k - Q(k * k, 6 * n)) * h[k]) <= 2 * (Q(k, n) + Q(k ** 3, n * n)) * h[k]
+    print("(3.8): exact for n <= 60")
     for n in (100, 400, 1600):
-        top = int(9 * sqrt(n))
-        i, j = integral(n, False, top), integral(n, True, top)
-        print("n = %d: sqrt(n)(2 - I) = %.4f, limit %.4f; J - sqrt(pi n) = %.4f" %
-              (n, sqrt(n) * (2 - i), 2 * sqrt(pi) / 3, j - sqrt(pi * n)))
-        assert abs(i - 2 + 2 * sqrt(pi) / 3 / sqrt(n)) < 4 / n and abs(j - sqrt(pi * n)) < 1.2
+        z = float(Q(4 ** n, comb(2 * n, n)))
+        h = weights(n, n // 2, 1.0)
+        first, second = sum(h) - z, sum(k * v for k, v in enumerate(h)) - 2 * n - z / 3
+        law = max(abs(v - (1 - 1 / (4 * n)) ** (k * k)) for k, v in enumerate(h)) * sqrt(n)
+        print("n = %d: sum of h_k is z + %.4f, sum of k h_k is 2n + z/3 + %.4f, distance to the limit law %.4f / sqrt(n)" %
+              (n, first, second, law))
+        assert abs(first) < 2 and abs(second) < 10 and law < 1
     for n in sorted(table):
         r = float(Q(table[n], 2 * n * factorial(n) ** n))
         assert abs(r - 1 - sqrt(pi) / 6 / sqrt(n)) < 1.2 / n
-        print("n = %d: ratio %.4f, first order %.4f, second order %.4f" %
-              (n, r, 1 + sqrt(pi) / 6 / sqrt(n), 1 + sqrt(pi) / 6 / sqrt(n) + 59 / 54 / n))
+        rest = float(Q(table[n], factorial(n) ** n) - 2 * n - Q(4 ** n, 3 * comb(2 * n, n)))
+        assert 0 < rest < 59 / 27
+        print("n = %d: ratio %.4f, first order %.4f, second order %.4f, constant term %.4f" %
+              (n, r, 1 + sqrt(pi) / 6 / sqrt(n), 1 + sqrt(pi) / 6 / sqrt(n) + 59 / 54 / n, rest))
     print("all checks passed")

@@ -374,7 +374,7 @@ Let $M$ be the number of the $n^2$ pairs of letters that do not occur in a rando
 
 The words that contain all pairs are the linearised de Bruijn words. Their number is $(n!)^n$. So the lower bound $2(n!)^n$ given in the question is too small by a factor asymptotic to $n$.
 
-The weaker formula $A(n)=2n\,(n!)^n(1+O(n^{-1/2}))$ also has a proof without integrals. It is given in Section~\ref{p:short} and formalized in Lean.
+In Section~\ref{p:short} we prove more precise statements in terms of rational numbers. They are formalized in Lean.
 
 For the exact formula let $x_1,\ldots,x_n$ be variables. Let $e_k$ be the elementary symmetric polynomials of $x_1^{-1},\ldots,x_n^{-1}$, and $e_k^{(j)}$ those of the same list without $x_j^{-1}$. Put
 \[
@@ -428,145 +428,77 @@ The constant term of $\frac{x_t}{x_s}p_t\det M_t$ is the part of this sum with \
 \]
 The last sum is the expansion of the determinant of the Laplace matrix of $G$ on $V$ without the row and column of $t$. By the matrix tree theorem it is $\tau_t(G)$ on the vertex set $V$. So the inner sum is the number \eqref{p:best} of trails from $s$ to $t$ with the set of arcs $G$. The exponent of each $x_i$ in $f$ lies between $-n$ and $n$. This proves the last statement.\qed
 
-\subsection{Proof of Theorem \ref{p:main}}
-\paragraph{Missing arcs.} Fix $s$ and $t$. For a set $H$ of arcs let $N(H)$ be the number of trails from $s$ to $t$ that use exactly the arcs outside $H$. Let $a_i$ and $b_i$ be the numbers of arcs of $H$ that leave and enter $i$, and $k=|H|$. We only consider sets $H$ with $a_i+[i=s]=b_i+[i=t]$ for all $i$, since otherwise $N(H)=0$. For $H=\emptyset$ and $s=t$, formula \eqref{p:best} and Cayley's formula give
-\[
- F=n^{n-2}\,n!\,\bigl((n-1)!\bigr)^{n-1}=(n!)^n/n .
-\]
-Let $(n)_a=n(n-1)\cdots(n-a+1)$ and define $w(H)$ and $\theta(H)$ by
-\[
- w(H)=\prod_{i=1}^n\frac1{(n)_{a_i}},\qquad N(H)=F\,w(H)\,\theta(H).
-\]
-The orders of the arcs that leave each vertex determine the trail. So $N(H)\le\prod(n-a_i)!$, which means $\theta(H)\le n$.
+\subsection{Proof of Theorem \ref{p:main}}\label{p:short}
+Let $z_n=4^n/\binom{2n}n$. Define $\mu_0=1$, $\mu_1=z_n$ and $\mu_{j+2}=2(j+2)\,n\,\mu_j$ for $j\ge0$. We prove that
+\begin{align}
+ \frac{A(n)}{(n!)^n}&=2n+\frac{z_n}3+O(1),\label{p:two}\\
+ P(M\ge m)&=\Bigl(1-\frac1{4n}\Bigr)^{m^2}+O\Bigl(\frac1{\sqrt n}\Bigr)\quad\text{uniformly for all integers }m\ge0,\label{p:law}\\
+ \E M^j&=\mu_j\Bigl(1+O\Bigl(\frac1{\sqrt n}\Bigr)\Bigr)\quad\text{for every fixed }j\ge0.\label{p:moments}
+\end{align}
+By the product of Wallis $z_n=\sqrt{\pi n}\,(1+O(\frac1n))$. So \eqref{p:two} is the first claim of Theorem~\ref{p:main}. For $x\ge0$ put $m=\lfloor x\sqrt n\rfloor+1$ in \eqref{p:law}. The right side tends to $e^{-x^2/4}$. The numbers $\mu_jn^{-j/2}$ tend to numbers $m_j$ with $m_0=1$, $m_1=\sqrt\pi$ and $m_{j+2}=2(j+2)m_j$. These are the moments $2^j\,\Gamma(1+\frac j2)$ of the limit law.
 
-\begin{lemma}\label{p:theta}
-Let $\ell(H)$ be the number of loops in $H$. Then
+\paragraph{Notation.} Let $a_i(u)$ be the number of letters $i$ in a word $u$, let $(n)_a=n(n-1)\cdots(n-a+1)$, and put
 \[
- |\theta(H)-1|\le\frac{\ell(H)+b_t}n+C\Bigl(\frac{k^2}{n^2}+\frac{k^4}{n^3}\Bigr)
+ h_k=\sum_{|u|=k}\;\prod_{i=1}^n\frac1{(n)_{a_i(u)}\,a_i(u)!},
 \]
-with an absolute constant $C$.
-\end{lemma}
-\begin{proof}
-If $k>n/2$, then $|\theta(H)-1|\le n\le16k^4/n^3$. Let $k\le n/2$. By \eqref{p:best}
-\[
- \theta(H)=P(T\cap H=\emptyset)\prod_{i\ne t}\frac n{n-a_i},
-\]
-where $T$ is chosen uniformly from the $n^{n-2}$ spanning trees of $K$ directed to $t$. By symmetry an arc $(i,j)$ lies in $T$ with probability $\frac1n$ if $i,j,t$ are distinct, with probability $\frac2n$ if $i\ne j=t$, and with probability $0$ if $i=j$ or $i=t$. Two different arcs lie both in $T$ with probability at most $\frac4{n^2}$, since at most $4n^{n-4}$ labelled trees contain two given edges. Let $u=\frac1n\sum_{i\ne t}a_i\le\frac kn\le\frac12$. Then the mean of $|T\cap H|$ is $u+\frac{r-l}n$, where $r$ is the number of arcs of $H$ from other vertices to $t$ and $l$ is the number of loops of $H$ at vertices $i\neq t$. By the Bonferroni inequalities
-\[
- P(T\cap H=\emptyset)=1-u+\frac{l-r}n+O\Bigl(\frac{k^2}{n^2}\Bigr).
-\]
-The product of the $n/(n-a_i)$ lies between $1+u$ and $1/(1-u)$, so it is $1+u+O(k^2/n^2)$. Multiplication gives $\theta(H)=1+\frac{l-r}n+O(k^2/n^2)$.
-\end{proof}
+where words with some $a_i(u)>n$ do not count. The \emph{weight} of $u$ is its term in this sum. Let $T_k$ be the number of nonempty words with exactly $k$ missing pairs. So $A(n)=1+\sum_{k=0}^{n^2}T_k$.
 
-\paragraph{Sets with given degrees.} Fix the numbers $a_i,b_i$ and let $k=\sum a_i=\sum b_i$. Attach $a_i$ outgoing and $b_i$ incoming half-arcs to each vertex $i$ and match all outgoing with all incoming ones. There are $k!$ matchings, and each $H$ with the given degrees comes from exactly $Q=\prod_ia_i!\,b_i!$ of them. All other matchings contain two parallel arcs. So the number of sets $H$ with these degrees is at most $k!/Q$, and it differs from $k!/Q$ by at most
-\begin{equation}\label{p:parallel}
- \frac{(k-2)!}Q\sum_{i,j}2\binom{a_i}2\binom{b_j}2 .
-\end{equation}
-Similarly, the sum of $\ell(H)$ over these sets is at most
-\begin{equation}\label{p:loops}
- \frac{(k-1)!}Q\sum_ia_ib_i .
+\paragraph{Trails with given missing arcs.} Let $H$ be a set of $k$ arcs, $\ell$ the number of its loops, and $a_i$ and $b_i$ the numbers of its arcs that leave and enter $i$. Let $N(H)$ be the number of trails from $s$ to $t$ that use exactly the arcs outside $H$. We assume $a_i+[i=s]=b_i+[i=t]$ for all $i$, since otherwise $N(H)=0$. A trail is determined by the orders of the arcs that leave each vertex. So $N(H)\le F(H)$, where $F(H)=\prod_i(n-a_i)!$.
+
+Let $g$ be a random function from the set of vertices to itself, uniform among those for which following $g$ leads from every vertex to $t$. By Cayley's formula there are $n^{n-1}$ of them, because $g(t)$ is arbitrary. For $k<n$ formula \eqref{p:best} says that
+\[
+ N(H)=P\bigl((i,g(i))\notin H\text{ for all }i\bigr)\;n^{n-1}\prod_i(n-a_i-1)! .
+\]
+We have $g(i)=j$ with probability $\frac1n$, except that for $i\ne t$ the probability is $\frac2n$ if $j=t$ and $0$ if $j=i$. For $i\ne i'$ the probability that $g(i)=j$ and $g(i')=j'$ is at most $\frac3{n^2}$. To see this, choose the values one after the other. If $c$ vertices already lead to $t$ and all others lead to one of $r\ge1$ vertices $\ne t$ without a value, then there are $cn^{r-1}$ ways to choose the remaining $r$ values. By the Bonferroni inequalities the probability in the formula for $N(H)$ is at least $1-\frac{k+b_t}n$ and at most $1-\frac{k-\ell}n+\frac{3k^2}{n^2}$. Since $1+\frac kn\le\prod_i\frac n{n-a_i}\le\frac n{n-k}$, we get for $k<\frac n2$
+\begin{equation}\label{p:trails}
+ \frac{F(H)}n\Bigl(1-\frac{k^2}{n^2}-\frac{2b_t}n\Bigr)\le N(H)\le\frac{F(H)}n\Bigl(1+\frac{2\ell}n+\frac{6k^2}{n^2}\Bigr).
 \end{equation}
 
-\paragraph{Integrals.} Let $c_D=n^D/\bigl((n)_D\,D!\bigr)$ for $0\le D\le n$ and
+\paragraph{Words with $k$ missing pairs.} List the arcs of $H$ in some order. Their first vertices form a word $u$, and their second vertices together with $t$ are a rearrangement of the word $su$. There are $(k+1)!\prod_i\frac1{a_i(su)!}$ rearrangements. If all lists of $k$ arcs were allowed and $N(H)$ were equal to $F(H)/n$, then $k!\,T_k$ would be
 \[
- \varphi(y)=\sum_{D=0}^nc_D\frac{y^D}{D!},\qquad \psi(y)=\sum_{D=0}^{n-1}c_{D+1}\frac{y^D}{D!},\qquad \chi(y)=\sum_{D=0}^nc_D\frac{y^D}{(D+1)!} .
+ \frac{(n!)^n}n\,(k+1)!\sum_{|u|=k}\sum_{s=1}^n\;\prod_{i=1}^n\frac1{(n)_{a_i(u)}\,a_i(su)!},
 \]
-Let $D_i=\min(a_i,b_i)$. If $s\ne t$, then $a_t=D_t+1$, $b_s=D_s+1$ and $k=1+\sum D_i$. If $s=t$, then $a_i=b_i=D_i$ and $k=\sum D_i$. Since $k!\,n^{-k}=n\int_0^\infty e^{-ny}y^k\,dy$, the sum of $\frac{k!}Q\prod_i\frac1{(n)_{a_i}}$ over all possible degrees $a,b$ and all $k$ is
-\begin{equation}\label{p:integrals}
- I=n\int_0^\infty e^{-ny}\,y\,\varphi^{n-2}\psi\chi\,dy\quad(s\ne t),\qquad J=n\int_0^\infty e^{-ny}\,\varphi^n\,dy\quad(s=t).
+and the double sum lies between $nh_{k+1}-\frac knh_k$ and $nh_{k+1}$. Let $2(k+1)\le n$. For the corrections we sum over all lists with the factor $\prod_i\frac1{(n)_{a_i(u)}}$. The sum of $\ell$ is at most $2k\,k!\,nh_k$, the sum of $b_t$ is at most $2\,k!\,(k+1)^2h_{k+1}$, and the lists in which an arc occurs twice contribute at most $4k\,k!\,(\frac{k^2}n+1)h_{k+1}$. In each case one removes a loop or two equal letters and counts the rest. Together with \eqref{p:trails} this gives
+\begin{equation}\label{p:Tk}
+ \bigl|T_k-(n!)^n(k+1)h_{k+1}\bigr|\le13\,(n!)^n\Bigl(\frac{(k+1)^3}{n^2}+\frac{k+1}n\Bigr)h_{k+1}\qquad(2(k+1)\le n).
 \end{equation}
+From $N(H)\le F(H)$ we get $T_k\le(n!)^n(k+1)\,nh_k$ for all $k$.
 
-\begin{lemma}\label{p:phi}
-There is a constant $c>0$ with $\varphi(y)\le\exp\bigl(y-c\min(y,y^2)\bigr)$ for all $y\ge0$ and $n\ge4$. For $0\le y\le1$
-\[
- \log\varphi(y)=y-\frac{y^2}4+\frac{y^3}9+O\Bigl(y^4+\frac{y^2}n\Bigr),\qquad \frac{\psi(y)\chi(y)}{\varphi(y)^2}=1-y+O\Bigl(y^2+\frac yn\Bigr).
-\]
-\end{lemma}
-\begin{proof}
-We have $c_0=c_1=1$. Since $\binom nD\ge(n/D)^D$, we get $c_D\le D^D/D!^2$ for $D\ge1$. This bound is $\frac34$ for $D=3$, it decreases in $D\ge2$, and it is at most $8\cdot2^{-D}$. Moreover $c_2=\frac n{2(n-1)}\le\frac23$. So $\varphi(y)\le1+y+\frac34(e^y-1-y)$, that is
-\[
- \varphi(y)e^{-y}\le1-\tfrac14\bigl(1-(1+y)e^{-y}\bigr).
-\]
-The function $1-(1+y)e^{-y}=\int_0^yze^{-z}\,dz$ is increasing and at least $y^2/(2e)$ for $y\le1$. This gives the first claim for $y\le8$. For $y>8$ we use $\varphi(y)e^{-y}\le8e^{-y/2}\le e^{-y/5}$. The expansions follow from
-\[
- \varphi=1+y+\frac{y^2}4\Bigl(1+O\Bigl(\frac1n\Bigr)\Bigr)+\frac{y^3}{36}\Bigl(1+O\Bigl(\frac1n\Bigr)\Bigr)+O(y^4)
-\]
-and $\psi,\chi=1+\frac y2+O(y^2+\frac yn)$.
-\end{proof}
-
-The lemma implies for all fixed $j,m,r\ge0$
-\begin{equation}\label{p:laplace}
- n\int_0^\infty e^{-ny}\,y^j\,(1+y)^r\,e^{my}\,\varphi(y)^{n-m}\,dy=O\bigl(n^{(1-j)/2}\bigr).
-\end{equation}
-
-\paragraph{Errors.} We show that
-\begin{equation}\label{p:sums}
- \sum_H\frac{N(H)}F=I+O\Bigl(\frac1n\Bigr)\quad(s\ne t),\qquad\sum_H\frac{N(H)}F=J+O(1)\quad(s=t).
-\end{equation}
-The error is at most the sum of the terms in Lemma~\ref{p:theta} and in \eqref{p:parallel}. In the integrals \eqref{p:integrals} each of them changes the integrand. Because of $c_D\le1$ all power series that occur are at most $C(1+y)^re^y$. We describe the changes for $s\neq t$ first.
-\begin{itemize}
-\item A factor $k^j$ replaces $k!$ by at most $(k+j)!$. This multiplies the integrand by $(ny)^j$. So by \eqref{p:laplace} the terms $k^2/n^2$ and $k^4/n^3$ contribute $O(\frac1n)$.
-\item The factor $b_t=D_t$ replaces $\psi$ by $y\psi'\le ye^y$. So $b_t/n$ contributes $O(n^{-3/2})$.
-\item In \eqref{p:loops} we have $(k-1)!$ instead of $k!$. This divides the integrand by $ny$. The factor $a_ib_i$ is $D_i^2$ or $D_i(D_i+1)$ and replaces one of the series $\varphi,\psi,\chi$ by a series that is at most $2y(1+y)e^y$. The sum over the $n$ values of $i$ gives a factor $O((1+y)e^y)$ in total. So $\ell(H)/n$ contributes $O(\frac1n)$.
-\item In \eqref{p:parallel} we have $(k-2)!$ instead of $k!$. This divides the integrand by $n^2y^2$. The factor $\binom{a_i}2$ or $\binom{b_j}2$ replaces a series by one that is at most $y^2e^y$ if it belongs to $\binom{D}2$, and at most $y(1+y)e^y$ if it belongs to $\binom{D+1}2$. The second case occurs only for $a_t$ and $b_s$. For $i=j$ the replaced series is $O(y^2(1+y)^2e^y)$. So up to factors $(1+y)^re^{my}$ the changes of the integrand are $O(y^2)$ for all pairs $i\ne j$ outside $\{s,t\}$ together, $O(\frac1n)$ for all pairs $i=j$ outside $\{s,t\}$, $O(\frac yn)$ for the pairs with exactly one element in $\{s,t\}$, and $O(\frac1{n^2})$ for the others. The total contribution is $O(\frac1n)$.
-\end{itemize}
-For $s=t$ the integrand in $J$ has one factor $y$ less than in $I$. Here we use $\ell(H)+b_t\le2k$. The term $2k/n$ multiplies the integrand by at most $2y$ and contributes $O(1)$. The terms $k^2/n^2$, $k^4/n^3$ and \eqref{p:parallel} contribute $O(n^{-1/2})$ by the same estimates as before. This proves \eqref{p:sums}.
-
-\paragraph{Evaluation.} Substitute $y=x/\sqrt n$. By Lemma~\ref{p:phi} the part of the integrals with $x>n^{1/8}$ is smaller than every power of $n$, and for $x\le n^{1/8}$
-\[
- e^{-ny}\varphi^{n-2}\psi\chi=e^{-x^2/4}\Bigl(1+\frac1{\sqrt n}\Bigl(\frac{x^3}9-x\Bigr)+O\Bigl(\frac{1+x^6}n\Bigr)\Bigr).
-\]
-The integrals of $xe^{-x^2/4}$, $x^2e^{-x^2/4}$ and $x^4e^{-x^2/4}$ over $x\ge0$ are $2$, $2\sqrt\pi$ and $12\sqrt\pi$. Therefore
-\[
- I=2+\frac1{\sqrt n}\Bigl(\frac{12\sqrt\pi}9-2\sqrt\pi\Bigr)+O\Bigl(\frac1n\Bigr)=2-\frac{2\sqrt\pi}{3\sqrt n}+O\Bigl(\frac1n\Bigr),\qquad J=\sqrt{\pi n}+O(1).
-\]
-Summing \eqref{p:sums} over all $s$ and $t$ we get
-\[
- \frac{A(n)-1}F=n(n-1)\Bigl(I+O\Bigl(\frac1n\Bigr)\Bigr)+n\bigl(J+O(1)\bigr)=2n^2\Bigl(1+\frac{\sqrt\pi}{6\sqrt n}+O\Bigl(\frac1n\Bigr)\Bigr).
-\]
-As $n^2F=n(n!)^n$, this proves the first claim.
-
-\paragraph{The number of missing pairs.} The number $M$ is $k=|H|$. For fixed $j$ we insert the factor $(k+1)(k+2)\cdots(k+j)$ in all sums. It multiplies the main integrands by $(ny)^j$ and the error terms by the same factor up to constants. So the sum over $s\ne t$ becomes
-\[
- n(n-1)\,n^{j/2}\Bigl(\int_0^\infty x^{j+1}e^{-x^2/4}\,dx+o(1)\Bigr)F,
-\]
-and the sum over $s=t$ is smaller by a factor $O(n^{-1/2})$. Hence the $j$-th moment of $M/\sqrt n$ converges to $\frac12\int_0^\infty x^{j+1}e^{-x^2/4}\,dx=2^j\,\Gamma(1+\frac j2)$. These are the moments of the density $\frac x2e^{-x^2/4}$ on $x\ge0$, and they determine this distribution. So $M/\sqrt n$ converges to it in law. The first moment is $\sqrt\pi$.\qed
-
-\subsection{The leading term without integrals}\label{p:short}
-We prove $A(n)=2n\,(n!)^n(1+O(n^{-1/2}))$ again, with a recursion in place of the integrals. Let $a_i(u)$ be the number of letters $i$ in a word $u$, and put
-\[
- h_k=\sum_{|u|=k}\;\prod_{i=1}^n\frac1{(n)_{a_i(u)}\,a_i(u)!},\qquad g_k=\frac1{n^k}\sum_{|u|=k}\;\prod_{i=1}^n\frac1{a_i(u)!},
-\]
-where words with some $a_i(u)>n$ do not count in $h_k$. Then $h_0=g_0=1$, and $g_k\le h_k$ for $k\le n$.
-
-\paragraph{The recursion.} Let $n\ge2$. If a word $u$ gets one more letter $i$, then the product in $h_k$ is multiplied by $\frac1{(n-a_i)(a_i+1)}$, and by $0$ if $a_i=n$. The product in $g_k$ is multiplied by $\frac1{a_i+1}$. We have $\sum_ia_i=k$, and for $0\le a<n$
+\paragraph{The recursion.} Let $n\ge2$. If a word $u$ gets one more letter $i$, its weight is multiplied by $\frac1{(n-a_i)(a_i+1)}$, and by $0$ if $a_i=n$. For integers $0\le a<n$
 \[
  1-\frac a2\le\frac1{a+1}\le\frac n{(n-a)(a+1)}\le1 .
 \]
-Summation over $i$ gives
-\begin{equation}\label{p:rough}
- \Bigl(1-\frac k{2n}\Bigr)h_k\le h_{k+1}\le h_k,\qquad\Bigl(1-\frac k{2n}\Bigr)g_k\le g_{k+1}.
-\end{equation}
-We also need a better upper bound for $k\le\frac n2$. For $a\le\frac n2$ we have
+Since $\sum_ia_i=k$, we get $(1-\frac k{2n})h_k\le h_{k+1}\le h_k$. For better bounds let $k\le\frac n2$. For integers $0\le a\le\frac n2$
 \[
- 1-\frac n{(n-a)(a+1)}=\frac a{a+1}\Bigl(1-\frac1{n-a}\Bigr)\ge\Bigl(1-\frac2n\Bigr)\Bigl(\frac a2-\frac{a(a-1)}6\Bigr).
+ 1-\frac a2+\frac{a(a-1)}6-\frac{a(a-1)(a-2)}{24}\le\frac1{a+1},\qquad\frac n{(n-a)(a+1)}\le1-\Bigl(1-\frac2n\Bigr)\Bigl(\frac a2-\frac{a(a-1)}6\Bigr).
 \]
-The sum of $\sum_ia_i(a_i-1)$ over all $u$ with $|u|=k$, with the weights from $h_k$, is at most $\frac{k(k-1)}nh_{k-2}$ for $k\ge2$. To see this, remove two equal letters. By \eqref{p:rough} we have $h_{k-2}\le2h_k$. So for $n\ge6$ and $k\le\frac n2$
-\begin{equation}\label{p:fine}
- k\,h_k\le(2n+6)(h_k-h_{k+1})+\frac{2k^2}{3n}h_k .
+So we need the sums of $\sum_ia_i(a_i-1)$ and $\sum_ia_i(a_i-1)(a_i-2)$ over all $u$ with $|u|=k$, each with its weight. We remove two or three equal letters. The first sum lies between $\frac{k(k-1)}{n^2}(\frac n2-\frac{k-2}3)h_{k-2}$ and $\frac{k(k-1)}{n^2}(\frac n2+2)h_{k-2}$, and the second is at most $\frac{k(k-1)(k-2)}{n^2}h_{k-3}$. By the first bounds $h_{k-2}$ and $h_{k-3}$ are close to $h_k$. The result is
+\begin{equation}\label{p:recursion}
+ \Bigl|2n(h_k-h_{k+1})-\Bigl(k-\frac{k^2}{6n}\Bigr)h_k\Bigr|\le2\Bigl(\frac kn+\frac{k^3}{n^2}\Bigr)h_k\qquad\Bigl(n\ge2,\ k\le\frac n2\Bigr).
 \end{equation}
 
-\paragraph{Words with $k$ missing pairs.} Let $T_k$ be the number of words with exactly $k$ missing pairs. For $k<\frac n2$ we claim
-\begin{equation}\label{p:both}
- (n!)^n\Bigl((k+1)\,g_{k+1}-\frac{6k^2}nh_k\Bigr)\le T_k\le(n!)^n\Bigl(k+1+\frac{4k^2}n\Bigr)h_k .
+\paragraph{Sums of powers.} Let $S_j=\sum_{k\le n/2}k^jh_k$ and $n\ge24$. By \eqref{p:recursion} we have $kh_k\le6n(h_k-h_{k+1})$ for $k\le\frac n2$. Summation by parts gives $S_1\le6n$ and $S_{j+2}\le6n(j+1)S_j$. Also $S_0=O(\sqrt n)$, because $h_k\le1$, and $h_k\le kh_k/\sqrt n$ for $k\ge\sqrt n$. So $S_j=O(n^{(j+1)/2})$ for every $j$. The last term in the summation by parts shows that $\lfloor\frac n2\rfloor^{j+1}h_{\lfloor n/2\rfloor+1}\le(j+1)S_j$. Hence $h_{\lfloor n/2\rfloor}=O(n^{-r})$ for every $r$. If we multiply \eqref{p:recursion} by $k^{j+1}$ or by 1 and sum by parts, we get
+\begin{equation}\label{p:powers}
+ S_{j+2}=2n(j+1)S_j+O\bigl(n^{(j+2)/2}\bigr),\qquad S_1=2n+\frac{S_2}{6n}+O(1).
 \end{equation}
-List the $k$ missing arcs in some order. Their first vertices form a word $u$. Let the trail start in $s$. The second vertices of the missing arcs followed by the last vertex of the trail are a rearrangement of the word $us$. There are $(k+1)!\prod_i\frac1{a_i(us)!}$ of them. By \eqref{p:best}, the number of trails for one set $H$ is $\prod_i(n-a_i(u))!$ times the number of trees that avoid $H$, divided by $\prod_{i\ne t}(n-a_i(u))$.
 
-At most $n^{n-2}$ trees avoid $H$, and the last product is at least $n^{n-2}(n-k)$. So the number of trails is at most $\frac1{n-k}\prod_i(n-a_i(u))!$. We use $\prod_i\frac1{a_i(us)!}\le\prod_i\frac1{a_i(u)!}$, sum over $s$ and $u$ and divide by $k!$ for the order of the missing arcs. The result is $T_k\le(n!)^n(k+1)\frac n{n-k}h_k$.
+\paragraph{The sum of the $h_k$.} We show $S_0=z_n+O(1)$. Let $q_k=2^k\binom{2n-k}n/\binom{2n}n$ for $0\le k\le n$ and $q_{n+1}=0$. Then $q_0=q_1=1$ and $(2n-k)(q_k-q_{k+1})=kq_k$. The sum of all $q_k$ is $z_n$, because the numbers $2^{k-2n}\binom{2n-k}n$ are the probabilities in Banach's matchbox problem. For $k\le\frac n2$ we have $|2n(x_k-x_{k+1})-kx_k|\le\frac{4k^2}nx_k$ both for $x=h$ and for $x=q$. So the numbers $e_k=|h_k-q_k|$ satisfy
+\[
+ k\,e_k+2n\,e_{k+1}\le2n\,e_k+\frac{4k^2}n(h_k+q_k).
+\]
+We divide by $k$ and sum over $1\le k\le\frac n2$. Because of $e_1=0$ and $\frac1{k+1}\le\frac1k$ the sum of the $e_k$ is at most $\frac4n\sum_{k\le n/2}k(h_k+q_k)=O(1)$. The sum of the $q_k$ with $k>\frac n2$ is bounded too, since $kq_k\le2n(q_k-q_{k+1})$ and therefore $\sum_kkq_k\le2n$.
 
-At least $n^{n-2}(1-\frac{2k}n)$ trees avoid $H$, because at most $2n^{n-3}$ trees contain a given arc. So the number of trails is at least $\frac1n(1-\frac{2k}n)(n!)^nn^{-k}$. If all lists were allowed, the sum over $s$ and $u$ would give the lower bound $(n!)^n(1-\frac{2k}n)(k+1)g_{k+1}$. We have to subtract the lists in which two arcs are equal. For two given places at which $us$ has equal letters, the rearrangements of $us$ with equal letters at these places are $(k-1)!\prod_i\frac1{a_i(us)!}\sum_ia_i(us)(a_i(us)-1)$ in number. Removing equal letters as above one finds that all these lists together contribute at most $(n!)^n\frac{2k^2}nh_k$. This proves \eqref{p:both}.
+With \eqref{p:powers} we get $S_2=2n\,z_n+O(n)$ and $S_1=2n+\frac{z_n}3+O(1)$, and by induction $S_{j+1}=2n\,\mu_j+O(n^{(j+1)/2})$ for every fixed $j\ge0$.
 
-\paragraph{Summation.} The bound $\theta(H)\le n$ gives $T_k\le(n!)^n(k+1)\,n\,h_k$ for all $k$. Let $n\ge24$. Then \eqref{p:fine} implies $kh_k\le4n(h_k-h_{k+1})$ for $k\le\frac n2$. So $h_{k+1}\le\frac{15}{16}h_k$ for $\frac n4\le k\le\frac n2$, and the terms with $k\ge\frac n2$ contribute only $O((n!)^n)$. Now let $\Sigma$ stand for sums over all $k<\frac n2$. We get $\Sigma\,kh_k\le4n$ and, by partial summation, $\Sigma\,k^2h_k\le4n\,\Sigma\,h_k$. Moreover $\Sigma\,h_k=O(\sqrt n)$, because $h_k\le1$, and $h_k\le kh_k/\sqrt n$ for $k\ge\sqrt n$. With this \eqref{p:fine} gives $\Sigma\,kh_k\le2n+O(\sqrt n)$. By \eqref{p:rough} we have $kg_k\ge2n(g_k-g_{k+1})$, so $\Sigma\,(k+1)g_{k+1}\ge2n-O(1)$. Therefore both sides of \eqref{p:both} have the sum $2n\,(n!)^n(1+O(n^{-1/2}))$.\qed
+\paragraph{Conclusion.} In sums of the numbers $k^jT_k$ the terms with $k\ge\lfloor\frac n2\rfloor$ are negligible, by the bound for all $k$. So \eqref{p:Tk} gives
+\[
+ \sum_{k=0}^{n^2}\frac{T_k}{(n!)^n}=S_1+O(1),\qquad\sum_{k=0}^{n^2}\frac{k^j\,T_k}{(n!)^n}=S_{j+1}+O\bigl(n^{(j+1)/2}\bigr).
+\]
+This proves \eqref{p:two} and \eqref{p:moments}. For $m\le\frac n2$ we get from \eqref{p:Tk} and \eqref{p:recursion}
+\[
+ \sum_{k\ge m}\frac{T_k}{(n!)^n}=\sum_{m<k\le n/2}kh_k+O(1)=2n\,h_{m+1}+O(\sqrt n).
+\]
+The numbers $G_k=(1-\frac1{4n})^{k^2}$ satisfy $|2n(G_k-G_{k+1})-kG_k|\le(1+\frac{4k^2}n)G_k$. As above, $2n\,|h_k-G_k|$ is at most the sum of all $(1+\frac{4i^2}n)(h_i+G_i)$ with $i<k$, which is $O(\sqrt n)$ for $k\le\frac n2+1$. Moreover $2n(G_m-G_{m+1})\le(m+\frac12)G_m=O(\sqrt n)$. So the sum over $k\ge m$ is $2n\,G_m+O(\sqrt n)$. This also holds for $m>\frac n2$, because both numbers decrease in $m$ and are $O(\sqrt n)$ at $\lfloor\frac n2\rfloor$. Division by $\sum_kT_k/(n!)^n=2n+O(\sqrt n)$ proves \eqref{p:law}.\qed
 
 \section{Longest increasing subsequences}\label{l}
 \subsection{Results}
@@ -877,7 +809,7 @@ The ratios $a_{n+1}/a_n$ are $2.2528$ and $2.2541$ at $n=42$ and $43$, still bel
 \paragraph{Earlier work.} Taylor's program of June 2022~\cite{Tg} already uses a recursion. It places the largest remaining value and stores intermediate counts. On Left to Solve, where the formal statement asks only for $a_1,\dots,a_7$~\cite{Lc}, four authors gave recursions for all $n$ in 2026: jh005479-sudo~\cite{Lj} on 30~November and ckpxgfnksd-max~\cite{Lk} on 8~December with two queues, jeanfelixM~\cite{Lm} on 14~December for both patterns, and mafei-12~\cite{Lma} on 26~December with one queue. The last one is essentially Theorem~\ref{c:t1}, and mafei-12 proved it in Lean for every $n$ on 27~December. They also have bounds for $\gamma$: $2.21\le\gamma\le(3+\sqrt5)/2$ in~\cite{Lj}, $2.243<\gamma\le(3+\sqrt5)/2$ in~\cite{Lk} and $2.29078\le\gamma<2.33450$ in~\cite{Lm}. The last bounds are better than those of Theorem~\ref{c:t2}. We have not checked the computations behind them. OEIS A355089 lists $b_n$ for $n\le42$.
 
 \section{What is verified}
-Theorems~\ref{w:exact}, \ref{w:bounds} and~\ref{w:chebyshev} on powers in a random word, with the remarks on squares and on the matrix $\Sigma_n$, the leading term in Theorem~\ref{p:main} on words without a repeated pair, and Theorem~\ref{l:lower} on longest increasing subsequences are formalized in Lean~4. The files \texttt{Powers.lean}, \texttt{Pairs.lean} and \texttt{Longest.lean} in the directory \texttt{lean} use only the core library, and the build record next to them lists \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} as the only axioms.
+Theorems~\ref{w:exact}, \ref{w:bounds} and~\ref{w:chebyshev} on powers in a random word, with the remarks on squares and on the matrix $\Sigma_n$, Theorem~\ref{p:main} on words without a repeated pair, and Theorem~\ref{l:lower} on longest increasing subsequences are formalized in Lean~4. The files \texttt{Powers.lean}, \texttt{Pairs.lean} and \texttt{Longest.lean} in the directory \texttt{lean} use only the core library, and the build record next to them lists \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} as the only axioms.
 \begin{leantable}
 \lean{Powers.probability}, \lean{Powers.covariance_eq}, \lean{Powers.term_nonneg}&Theorem \ref{w:exact}\\
 \lean{Powers.mean_eq}&formula for $\mu_k$\\
@@ -886,20 +818,23 @@ Theorems~\ref{w:exact}, \ref{w:bounds} and~\ref{w:chebyshev} on powers in a rand
 \lean{Powers.deviation}, \lean{Powers.concentration}, \lean{Powers.mean_bounded}, \lean{Powers.no_concentration}&Theorem \ref{w:chebyshev}\\
 \lean{Powers.matrix_definite}, \lean{Powers.matrix_chebyshev}&remarks on $\Sigma_n$\\
 \lean{Pairs.mem_good}, \lean{Pairs.nodup_good}&definition of $A(n)$\\
-\lean{Pairs.number_of_words}, \lean{Pairs.number_of_words_limit}&asymptotics of $A(n)$\\
+\lean{Pairs.number_of_words}&Theorem \ref{p:main}, \eqref{p:two}\\
+\lean{Pairs.limit_law}&Theorem \ref{p:main}, \eqref{p:law}\\
+\lean{Pairs.moments}&Theorem \ref{p:main}, \eqref{p:moments}\\
+\lean{Pairs.z_wallis}&$z_n$ as a product\\
 \lean{Pairs.longest_words}&words with $n^2$ pairs\\
 \lean{Longest.typical}, \lean{Longest.means}&Theorem \ref{l:lower}\\
 \end{leantable}
 In \texttt{Powers.lean} a word is a list of numbers less than $q$, all words of length $n$ have the same weight, and all values are rational numbers. So $\varepsilon$ is rational in Theorem~\ref{w:chebyshev}. This is no loss, because $O_k/\mu_k$ has only finitely many values, all rational. The Lean proof of Theorem~\ref{w:exact} does not use the graph. It counts the words by induction on the lengths of the two intervals. The other proofs follow Section~\ref{w}. The inverse of $\Sigma_n$ appears there as any matrix $S$ with $S\Sigma_n=1$.
 
-In \texttt{Pairs.lean} the letters are $0,\dots,n-1$, and $A(n)$ is the length of a list that contains every word without a repetition exactly once. By \lean{Pairs.number_of_words} there is an integer $C$ with $r\,|A(n)-2n(n!)^n|\le Cn(n!)^n$ for all $n\ge1$ and all integers $r\ge0$ with $r^2\le n$. The proof is the one in Section~\ref{p:short}. It includes proofs of the theorem of van Aardenne-Ehrenfest and de Bruijn and of Cayley's formula. The term with $\sqrt\pi$, the error $O(\frac1n)$ and the distribution of $M$ in Theorem~\ref{p:main} are not in Lean.
+In \texttt{Pairs.lean} the letters are $0,\dots,n-1$, and $A(n)$ is the length of a list that contains every word without a repetition exactly once. All numbers are rational. The three parts of Theorem~\ref{p:main} have the form \eqref{p:two} to \eqref{p:moments}, for all $n\ge1$. An error $O(1/\sqrt n)$ is stated as a bound for $n$ times the square of the error. The formula of Wallis appears as the identity $z_n^2=(2n+1)\prod_{k=1}^n\frac{4k^2}{4k^2-1}$. The limits $\frac\pi2$ of this product and $e^{-x^2/4}$ of the main term in \eqref{p:law}, and the values of the moments of the limit law, are not in Lean. The proof is the one in Section~\ref{p:short}. It includes proofs of the theorem of van Aardenne-Ehrenfest and de Bruijn and of Cayley's formula.
 
 In \texttt{Longest.lean} the permutations are the lists with the entries $0,\dots,n-1$ in any order, and $s$ is the integer part of $\sqrt n$. By \lean{Longest.typical} there is an integer $C\ge1$ such that for every $n$ all but a fraction $2^{-\lfloor s/C\rfloor}$ of the permutations have at least $2^{\lfloor s/C\rfloor}$ and at most $2^{4s}$ longest increasing subsequences. This gives the first part of Theorem~\ref{l:lower} with $c=(\log2)/(4C)$, because $\lfloor s/C\rfloor\ge\sqrt n/(4C)$ for $n\ge C^2$, and $4\log2<3$. For the second part, \lean{Longest.means} contains three inequalities for $n\ge2$: the mean of $\lfloor\log_2M_n\rfloor$ is at least $s/C$ for some $C$, the geometric mean of $M_n$ is at most $\E M_n$, and $\E M_n\le8^{s+1}$. The Lean proof follows Section~\ref{l} with two differences. It counts the sets of $n$ points in an $N\times N$ grid for a large $N$ instead of random points in a square, and it adds the new points one at a time.
 
 All other proofs in this paper, among them those of Theorems~\ref{w:clt}, \ref{p:exact} and~\ref{l:upper} and of Sections~\ref{a} and~\ref{c}, are written proofs. One bound in the proof of Theorem~\ref{l:upper} depends on a calculation, the integral in Lemma~\ref{l:number}. The program \texttt{longest.py} evaluates it in integer arithmetic with all roundings upwards. In Section~\ref{c} the table and the lower bound $2.273$ of Theorem~\ref{c:t2} rest on computations by \texttt{parity-avoiders.py}: the recursion of Theorem~\ref{c:t1} gives the terms, and the bound comes from an exact certificate in integers. The other programs test finite cases and compute the values that are quoted. The programs are in the directory \texttt{programs} next to this text and the five tests below use only the Python standard library. Regenerating the values in Section~\ref{p} with \texttt{values.py} also requires compiling \texttt{count.cpp} with \texttt{g++}.
 \begin{itemize}
 \item \texttt{powers.py} compares Theorem~\ref{w:exact} with complete enumeration for binary words of length up to 11, ternary words up to 7 and four letters up to 5. It confirms the covariance matrices for $n\le4$ in \cite{MOw}, the rank formula for $a,b<25$, and Theorem~\ref{w:bounds} for $q\le3$ and $n\le40$, all in exact arithmetic.
-\item \texttt{pairs.py} compares Theorem~\ref{p:exact} with direct counts of words and checks the table of values against Theorem~\ref{p:main}. The values for $n\le14$ come from \texttt{count.cpp} and \texttt{values.py}, which combine the results modulo several primes.
+\item \texttt{pairs.py} compares Theorem~\ref{p:exact} with direct counts of words, tests \eqref{p:trails} to \eqref{p:recursion} exactly for small $n$ and checks the table of values against Theorem~\ref{p:main}. The values for $n\le14$ come from \texttt{count.cpp} and \texttt{values.py}, which combine the results modulo several primes.
 \item \texttt{longest.py} also tests Lemma~\ref{l:stay} on random sets of points and the constants in the proof of Lemma~\ref{l:safe}.
 \item \texttt{alternating.py} compares Lemma~\ref{a:matrix} and Lemma~\ref{a:update} with direct counts and computes the exact probabilities for $n\le8$.
 \item \texttt{parity-avoiders.py} compares the recursion with brute force for $n\le8$ and with A354208 for $n\le36$, and verifies the certificates for the lower bound in exact integers, in about $25$ seconds. With the option \texttt{-{}-full} it also recomputes all terms of the table in Section~\ref{c}, in about five minutes.
