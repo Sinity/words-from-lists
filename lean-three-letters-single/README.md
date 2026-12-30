@@ -23,7 +23,7 @@ The file is written for the pinned versions of Left to Solve: Lean 4.33.1 and Ma
 tools/check.sh proofs/square-free-words-from-three-letter-lists.lean
 ```
 
-It is submitted there as [pull request 402834](https://github.com/lefttosolve2/open-math-agents/pull/402834), open since 29 December 2026. The automatic check of that project accepted it on the same day: the kernel accepts the proof, and it uses only the three standard axioms. The session that wrote it compiled it with `lean -j4` and these versions, on 4 cores at 2.3 GHz with 16 GB of memory and nothing else running: 1,222 seconds, at most 10.4 GB, no error. `#print axioms OMA.solution` gives `propext`, `Classical.choice` and `Quot.sound`. Lean's kernel then checked all 4,589 safe constants of the compiled file again, and the project's own `lint.py` and `oma_guard.lean` accepted it.
+Left to Solve merged [pull request 402834](https://github.com/lefttosolve2/open-math-agents/pull/402834) on 29 December 2026. The automatic check passed the same day. The kernel accepts the proof, and it uses only the three standard axioms. The session that wrote it compiled it with `lean -j4` and these versions, on 4 cores at 2.3 GHz with 16 GB of memory and nothing else running: 1,222 seconds, at most 10.4 GB, no error. `#print axioms OMA.solution` gives `propext`, `Classical.choice` and `Quot.sound`. Lean's kernel then checked all 4,589 safe constants of the compiled file again, and the project's own `lint.py` and `oma_guard.lean` accepted it.
 
 A separate AI session compared the statement with the paper. Another one compiled the unchanged file again on 4 cores at 2.1 GHz: 1,582 seconds, no error, the same three axioms. No kernel other than Lean's has checked it, and there has been no human review.
 
