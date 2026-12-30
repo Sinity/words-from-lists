@@ -1,6 +1,6 @@
 # Races between order patterns
 
-[Paper](races.pdf) · [LaTeX source](races.tex) · [Lean proof of Theorem 1](lean-theorem1/) · [Earlier programs and Lean files](programs/)
+[Paper](races.pdf) · [LaTeX source](races.tex) · [Lean proofs of both theorems](lean-theorem1/) · [Earlier programs and Lean files](programs/)
 
 Two players watch a stream of independent observations from one continuous distribution. Each has named an order pattern of the same length *k*, and the first pattern formed by the last *k* observations wins. The second player hears the first pattern before choosing.
 
@@ -15,12 +15,16 @@ This paper replaces [The best reply in the permutation Penney game](../best-repl
 
 **Theorem 1 is formalized in full.** The project [`lean-theorem1`](lean-theorem1/) proves the unique best reply, the rotation criterion, every exceptional *M* and *Z* case, and the complement rule for every length at least three and every atomless probability law on the real line. An independent session compared the Lean declaration clause by clause with Theorem 1. The author build used Lean 4.37.1 and reported only `propext`, `Classical.choice` and `Quot.sound`.
 
-Theorem 2 and its asymptotic corollary still have written proofs with exact finite computations. The earlier Lean supplement checks these parts:
+**Theorem 2 and its corollary are now formalized.** See [the stopping-time proof](lean-theorem1/Races30/StopMain.lean) and [the corollary](lean-theorem1/Races30/StopCorollary.lean).
+
+**Correction to the PDF, 30 December 2026.** In the paragraph immediately after Theorem 2 and in the corollary, “at every stopping time” means **at every stopping time n > k**. At the first window, n = k, both joint win probabilities are 1/k!, so the conditional advantage is zero. Theorem 2 itself states this distinction.
+
+The earlier Lean supplement checks these parts.
 
 * [`Rotation.lean`](programs/lean/Rotation.lean): the tie at time *k*, the strict advantage at time *k* + 1 for *k* ≥ 3 and at time *k* + 2 for *k* ≥ 11, and a criterion for each later time that keeps an inequality on overlap counts as a hypothesis.
 * [`penney`](programs/lean/penney/): the reply is legal, the overlaps one step apart, the exclusions between overlaps, and the final inequalities from given bounds on the coefficients.
 
-For Theorem 2, the probability-model assembly, the gap formula and the correctness of the programs are not in Lean. Section 8 of the paper separates the complete Theorem 1 proof from this older partial supplement.
+The PDF describes the older verification status. The new proof covers the probability model directly. It makes no claim about the correctness of the separate Python programs.
 
 A second AI session read the whole paper, recomputed the coefficients, checked short lengths with a program of its own, and replayed the three programs and both Lean parts. No human has reviewed the paper.
 
