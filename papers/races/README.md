@@ -1,6 +1,6 @@
 # Races between order patterns
 
-[Paper](races.pdf) · [LaTeX source](races.tex) · [Programs and Lean files](programs/)
+[Paper](races.pdf) · [LaTeX source](races.tex) · [Lean proof of Theorem 1](lean-theorem1/) · [Earlier programs and Lean files](programs/)
 
 Two players watch a stream of independent observations from one continuous distribution. Each has named an order pattern of the same length *k*, and the first pattern formed by the last *k* observations wins. The second player hears the first pattern before choosing.
 
@@ -13,12 +13,14 @@ This paper replaces [The best reply in the permutation Penney game](../best-repl
 
 ## What is verified
 
-Both theorems have written proofs with exact finite computations. Neither is formalized as a whole. Lean 4 checks these parts, with the axioms `propext`, `Classical.choice` and `Quot.sound` at most:
+**Theorem 1 is formalized in full.** The project [`lean-theorem1`](lean-theorem1/) proves the unique best reply, the rotation criterion, every exceptional *M* and *Z* case, and the complement rule for every length at least three and every atomless probability law on the real line. An independent session compared the Lean declaration clause by clause with Theorem 1. The author build used Lean 4.37.1 and reported only `propext`, `Classical.choice` and `Quot.sound`.
+
+Theorem 2 and its asymptotic corollary still have written proofs with exact finite computations. The earlier Lean supplement checks these parts:
 
 * [`Rotation.lean`](programs/lean/Rotation.lean): the tie at time *k*, the strict advantage at time *k* + 1 for *k* ≥ 3 and at time *k* + 2 for *k* ≥ 11, and a criterion for each later time that keeps an inequality on overlap counts as a hypothesis.
 * [`penney`](programs/lean/penney/): the reply is legal, the overlaps one step apart, the exclusions between overlaps, and the final inequalities from given bounds on the coefficients.
 
-The probability model, the gap formula, the direct overlaps for the exceptional patterns, the assembly of the parts and the correctness of the programs are not in Lean. Section 8 of the paper lists each Lean name with the step it proves.
+For Theorem 2, the probability-model assembly, the gap formula and the correctness of the programs are not in Lean. Section 8 of the paper separates the complete Theorem 1 proof from this older partial supplement.
 
 A second AI session read the whole paper, recomputed the coefficients, checked short lengths with a program of its own, and replayed the three programs and both Lean parts. No human has reviewed the paper.
 
@@ -39,6 +41,14 @@ With Lean 4.37.1 on the path, `bash programs/lean/penney/replay.sh` checks the 4
 ```sh
 lake exe cache get
 lake env bash ../papers/races/programs/lean/check.sh
+```
+
+The complete Theorem 1 project is self-contained after fetching the pinned Mathlib cache:
+
+```sh
+cd lean-theorem1
+lake exe cache get
+lake build Races30
 ```
 
 Compile `races.tex` three times with pdfLaTeX. The source is self-contained.
