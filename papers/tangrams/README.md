@@ -18,6 +18,8 @@ This is the second edition. It replaces the [first edition](first-edition/words-
 
 ## What Lean checks
 
+The [standalone Theorem 1 package](lean/) proves the growth estimate for *K* and the formula for *t*. From that directory run `lake exe cache get` and `lake build Tangrams`. Lake fetches the pinned hypercube proofs automatically. The comparator results below refer to the separate package in the repository root.
+
 [`Check/Tangrams.lean`](../../lean/Check/Tangrams.lean) has the definitions and four statements; the proofs are in [`Tangrams.lean`](../../lean/Tangrams.lean) and [`TangramSix`](../../lean/TangramSix/). It uses only the axioms `propext`, `Classical.choice` and `Quot.sound`.
 
 | Lean name | Statement |
