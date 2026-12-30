@@ -34,7 +34,11 @@ It is open whether the logarithm of the number of longest increasing subsequence
 | Theorem 4.1, almost all permutations have between e^(*c*√*n*) and e^(3√*n*) longest increasing subsequences | `Longest.typical` |
 | Theorem 4.1, the mean of the logarithm and the logarithm of the mean have the order √*n* | `Longest.means` |
 
-The three Lean files use only the core library, and the [build record](lean/REPLAY.txt) lists `propext`, `Classical.choice` and `Quot.sound` as their only axioms. Lean proves Theorem 3.1 with rational numbers, as in formulas (3.3) to (3.5) of the paper. The limits *z*/√(π*n*) → 1 and (1 − 1/(4*n*))^(*m*²) → e^(−*x*²/4) for *m*/√*n* → *x* are standard and are not in Lean. The limits in Section 2.3, with the central limit theorem, Theorems 3.2 and 4.2 and Sections 5 and 6 are not in Lean either.
+The three core files use Lean 4.37.1. The [real limits](lean/Limits.lean) for Theorem 3.1 also use Mathlib. The [core axiom report](lean/REPLAY.txt) and the [report for the limits](lean/LIMITS.txt) list only `propext`, `Classical.choice` and `Quot.sound`.
+
+[WordLimits.count](lean/Limits/Wallis.lean) bounds the error after subtracting 2*n* + √(π*n*)/3 from *A*(*n*)/(*n*!)^*n* by a constant independent of *n*. Dividing by 2*n* gives the second term in the paper. [WordLimits.tail](lean/Limits/Tail.lean) uses the integer threshold ⌊*x*√*n*⌋ + 1 for the strict tail. [WordLimits.moments, mean, law_tail and law_moments](lean/Limits.lean) give each normalized moment, the mean and the matching integrals for the limiting distribution. The count includes the empty word. The probability and moments use the uniform distribution on nonempty words.
+
+The limits in Section 2.3, the central limit theorem, Theorems 3.2 and 4.2 and Sections 5 and 6 remain written proofs.
 
 One numerical bound in the proof of Theorem 4.2 is computed by `longest.py` in integer arithmetic. In Section 6 the table and the lower bound 2.273 rest on computations by `parity-avoiders.py` in integer arithmetic. The other three Python programs in the loop below are tests. A separate AI session of the same model family derived every proof in Sections 2 to 5 again and tested the results with programs of its own. With the programs here it also reproduced the exact values for *n* ≤ 14. Since then the upper bound in Theorem 2.2 and Theorem 3.1 have got new proofs, which Lean checks. Another separate session compared the formal statements with the text. A separate AI review of the standalone proof underlying Section 6 rederived the argument and confirmed the table with a different program. There was no human review, and we make no claim of priority.
 
@@ -44,6 +48,14 @@ With Lean 4.37.1, without Mathlib:
 
 ```sh
 bash lean/check.sh    # about a minute
+```
+
+To check the real limits from this directory, use the pinned toolchain and Mathlib revision in `lean/`. The cache step downloads compiled dependencies.
+
+```sh
+cd lean
+lake exe cache get
+lake build Limits
 ```
 
 With Python 3.10 or later and no packages:

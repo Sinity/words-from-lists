@@ -1,0 +1,7 @@
+info: Limits/Wallis.lean:82:0: 'WordLimits.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Limits/Wallis.lean:83:0: 'WordLimits.z_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Limits/Tail.lean:63:0: 'WordLimits.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Limits.lean:102:0: 'WordLimits.moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Limits.lean:103:0: 'WordLimits.mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Limits.lean:104:0: 'WordLimits.law_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Limits.lean:105:0: 'WordLimits.law_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
